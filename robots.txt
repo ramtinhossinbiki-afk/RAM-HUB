@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ramtinhossinbiki-afk.github.io/RAM-HUB/sitemap.xml
