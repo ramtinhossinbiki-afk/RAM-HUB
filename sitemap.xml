@@ -1,9 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://ramtinhossinbiki-afk.github.io/RAM-HUB/</loc>
-    <lastmod>2026-07-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/ram-clean/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-P/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-P.I.O/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-C.F/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-F/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-V.O/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-C.P/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-PT/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAN-Q/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-C/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-S.G/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-M.G/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-S/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-T.CH/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-T/</loc>
+  </url>
+
+  <url>
+    <loc>https://ramtinhossinbiki-afk.github.io/RAM-I/</loc>
+  </url>
+
 </urlset>
