@@ -6,282 +6,125 @@
     <title>RAM HUB | ابزار های آنلاین و کاربردی</title>
     <!-- Font Awesome Icons (v6 free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
-        }
+    
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#f3f5f8;--surface:#fff;--surface2:#f8f9fb;--text:#202633;--muted:#7b8493;--line:#e7ebf0;--accent:#d99a2b;--soft:#fff4dc;--nav:#171d28;--shadow:0 12px 34px rgba(28,36,50,.07)}
+html[data-theme=dark]{--bg:#10141b;--surface:#191f29;--surface2:#202733;--text:#edf1f7;--muted:#9ca7b6;--line:#2c3543;--accent:#efb64e;--soft:#352b1c;--nav:#0b0f15;--shadow:0 14px 38px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);direction:ltr}
+.sidebar{background:var(--nav);color:white;padding:25px 17px;position:sticky;top:0;height:100vh;overflow:auto;direction:rtl;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 25px;border-bottom:1px solid #ffffff18}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#171c26;font-weight:900;font-size:20px}
+.brand-name{font-size:19px;font-weight:900}.brand-caption{font-size:9px;color:#a9b0bd}
+.side-label{font-size:10px;color:#7e8999;font-weight:700;margin:24px 12px 9px}
+.side-nav{display:grid;gap:5px}.side-nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#a9b0bd;font-size:11px;transition:.2s}
+.side-nav a:hover,.side-nav a.active{background:#ffffff12;color:white}.side-nav a.active{box-shadow:inset -3px 0 var(--accent)}.side-nav i{width:18px;text-align:center;color:#e8b34e}
+.sidebar-bottom{margin-top:auto;padding:17px 10px 0;color:#8994a3;font-size:10px;line-height:2;border-top:1px solid #ffffff18}
+.main-area{min-width:0;direction:rtl;padding:25px clamp(16px,3vw,44px) 35px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:23px}.breadcrumb{font-size:11px;color:var(--muted)}.breadcrumb strong{color:var(--text)}
+.top-actions{display:flex;align-items:center;gap:8px}.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);width:40px;height:40px;border-radius:13px;cursor:pointer;font-size:14px}
+.icon-btn:hover{border-color:var(--accent)}.profile-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:6px 11px;font-size:10px;font-weight:700}
+.profile-avatar{width:27px;height:27px;border-radius:9px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:17px;margin-bottom:20px}
+.hero-copy{padding:27px 30px;border-radius:23px;background:linear-gradient(115deg,#1b2431,#2d3b4d);color:white;position:relative;overflow:hidden;min-height:185px}
+.hero-copy:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff18;border-radius:50%;left:-80px;top:-145px;box-shadow:0 0 0 30px #ffffff09,0 0 0 65px #ffffff06}
+.eyebrow,.config-kicker{font-size:10px;color:#f0c46e;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(25px,3vw,36px);line-height:1.4;margin:9px 0 5px;color:white;font-weight:900}
+.hero p{color:#c3ccd7;max-width:540px;font-size:11px;line-height:2;margin:0}.hero-stats{display:flex;gap:24px;margin-top:20px;position:relative;z-index:1}
+.hero-stat strong{display:block;font-size:16px;color:#f5c56d}.hero-stat span{font-size:9px;color:#b7c1ce}
+.hero-side{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.hero-side span{font-size:10px;color:var(--muted)}.hero-side strong{font-size:16px;line-height:1.8}.hero-side a{font-size:10px;color:#a66d12;text-decoration:none;font-weight:800}
+.banner-wrap{margin:0 0 22px;border-radius:17px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.top-banner{margin:0!important}.top-banner a{display:block!important;border-radius:0!important;box-shadow:none!important}.top-banner img{width:100%;max-height:140px;object-fit:cover;border-radius:0!important}
+.search-row{display:flex;gap:12px;align-items:center;margin-bottom:27px}.search-box{flex:1;position:relative}.search-box i{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-box input{width:100%;height:47px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 42px 0 14px;font:inherit;font-size:11px;outline:none}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #d99a2b18}.search-hint,.section-count{font-size:10px;color:var(--muted);white-space:nowrap}
+.section,.config-zone{margin:0 0 34px;scroll-margin-top:20px}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.section-title{font-size:16px;font-weight:900;color:var(--text);margin:0;padding:0;border:0;display:flex;align-items:center;gap:9px}
+.section-title i{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:14px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tool-card{border:1px solid var(--line);border-radius:17px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 3px 12px #141c2808;transition:.22s}
+.tool-card:hover{transform:translateY(-4px);border-color:#e4bd78;box-shadow:var(--shadow)}
+.card-image{height:90px;width:100%;object-fit:contain;padding:20px;background:var(--surface2);border:0;border-bottom:1px solid var(--line)}
+.card-content{padding:14px;display:flex;flex-direction:column;flex:1}.card-title{font-size:13px;font-weight:900;color:var(--text);margin-bottom:3px}
+.card-subtitle{font-size:9px;color:var(--accent);font-weight:700;margin-bottom:8px;border:0;padding:0}.card-description{font-size:10px;color:var(--muted);line-height:2;flex:1;margin-bottom:12px}
+.card-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface2);color:var(--text);font:inherit;font-size:10px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn-primary{background:var(--accent);border-color:var(--accent);color:#20242b}.btn-small{font-size:10px;padding:8px 12px}
+.config-panel{position:relative;overflow:hidden;border-radius:23px;padding:25px;background:linear-gradient(115deg,#191f2b,#303a49);color:white;display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:18px;align-items:center;box-shadow:0 15px 38px #151c2926}
+.config-panel:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #f0bd5b35;border-radius:50%;left:75px;top:-165px;box-shadow:0 0 0 30px #f0bd5b0d,0 0 0 65px #f0bd5b08}
+.config-info,.config-art{position:relative;z-index:1}.config-panel h2{font-size:22px;margin:8px 0 5px;font-weight:900;color:white}
+.config-panel p{font-size:11px;color:#c4ccd7;line-height:2;max-width:620px;margin:0 0 14px}.config-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.config-pills span{font-size:9px;padding:5px 10px;border:1px solid #ffffff24;border-radius:30px;color:#e7edf5;background:#ffffff08}
+.config-panel .btn-primary{background:#f0b84f;color:#20242b;border-color:#f0b84f}
+.config-art{width:145px;height:145px;border:1px solid #f0bd5b45;border-radius:34px;transform:rotate(8deg);background:#ffffff0b;display:grid;place-items:center;justify-self:center}
+.config-art i{font-size:58px;color:#f3c66f;transform:rotate(-8deg)}.featured-config{display:none!important}
+footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-size:10px;color:var(--muted);margin-top:32px}.version{text-align:center;color:var(--muted);font-size:9px;margin-top:7px}
+.empty-state{display:none;text-align:center;padding:32px;color:var(--muted);font-size:12px;background:var(--surface);border:1px dashed var(--line);border-radius:15px}
+.mobile-menu{display:none}
+@media(max-width:1100px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr 200px}}
+@media(max-width:760px){.app-shell{display:block}.sidebar{position:fixed;right:0;top:0;width:260px;transform:translateX(105%);transition:transform .25s;box-shadow:-15px 0 40px #0003}body.menu-open .sidebar{transform:translateX(0)}
+.main-area{padding:15px 13px 25px}.mobile-menu{display:inline-grid;place-items:center}.topbar{margin-bottom:15px}.profile-chip{display:none}
+.hero{grid-template-columns:1fr}.hero-copy{padding:23px;min-height:175px}.hero-side{display:none}.hero-stats{gap:15px}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-image{height:75px;padding:16px}.card-content{padding:10px}.card-title{font-size:12px}.card-description{font-size:9px}
+.config-panel{grid-template-columns:1fr;padding:20px}.config-art{display:none}.config-panel h2{font-size:19px}}
+@media(max-width:430px){.tools-grid{grid-template-columns:1fr}.tool-card{display:grid;grid-template-columns:78px minmax(0,1fr)}.card-image{height:100%;min-height:130px;border:0;border-left:1px solid var(--line);padding:16px}.card-content{padding:11px}.card-description{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-        body {
-            background: #fffef7;
-            padding: 2rem 1.5rem;
-            color: #2d3e50;
-        }
+.brand-mark{overflow:hidden;padding:0}
+.brand-mark .brand-logo{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 
-        .card {
-            background: #ffffff;
-            border-radius: 1.75rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
-            border: 1px solid #fff0d6;
-            overflow: hidden;
-        }
+</style>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 
-        .btn {
-            background: #fffcf5;
-            border: 1px solid #ffe2b5;
-            padding: 0.6rem 1.2rem;
-            border-radius: 2rem;
-            font-weight: 500;
-            font-size: 0.85rem;
-            cursor: pointer;
-            color: #b97f2e;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            justify-content: center;
-        }
-
-        .btn-primary {
-            background: #f9e0a0;
-            border: none;
-            color: #784a0e;
-            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
-        }
-
-        .btn-primary:hover {
-            background: #f7d97e;
-            transform: translateY(-2px);
-        }
-
-        .section {
-            margin-bottom: 2.5rem;
-        }
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #c8821f;
-            margin-bottom: 1rem;
-            padding-right: 0.5rem;
-            border-right: 4px solid #f9e0a0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .section-title i {
-            font-size: 1.3rem;
-        }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .tool-card {
-            background: #ffffff;
-            border-radius: 1.2rem;
-            border: 1px solid #fff0df;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
-            border-color: #ffe2bc;
-        }
-
-        .card-image {
-            width: 100%;
-            height: 160px;
-            object-fit: contain;
-            background: #fefaf2;
-            border-bottom: 2px solid #fff0df;
-            padding: 1rem;
-            transition: transform 0.4s ease;
-        }
-
-        .tool-card:hover .card-image {
-            transform: scale(1.02);
-        }
-
-        .card-content {
-            padding: 1.2rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #c8821f;
-            margin-bottom: 0.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .card-subtitle {
-            font-size: 0.75rem;
-            color: #a0763a;
-            margin-bottom: 0.75rem;
-            border-bottom: 1px dashed #ffe2bc;
-            padding-bottom: 0.4rem;
-            display: inline-block;
-        }
-
-        .card-description {
-            color: #5a6e7c;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-
-        .card-buttons {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-small {
-            padding: 0.45rem 0.9rem;
-            font-size: 0.75rem;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            font-size: 0.7rem;
-            color: #bfae95;
-            border-top: 1px solid #fff0e2;
-            padding-top: 1rem;
-        }
-
-        h1 {
-            font-weight: 700;
-            color: #c8821f;
-            letter-spacing: -0.3px;
-        }
-
-        .hero-section {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .hero-section p {
-            color: #a0763a;
-            max-width: 650px;
-            margin: 0.5rem auto 0;
-            font-size: 0.9rem;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }
-        .github-btn {
-            background: #f5f0e8;
-            border: 1px solid #ffe2b5;
-        }
-
-        .version {
-            text-align: center;
-            font-size: 0.7rem;
-            color: #bfae95;
-            margin-top: 0.5rem;
-            padding-bottom: 1rem;
-        }
-
-        @media (max-width: 680px) {
-            body {
-                padding: 1rem;
-            }
-            .tools-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            .card-title {
-                font-size: 1.2rem;
-            }
-            .section-title {
-                font-size: 1.3rem;
-            }
-        }
-
-        /* استایل بنر تبلیغاتی ساده (فقط عکس) */
-        .top-banner {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-        .top-banner a {
-            display: inline-block;
-            transition: transform 0.2s ease;
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-        .top-banner a:hover {
-            transform: scale(1.01);
-        }
-        .top-banner img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            background: #fefaf2;
-            border-radius: 1rem;
-        }
-    </style>
 </head>
-<body>
-
-<div class="card">
-    <div style="padding: 1.8rem 1.8rem 0 1.8rem;">
-        
-        <!-- =============== بنر تبلیغاتی فقط عکس (قابل ویرایش) =============== -->
+<body><div class="app-shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark"><img src="logo.png" alt="RAM HUB" class="brand-logo"></div><div><div class="brand-name">RAM HUB</div><div class="brand-caption">TOOLS · DIGITAL WORKSPACE</div></div></div>
+ <div class="side-label">فضای کاری</div><nav class="side-nav">
+  <a href="#home" class="active"><i class="fas fa-house"></i> نمای کلی</a>
+  <a href="#config-zone"><i class="fas fa-shield-halved"></i> سرویس اختصاصی RAM VPN</a>
+ </nav>
+ <div class="side-label">دسته‌بندی ابزارها</div><nav class="side-nav">
+  <a href="#category-1"><i class="fas fa-folder-open"></i> مدیریت فایل‌ها و PDF</a>
+  <a href="#category-2"><i class="fas fa-wand-magic-sparkles"></i> ابزارهای تولید محتوا</a>
+  <a href="#category-3"><i class="fas fa-gamepad"></i> بازی‌ها و سرگرمی</a>
+  <a href="#category-4"><i class="fas fa-toolbox"></i> ابزارهای کاربردی و شبکه</a>
+ </nav><div class="sidebar-bottom">RAM HUB<br>یک فضای یکپارچه برای ابزارهای آنلاین رم‌تین</div>
+</aside>
+<main class="main-area" id="home">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuToggle" aria-label="منو"><i class="fas fa-bars"></i></button><div class="breadcrumb">RAM HUB <span style="padding:0 5px">/</span> <strong>داشبورد ابزارها</strong></div></div>
+ <div class="top-actions"><a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="گیت‌هاب" style="display:grid;place-items:center;text-decoration:none"><i class="fab fa-github"></i></a><button class="icon-btn" id="themeToggle" aria-label="تغییر پوسته"><i class="fas fa-moon"></i></button><div class="profile-chip"><span class="profile-avatar"><i class="fas fa-user"></i></span><span>RAMTIN</span></div></div></header>
+ <section class="hero"><div class="hero-copy"><div class="eyebrow">WELCOME TO YOUR DIGITAL WORKSPACE</div><h1>همه ابزارها، یک‌جا.</h1><p>به فضای ابزارهای آنلاین رم‌تین خوش آمدی؛ سریع‌تر پیدا کن، ساده‌تر استفاده کن و روی کارت تمرکز کن.</p><div class="hero-stats"><div class="hero-stat"><strong>RAM</strong><span>اکوسیستم رم‌تین</span></div><div class="hero-stat"><strong>ONLINE</strong><span>دسترسی سریع</span></div><div class="hero-stat"><strong>ALL IN ONE</strong><span>همه‌چیز در یک‌جا</span></div></div></div>
+ <div class="hero-side"><span>فضای اختصاصی</span><strong>ابزارهای کاربردی برای کارهای روزمره و خلاقانه</strong><a href="#category-1">مرور ابزارها ←</a></div></section>
+ <div class="banner-wrap"><!-- =============== بنر تبلیغاتی فقط عکس (قابل ویرایش) =============== -->
         <div class="top-banner">
             <a href="https://splus.ir/tablighatRAMHUB" target="_blank" rel="noopener noreferrer" id="bannerLink">
                 <img src="https://raw.githubusercontent.com/ramtinhossinbiki-afk/my-mobile-app/refs/heads/main/1-ezgif.com-video-to-gif-converter.gif" alt="تبلیغ" id="bannerImage">
             </a>
         </div>
-        <!-- =============== پایان بنر =============== -->
-
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-            <div>
-                <h1>RAM HUB</h1>
-                <span style="font-size:0.7rem; color:#cc9a5c;">مرجع ابزارات آنلاین کاربردی و کامل رامتین . حرفه ای ، دردسترس و کاملا آنلاین</span>
-            </div>
-            <div class="header-actions">
-                <a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                    <button class="btn github-btn"><i class="fab fa-github"></i> گیت‌هاب</button>
-                </a>
-            </div>
-        </div>
-        <div class="hero-section">
-            <p>ابزارات تحت وب ، به همراه اپ اختصاصی</p>
-        </div>
-    </div>
-
-    <div style="padding: 0 1.8rem 1.8rem 1.8rem;">
-        
-        <!-- بخش ۱: مدیریت فایل‌ها و PDF -->
-        <div class="section">
-            <div class="section-title">
-                <i class="fas fa-folder-open"></i>
-                <span>مدیریت فایل‌ها و PDF</span>
-            </div>
+        <!-- =============== پایان بنر =============== --></div>
+ <div class="search-row"><div class="search-box"><i class="fas fa-search"></i><input id="toolSearch" type="search" placeholder="نام ابزار یا کاربردش را جست‌وجو کن..." autocomplete="off"></div><span class="search-hint">جست‌وجوی سریع در ابزارها</span></div>
+ 
+<section class="config-zone" id="config-zone">
+ <div class="section-heading"><h2 class="section-title"><i class="fas fa-shield-halved"></i><span>سرویس اختصاصی RAM VPN</span></h2><span class="section-count">بخش ویژه RAM HUB</span></div>
+ <div class="config-panel">
+  <div class="config-info">
+   <div class="config-kicker">RAM VPN · PRIVATE CONNECTION</div>
+   <h2>کانفیگ اختصاصی، تجربه‌ای متفاوت</h2>
+   <p>دریافت کانفیگ‌های V2Ray و VLESS با تمرکز بر کیفیت اتصال و تجربه‌ای روان؛ مناسب برای دستگاه‌های مختلف.</p>
+   <div class="config-pills"><span>V2Ray</span><span>VLESS</span><span>مناسب چند دستگاه</span><span>سرویس RAM VPN</span></div>
+   <a href="confing.html" class="btn btn-primary"><i class="fas fa-arrow-left"></i> مشاهده و ورود به فروشگاه</a>
+  </div>
+  <div class="config-art"><i class="fas fa-shield-halved"></i></div>
+ </div>
+</section>
+<!-- بخش ۱: مدیریت فایل‌ها و PDF -->
+        <div class="section" id="category-1"><div class="section-heading"><div class="section-title"><i class="fas fa-folder-open"></i><span>مدیریت فایل‌ها و PDF</span></div><span class="section-count">مجموعه ابزارها</span></div>
             <div class="tools-grid">
+                
+                
+
                 <!-- RAM C Cleaner -->
                 <div class="tool-card">
                     <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M3 6h18M9 12h6M5 18h14'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3C/svg%3E" alt="RAMTIN CLEAN">
@@ -385,12 +228,8 @@
             </div>
         </div>
 
-        <!-- =============== بخش ۳: بازی‌ها و سرگرمی (RAM-GAMES اضافه شد) =============== -->
-        <div class="section">
-            <div class="section-title">
-                <i class="fas fa-gamepad"></i>
-                <span>بازی‌ها و سرگرمی</span>
-            </div>
+        <!-- بخش ۳: بازی‌ها و سرگرمی -->
+        <div class="section" id="category-3"><div class="section-heading"><div class="section-title"><i class="fas fa-gamepad"></i><span>بازی‌ها و سرگرمی</span></div><span class="section-count">مجموعه ابزارها</span></div>
             <div class="tools-grid">
                 <!-- RAM C (Circle - Wheel of fortune) -->
                 <div class="tool-card">
@@ -442,7 +281,7 @@
                         <div class="card-buttons"><a href="https://ramtinhossinbiki-afk.github.io/RAM-T.CH/" target="_blank" class="btn btn-primary btn-small"><i class="fas fa-keyboard"></i> تست تایپ</a></div>
                     </div>
                 </div>
-                <!-- =============== RAM-GAMES (اضافه شده) =============== -->
+                <!-- RAM-GAMES -->
                 <div class="tool-card">
                     <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='M8 10h2M14 10h2M12 14h.01'/%3E%3C/svg%3E" alt="RAM GAMES">
                     <div class="card-content">
@@ -454,17 +293,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- =============== پایان RAM-GAMES =============== -->
             </div>
         </div>
-        <!-- =============== پایان بخش ۳ =============== -->
 
         <!-- بخش ۴: ابزارهای کاربردی و شبکه -->
-        <div class="section">
-            <div class="section-title">
-                <i class="fas fa-tools"></i>
-                <span>ابزارهای کاربردی و شبکه</span>
-            </div>
+        <div class="section" id="category-4"><div class="section-heading"><div class="section-title"><i class="fas fa-toolbox"></i><span>ابزارهای کاربردی و شبکه</span></div><span class="section-count">مجموعه ابزارها</span></div>
             <div class="tools-grid">
                 <!-- RAM T (Timer) -->
                 <div class="tool-card">
@@ -489,14 +322,24 @@
             </div>
         </div>
 
-        <footer>
+        <div class="empty-state" id="emptyState">ابزاری با این عبارت پیدا نشد.</div><footer>
             تمام حقوق این سایت متعلق به سازنده میباشد و هر گونه کپی از تم و ابزارات پیگرد قانونی خواهد داشت 
         </footer>
         <div class="version">
-            ver 26.4 | نسخه ی 26.4
+            ver 26.5 | نسخه ی 26.5
         </div>
-    </div>
-</div>
-
+</main></div>
+<script>
+(()=>{const root=document.documentElement;root.dataset.theme=localStorage.getItem('ramhub-theme')==='dark'?'dark':'light';
+const theme=document.getElementById('themeToggle');const paint=()=>theme.innerHTML=root.dataset.theme==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';paint();
+theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('ramhub-theme',root.dataset.theme);paint();});
+const input=document.getElementById('toolSearch'),cards=[...document.querySelectorAll('.tool-card:not(.featured-config)')],sections=[...document.querySelectorAll('.main-area .section')],empty=document.getElementById('emptyState');
+input.addEventListener('input',()=>{let count=0;const q=input.value.trim().toLocaleLowerCase('fa');cards.forEach(c=>{const ok=c.innerText.toLocaleLowerCase('fa').includes(q);c.style.display=ok?'':'none';if(ok)count++;});sections.forEach(s=>s.style.display=[...s.querySelectorAll('.tool-card')].some(c=>c.style.display!=='none')?'':'none');empty.style.display=count?'none':'block';});
+const links=[...document.querySelectorAll('.side-nav a')];links.forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');links.forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
+document.getElementById('menuToggle').addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('.sidebar')&&!e.target.closest('#menuToggle'))document.body.classList.remove('menu-open');});
+})();
+</script>
 </body>
+
 </html>
