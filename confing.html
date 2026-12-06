@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>OKBIN VPN | فروشگاه کانفیگ V2Ray و VLESS</title>
-    <meta name="description" content="خرید کانفیگ OKBIN VPN با بهترین قیمت و کیفیت. بسته‌های حجمی V2Ray و VLESS با تحویل فوری از بات تلگرام فروشنده اصلی.">
+    <title>خرید کانفیگ | RAM HUB</title>
+    <!-- Font Awesome Icons (v6 free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -14,52 +14,54 @@
             font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
         }
 
-        :root {
-            --bg: #fffef7;
-            --card-bg: #ffffff;
-            --primary: #c8821f;
-            --primary-light: #f9e0a0;
-            --primary-dark: #784a0e;
-            --border: #fff0d6;
-            --border-light: #fff0df;
-            --text: #2d3e50;
-            --text-muted: #5a6e7c;
-            --text-light: #a0763a;
-            --grad-primary: linear-gradient(135deg, #f9e0a0, #e5a12e);
-            --shadow-sm: 0 4px 12px rgba(0,0,0,0.02);
-            --shadow-md: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
-            --shadow-lg: 0 12px 24px rgba(0,0,0,0.05);
-            --radius: 1.75rem;
-            --radius-sm: 1.2rem;
-        }
-
         body {
-            background: var(--bg);
+            background: #fffef7;
             padding: 2rem 1.5rem;
-            color: var(--text);
-            line-height: 1.7;
+            color: #2d3e50;
         }
 
-        .container {
-            max-width: 1200px;
+        .card-container {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border);
-            overflow: hidden;
+        /* هدر صفحه */
+        .header-area {
+            padding: 1.8rem;
+            border-bottom: 1px solid #fff0d6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #fffcf5;
+        }
+
+        .header-area h1 {
+            font-weight: 700;
+            color: #c8821f;
+            letter-spacing: -0.3px;
+            font-size: 1.8rem;
+        }
+
+        .header-area p {
+            color: #a0763a;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
         }
 
         .btn {
             background: #fffcf5;
             border: 1px solid #ffe2b5;
-            padding: 0.75rem 1.5rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 2rem;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             cursor: pointer;
             color: #b97f2e;
             transition: all 0.2s ease;
@@ -68,7 +70,6 @@
             align-items: center;
             gap: 0.5rem;
             justify-content: center;
-            font-family: inherit;
         }
 
         .btn:hover {
@@ -77,9 +78,9 @@
         }
 
         .btn-primary {
-            background: var(--primary-light);
+            background: #f9e0a0;
             border: none;
-            color: var(--primary-dark);
+            color: #784a0e;
             box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
         }
 
@@ -87,126 +88,54 @@
             background: #f7d97e;
         }
 
-        .btn-ghost {
-            background: transparent;
-            border: 1px solid #ffe2b5;
-        }
-
-        .btn-block {
-            width: 100%;
-        }
-
-        .btn-small {
-            padding: 0.45rem 0.9rem;
-            font-size: 0.75rem;
-        }
-
-        /* ===== Header ===== */
-        .header {
+        /* نوار وضعیت */
+        .status-bar {
+            background: #fffcf5;
+            border-bottom: 1px dashed #ffe2b5;
+            padding: 1rem 1.8rem;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 2rem;
-            padding: 1.5rem 1.8rem;
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #5a6e7c;
         }
 
-        .logo-area h1 {
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: -0.3px;
-            font-size: 1.8rem;
+        .status-bar strong {
+            color: #c8821f;
         }
 
-        .logo-area span {
-            font-size: 0.75rem;
-            color: #cc9a5c;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }
-
-        /* ===== Hero ===== */
-        .hero {
-            text-align: center;
-            margin-bottom: 2.5rem;
-            padding: 2rem 1.8rem;
-        }
-
-        .hero h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.75rem;
-        }
-
-        .hero p {
-            color: var(--text-light);
-            max-width: 650px;
-            margin: 0 auto;
-            font-size: 1rem;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            background: #fff8ec;
-            color: var(--primary);
-            border: 1px solid #ffe2b5;
-            padding: 0.3rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        /* ===== Section ===== */
+        /* بخش محصولات */
         .section {
-            margin-bottom: 3rem;
+            padding: 2rem 1.8rem;
         }
 
         .section-title {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--primary);
+            color: #c8821f;
             margin-bottom: 1.5rem;
             padding-right: 0.5rem;
-            border-right: 4px solid var(--primary-light);
+            border-right: 4px solid #f9e0a0;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .section-title i {
-            font-size: 1.3rem;
-        }
-
-        .section-head {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        /* ===== Products Grid ===== */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 1.5rem;
         }
 
+        /* کارت‌های محصول */
         .product-card {
-            background: var(--card-bg);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-light);
+            background: #ffffff;
+            border-radius: 1.2rem;
+            border: 1px solid #fff0df;
             overflow: hidden;
             transition: all 0.3s ease;
-            box-shadow: var(--shadow-sm);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
             display: flex;
             flex-direction: column;
             position: relative;
@@ -214,752 +143,315 @@
 
         .product-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
             border-color: #ffe2bc;
         }
 
-        .product-card--featured {
-            border: 2px solid var(--primary-light);
-            box-shadow: 0 8px 24px rgba(249, 200, 100, 0.25);
+        /* افکت‌های خاص و انیمیشن برای بسته پیشنهادی */
+        .featured-card {
+            border: 2px solid transparent;
+            background: linear-gradient(#ffffff, #ffffff) padding-box,
+                        linear-gradient(135deg, #f9e0a0, #e5a12e, #ffd700, #f9e0a0) border-box;
+            animation: borderGlow 3s linear infinite;
+            box-shadow: 0 0 15px rgba(249, 224, 160, 0.3);
         }
 
-        .product-badge {
+        @keyframes borderGlow {
+            0% { background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(0deg, #f9e0a0, #e5a12e, #ffd700, #f9e0a0) border-box; }
+            25% { background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(90deg, #f9e0a0, #e5a12e, #ffd700, #f9e0a0) border-box; }
+            50% { background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(180deg, #f9e0a0, #e5a12e, #ffd700, #f9e0a0) border-box; }
+            75% { background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(270deg, #f9e0a0, #e5a12e, #ffd700, #f9e0a0) border-box; }
+            100% { background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(360deg, #f9e0a0, #e5a12e, #ffd700, #f9e0a0) border-box; }
+        }
+
+        .featured-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(229, 161, 46, 0.25);
+        }
+
+        .badge {
             position: absolute;
-            top: 12px;
-            left: 12px;
-            background: var(--grad-primary);
-            color: var(--primary-dark);
-            font-size: 0.7rem;
+            top: 15px;
+            right: -30px;
+            background: #e5a12e;
+            color: white;
+            padding: 0.2rem 2rem;
+            transform: rotate(45deg);
+            font-size: 0.65rem;
             font-weight: 700;
-            padding: 0.25rem 0.75rem;
-            border-radius: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
         }
 
-        .product-image {
+        .card-image {
             width: 100%;
             height: 140px;
             object-fit: contain;
             background: #fefaf2;
-            border-bottom: 2px solid var(--border-light);
+            border-bottom: 2px solid #fff0df;
             padding: 1rem;
             transition: transform 0.4s ease;
         }
 
-        .product-card:hover .product-image {
+        .product-card:hover .card-image {
             transform: scale(1.02);
         }
 
-        .product-content {
+        .card-content {
             padding: 1.2rem;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
 
-        .product-title {
-            font-size: 1.2rem;
+        .card-title {
+            font-size: 1.3rem;
             font-weight: 700;
-            color: var(--primary);
+            color: #c8821f;
             margin-bottom: 0.25rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .product-meta {
+        .card-subtitle {
             font-size: 0.75rem;
-            color: var(--text-light);
+            color: #a0763a;
             margin-bottom: 0.75rem;
             border-bottom: 1px dashed #ffe2bc;
             padding-bottom: 0.4rem;
         }
 
-        .product-price {
-            display: flex;
-            align-items: baseline;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .product-price .amount {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-dark);
-        }
-
-        .product-price .currency {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .product-features {
+        .features-list {
             list-style: none;
             margin-bottom: 1rem;
             flex-grow: 1;
         }
 
-        .product-features li {
+        .features-list li {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            color: #5a6e7c;
             padding: 0.3rem 0;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .product-features li i {
-            color: var(--primary);
+        .features-list li i {
+            color: #c8821f;
             font-size: 0.7rem;
         }
 
-        .product-buttons {
+        .price-box {
             display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .product-buttons .btn {
-            flex: 1;
-        }
-
-        /* ===== Price Status ===== */
-        .price-status {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
             justify-content: space-between;
-            background: #fffcf5;
-            border: 1px dashed #ffe2b5;
-            border-radius: 1rem;
-            padding: 0.9rem 1.2rem;
-            margin-bottom: 1.5rem;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-left: 0.3rem;
-        }
-
-        .status-dot--ok {
-            background: #4caf50;
-            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
-        }
-
-        .status-dot--warn {
-            background: #ff9800;
-            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
-        }
-
-        /* ===== Trust strip ===== */
-        .trust {
-            background: #fffcf5;
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1rem 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .trust__inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            font-size: 0.8rem;
-            color: var(--text-light);
-        }
-
-        .trust__item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--primary);
-        }
-
-        /* ===== CTA Band ===== */
-        .cta-band {
-            background: linear-gradient(135deg, #fffcf5, #fff8ec);
-            border: 1px solid #ffe2b5;
-            border-radius: var(--radius);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .cta-band__title {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.75rem;
-        }
-
-        .cta-band__sub {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-band__actions {
-            display: flex;
-            gap: 0.75rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .grad {
-            background: var(--grad-primary);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* ===== Cards (Benefits) ===== */
-        .grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .grid--2 {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        }
-
-        .grid--3 {
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        }
-
-        .card__icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #fff8ec;
-            border: 1px solid #ffe2b5;
-            border-radius: 1rem;
-            color: var(--primary);
+            align-items: flex-end;
             margin-bottom: 1rem;
         }
 
-        .card__title {
-            font-size: 1.05rem;
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #784a0e;
+        }
+
+        .price span {
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            font-weight: normal;
+        }
+
+        .price-per-gb {
+            font-size: 0.7rem;
+            color: #a0763a;
+            background: #fff8ec;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #ffe2b5;
+        }
+
+        .btn-buy {
+            background: linear-gradient(45deg, #f9e0a0, #e5a12e);
+            color: #fff;
+            border: none;
             font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .card__body {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .card--pad {
-            padding: 1.5rem;
-        }
-
-        /* ===== Steps ===== */
-        .steps {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .step {
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-            background: var(--card-bg);
-            border: 1px solid var(--border-light);
-            border-radius: 1rem;
-            padding: 1rem 1.2rem;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .step__num {
-            width: 32px;
-            height: 32px;
-            flex-shrink: 0;
+            animation: btnPulse 2s infinite;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 2rem;
+            text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--grad-primary);
-            color: var(--primary-dark);
-            border-radius: 50%;
-            font-weight: 700;
-            font-size: 0.9rem;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
         }
 
-        .step__title {
-            font-weight: 700;
-            color: var(--primary);
-            font-size: 0.95rem;
-            margin-bottom: 0.25rem;
+        .btn-buy:hover {
+            background: linear-gradient(45deg, #e5a12e, #f9e0a0);
+            transform: translateY(-2px);
         }
 
-        .step__body {
-            font-size: 0.8rem;
-            color: var(--text-muted);
+        @keyframes btnPulse {
+            0% { box-shadow: 0 0 0 0 rgba(229, 161, 46, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(229, 161, 46, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 161, 46, 0); }
         }
 
-        /* ===== FAQ ===== */
-        .faq {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .faq__item {
-            background: var(--card-bg);
-            border: 1px solid var(--border-light);
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .faq__q {
-            width: 100%;
-            background: none;
-            border: none;
-            text-align: right;
-            padding: 1rem 1.2rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            font-family: inherit;
-            transition: background 0.2s;
-        }
-
-        .faq__q:hover {
-            background: #fffcf5;
-        }
-
-        .faq__icon {
-            color: var(--primary);
-            font-size: 1.2rem;
-            font-weight: 700;
-            transition: transform 0.2s;
-            flex-shrink: 0;
-        }
-
-        .faq__q[aria-expanded="true"] .faq__icon {
-            transform: rotate(45deg);
-        }
-
-        .faq__a {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-            padding: 0 1.2rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .faq__q[aria-expanded="true"] + .faq__a {
-            max-height: 200px;
-            padding: 0 1.2rem 1rem;
-        }
-
-        /* ===== Notice ===== */
-        .notice {
-            background: #fff8ec;
-            border-right: 4px solid var(--primary-light);
-            border-radius: 0.75rem;
-            padding: 0.9rem 1.2rem;
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
-
-        .disclaimer {
-            font-size: 0.75rem;
-            color: #bfae95;
-        }
-
-        .disclaimer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .lead {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        /* ===== Footer ===== */
         footer {
             text-align: center;
-            margin-top: 3rem;
-            padding-top: 1.5rem;
+            padding: 1.5rem;
             font-size: 0.75rem;
             color: #bfae95;
             border-top: 1px solid #fff0e2;
+            margin-top: 1rem;
         }
 
-        /* ===== Reveal animation ===== */
-        .reveal {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* ===== Responsive ===== */
         @media (max-width: 680px) {
-            body {
-                padding: 1rem;
-            }
-            .products-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            .hero h2 {
-                font-size: 1.5rem;
-            }
-            .section-title {
-                font-size: 1.25rem;
-            }
-            .header {
-                padding: 1.2rem;
-            }
-            .hero {
-                padding: 1.5rem 1.2rem;
-            }
-            .cta-band {
-                padding: 1.8rem 1.2rem;
-            }
-            .trust__inner {
-                gap: 1rem;
-                font-size: 0.75rem;
-            }
-            .logo-area h1 {
-                font-size: 1.5rem;
-            }
+            body { padding: 1rem; }
+            .products-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .header-area { padding: 1.2rem; flex-direction: column; text-align: center; }
+            .status-bar { flex-direction: column; gap: 0.5rem; text-align: center; }
+            .price-box { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-
-    <!-- ===== Header ===== -->
-    <header class="header">
-        <div class="logo-area">
-            <h1>OKBIN VPN</h1>
-            <span>پلتفرم معرفی مستقل • همکار فروش OKBIN</span>
+<div class="card-container">
+    
+    <!-- هدر -->
+    <div class="header-area">
+        <div>
+            <h1>خرید کانفیگ <span style="font-size:0.9rem;">🚀</span></h1>
+            <p>کانفیگ‌های پرسرعت و اختصاصی OKBIN VPN</p>
         </div>
-        <div class="header-actions">
-            <a href="#products" class="btn btn-primary btn-small"><i class="fas fa-shopping-bag"></i> مشاهده بسته‌ها</a>
-            <a href="#faq" class="btn btn-ghost btn-small"><i class="fas fa-question-circle"></i> سؤالات</a>
-        </div>
-    </header>
-
-    <!-- ===== Hero ===== -->
-    <section class="hero card">
-        <span class="eyebrow">OKBIN VPN • همکار فروش رسمی</span>
-        <h2>بهترین قیمت کانفیگ <span class="grad">OKBIN VPN</span></h2>
-        <p>خرید کانفیگ V2Ray و VLESS با کیفیت بالا و تحویل فوری از بات تلگرام فروشنده اصلی. قیمت‌ها شفاف و به‌روز.</p>
-        <div style="margin-top:1.5rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
-            <a class="btn btn-primary" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                <i class="fab fa-telegram"></i> خرید از بات فروشنده
-            </a>
-            <a class="btn btn-ghost" href="#products">مشاهده بسته‌ها</a>
-        </div>
-    </section>
-
-    <!-- ===== Trust strip ===== -->
-    <div class="trust">
-        <div class="trust__inner">
-            <span class="trust__item"><span class="dot"></span> تحویل توسط فروشنده اصلی OKBIN</span>
-            <span class="trust__item"><span class="dot"></span> پرداخت در بات تلگرام فروشنده</span>
-            <span class="trust__item"><span class="dot"></span> قیمت‌ها مرجع و قابل تغییر</span>
+        <div>
+            <a href="index.html" class="btn btn-primary"><i class="fas fa-arrow-right"></i> بازگشت به خانه</a>
         </div>
     </div>
 
-    <!-- ===== Ad Banner / CTA ===== -->
-    <section class="section">
-        <div class="cta-band">
-            <h2 class="cta-band__title">🎯 همین حالا کانفیگ خود را تهیه کنید</h2>
-            <p class="cta-band__sub">با لینک ارجاع اختصاصی ما وارد بات تلگرام فروشنده اصلی شوید و خرید امن و سریع را تجربه کنید.</p>
-            <div class="cta-band__actions">
-                <a class="btn btn-primary" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                    <i class="fab fa-telegram"></i> ورود به بات فروشنده
-                </a>
-            </div>
-        </div>
-    </section>
+    <!-- نوار وضعیت -->
+    <div class="status-bar">
+        <span><i class="fas fa-circle" style="color:#4caf50; font-size:0.6rem; margin-left:0.3rem;"></i> وضعیت منبع قیمت: <strong>manual</strong></span>
+        <span>آخرین به‌روزرسانی قیمت: <strong>۱۴۰۵/۹/۱۵, ۹:۳۲:۴۳</strong></span>
+        <span>۵ بسته فعال • واحد: <strong>تومان</strong></span>
+    </div>
 
-    <!-- ===== Products ===== -->
-    <section class="section" id="products">
+    <!-- بخش محصولات -->
+    <div class="section">
         <div class="section-title">
-            <i class="fas fa-box-open"></i>
-            <span>بسته‌های حجمی OKBIN VPN</span>
-        </div>
-
-        <div class="price-status">
-            <span><span class="status-dot status-dot--ok"></span>وضعیت منبع قیمت: <strong>فعال</strong></span>
-            <span>آخرین به‌روزرسانی: <strong>۱۴۰۴/۰۹/۱۵</strong></span>
-            <span>قیمت‌ها اولیه و قابل تغییر • واحد: <strong>تومان</strong></span>
+            <i class="fas fa-network-wired"></i>
+            <span>بسته‌های حجمی کانفیگ</span>
         </div>
 
         <div class="products-grid">
 
-            <!-- Product 1 -->
-            <article class="product-card">
-                <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M12 2v20M2 12h20'/%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E" alt="بسته ۳۰ گیگ">
-                <div class="product-content">
-                    <div class="product-title">بسته ۳۰ گیگابایت <span>📦</span></div>
-                    <div class="product-meta">V2Ray • VLESS • ۱ ماهه</div>
-                    <div class="product-price">
-                        <span class="amount">۸۹,۰۰۰</span>
-                        <span class="currency">تومان</span>
-                    </div>
-                    <ul class="product-features">
-                        <li><i class="fas fa-check"></i> ۳۰ گیگابایت حجم</li>
-                        <li><i class="fas fa-check"></i> اعتبار ۳۰ روزه</li>
+            <!-- بسته 20 گیگابایت -->
+            <div class="product-card">
+                <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M12 2L3 14h9l-1 8 10-12h-9l1-8z'/%3E%3C/svg%3E" alt="بسته 20 گیگ">
+                <div class="card-content">
+                    <div class="card-title">بسته ۲۰ گیگابایت</div>
+                    <div class="card-subtitle">مناسب شروع، مصرف روزانه سبک و وب‌گردی.</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> ۲۰ گیگابایت حجم</li>
                         <li><i class="fas fa-check"></i> تحویل فوری</li>
                     </ul>
-                    <div class="product-buttons">
-                        <a class="btn btn-primary btn-small" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                            <i class="fas fa-shopping-cart"></i> خرید
-                        </a>
+                    <div class="price-box">
+                        <div class="price">۱۵۰,۰۰۰ <span>تومان</span></div>
+                        <div class="price-per-gb">۷,۵۰۰ تومان / گیگ</div>
                     </div>
+                    <!-- لینک خرید خود را جایگزین کنید -->
+                    <a href="#" class="btn-buy"><i class="fas fa-shopping-cart"></i> خرید از بات فروشنده</a>
                 </div>
-            </article>
+            </div>
 
-            <!-- Product 2 (Featured) -->
-            <article class="product-card product-card--featured">
-                <span class="product-badge">🔥 پرفروش‌ترین</span>
-                <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M13 2L3 14h9l-1 8 10-12h-9l1-8z'/%3E%3C/svg%3E" alt="بسته ۶۰ گیگ">
-                <div class="product-content">
-                    <div class="product-title">بسته ۶۰ گیگابایت <span>⚡</span></div>
-                    <div class="product-meta">V2Ray • VLESS • ۲ ماهه</div>
-                    <div class="product-price">
-                        <span class="amount">۱۵۹,۰۰۰</span>
-                        <span class="currency">تومان</span>
-                    </div>
-                    <ul class="product-features">
-                        <li><i class="fas fa-check"></i> ۶۰ گیگابایت حجم</li>
-                        <li><i class="fas fa-check"></i> اعتبار ۶۰ روزه</li>
-                        <li><i class="fas fa-check"></i> پشتیبانی اختصاصی</li>
+            <!-- بسته 30 گیگابایت -->
+            <div class="product-card">
+                <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M12 2v20M2 12h20'/%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E" alt="بسته 30 گیگ">
+                <div class="card-content">
+                    <div class="card-title">بسته ۳۰ گیگابایت</div>
+                    <div class="card-subtitle">تعادل خوب بین قیمت و حجم برای استفاده معمولی.</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> ۳۰ گیگابایت حجم</li>
+                        <li><i class="fas fa-check"></i> تحویل فوری</li>
                     </ul>
-                    <div class="product-buttons">
-                        <a class="btn btn-primary btn-small" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                            <i class="fas fa-shopping-cart"></i> خرید
-                        </a>
+                    <div class="price-box">
+                        <div class="price">۲۱۰,۰۰۰ <span>تومان</span></div>
+                        <div class="price-per-gb">۷,۰۰۰ تومان / گیگ</div>
                     </div>
+                    <!-- لینک خرید خود را جایگزین کنید -->
+                    <a href="#" class="btn-buy"><i class="fas fa-shopping-cart"></i> خرید از بات فروشنده</a>
                 </div>
-            </article>
+            </div>
 
-            <!-- Product 3 -->
-            <article class="product-card">
-                <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z'/%3E%3C/svg%3E" alt="بسته ۱۰۰ گیگ">
-                <div class="product-content">
-                    <div class="product-title">بسته ۱۰۰ گیگابایت <span>👑</span></div>
-                    <div class="product-meta">V2Ray • VLESS • ۳ ماهه</div>
-                    <div class="product-price">
-                        <span class="amount">۲۴۹,۰۰۰</span>
-                        <span class="currency">تومان</span>
+            <!-- بسته 50 گیگابایت (پیشنهادی) -->
+            <div class="product-card featured-card">
+                <div class="badge">پیشنهادی</div>
+                <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z'/%3E%3C/svg%3E" alt="بسته 50 گیگ">
+                <div class="card-content">
+                    <div class="card-title">بسته ۵۰ گیگابایت</div>
+                    <div class="card-subtitle">محبوب‌ترین گزینه؛ حجم بیشتر با هزینه کمتر به‌ازای هر گیگ.</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> ۵۰ گیگابایت حجم</li>
+                        <li><i class="fas fa-check"></i> تحویل فوری</li>
+                    </ul>
+                    <div class="price-box">
+                        <div class="price">۳۲۵,۰۰۰ <span>تومان</span></div>
+                        <div class="price-per-gb">۶,۵۰۰ تومان / گیگ</div>
                     </div>
-                    <ul class="product-features">
+                    <!-- لینک خرید خود را جایگزین کنید -->
+                    <a href="#" class="btn-buy"><i class="fas fa-shopping-cart"></i> خرید از بات فروشنده</a>
+                </div>
+            </div>
+
+            <!-- بسته 100 گیگابایت -->
+            <div class="product-card">
+                <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E" alt="بسته 100 گیگ">
+                <div class="card-content">
+                    <div class="card-title">بسته ۱۰۰ گیگابایت</div>
+                    <div class="card-subtitle">برای استفاده سنگین، چند دستگاه و اشتراک خانوادگی.</div>
+                    <ul class="features-list">
                         <li><i class="fas fa-check"></i> ۱۰۰ گیگابایت حجم</li>
-                        <li><i class="fas fa-check"></i> اعتبار ۹۰ روزه</li>
-                        <li><i class="fas fa-check"></i> بهترین ارزش خرید</li>
+                        <li><i class="fas fa-check"></i> تحویل فوری</li>
                     </ul>
-                    <div class="product-buttons">
-                        <a class="btn btn-primary btn-small" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                            <i class="fas fa-shopping-cart"></i> خرید
-                        </a>
+                    <div class="price-box">
+                        <div class="price">۶۰۰,۰۰۰ <span>تومان</span></div>
+                        <div class="price-per-gb">۶,۰۰۰ تومان / گیگ</div>
                     </div>
+                    <!-- لینک خرید خود را جایگزین کنید -->
+                    <a href="#" class="btn-buy"><i class="fas fa-shopping-cart"></i> خرید از بات فروشنده</a>
                 </div>
-            </article>
+            </div>
 
-            <!-- Product 4 -->
-            <article class="product-card">
-                <img class="product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E" alt="بسته نامحدود">
-                <div class="product-content">
-                    <div class="product-title">بسته نامحدود <span>♾️</span></div>
-                    <div class="product-meta">V2Ray • VLESS • ۱ ماهه</div>
-                    <div class="product-price">
-                        <span class="amount">۳۴۹,۰۰۰</span>
-                        <span class="currency">تومان</span>
-                    </div>
-                    <ul class="product-features">
-                        <li><i class="fas fa-check"></i> حجم نامحدود</li>
-                        <li><i class="fas fa-check"></i> اعتبار ۳۰ روزه</li>
-                        <li><i class="fas fa-check"></i> بدون محدودیت سرعت</li>
+            <!-- بسته 200 گیگابایت (بهترین ارزش) -->
+            <div class="product-card featured-card" style="animation-delay: 0.5s;">
+                <div class="badge">بهترین ارزش</div>
+                <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z'/%3E%3C/svg%3E" alt="بسته 200 گیگ">
+                <div class="card-content">
+                    <div class="card-title">بسته ۲۰۰ گیگابایت</div>
+                    <div class="card-subtitle">بالاترین حجم؛ بهترین ارزش هر گیگابایت.</div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> ۲۰۰ گیگابایت حجم</li>
+                        <li><i class="fas fa-check"></i> تحویل فوری</li>
                     </ul>
-                    <div class="product-buttons">
-                        <a class="btn btn-primary btn-small" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                            <i class="fas fa-shopping-cart"></i> خرید
-                        </a>
+                    <div class="price-box">
+                        <div class="price">۱,۱۰۰,۰۰۰ <span>تومان</span></div>
+                        <div class="price-per-gb">۵,۵۰۰ تومان / گیگ</div>
                     </div>
+                    <!-- لینک خرید خود را جایگزین کنید -->
+                    <a href="#" class="btn-buy"><i class="fas fa-shopping-cart"></i> خرید از بات فروشنده</a>
                 </div>
-            </article>
+            </div>
 
         </div>
-    </section>
-
-    <!-- ===== Benefits ===== -->
-    <section class="section">
-        <div class="section-head">
-            <span class="eyebrow">مزایای خرید</span>
-            <h2 class="section-title" style="justify-content:center;border-right:none;padding-right:0">چرا OKBIN VPN؟</h2>
-        </div>
-        <div class="grid grid--3">
-
-            <article class="card card--pad">
-                <div class="card__icon"><i class="fas fa-bolt"></i></div>
-                <h3 class="card__title">قیمت اقتصادی و ارزش خرید</h3>
-                <p class="card__body">قیمت و حجم هر بسته شفاف نمایش داده می‌شود؛ هزینه هر گیگابایت هم محاسبه شده است.</p>
-            </article>
-
-            <article class="card card--pad">
-                <div class="card__icon"><i class="fas fa-check-circle"></i></div>
-                <h3 class="card__title">محصول اصلی OKBIN VPN</h3>
-                <p class="card__body">کانفیگ‌های V2Ray و VLESS برند OKBIN؛ تحویل و کیفیت با فروشنده اصلی.</p>
-            </article>
-
-            <article class="card card--pad">
-                <div class="card__icon"><i class="fas fa-shield-alt"></i></div>
-                <h3 class="card__title">مسیر خرید امن و کوتاه</h3>
-                <p class="card__body">هدایت امن به بات تلگرام فروشنده اصلی با لینک ارجاع اختصاصی ما.</p>
-            </article>
-
-            <article class="card card--pad">
-                <div class="card__icon"><i class="fas fa-sync-alt"></i></div>
-                <h3 class="card__title">قیمت همیشه به‌روز</h3>
-                <p class="card__body">«آخرین به‌روزرسانی» و وضعیت منبع قیمت نمایش داده می‌شود؛ تغییر قیمت بدون ویرایش کد.</p>
-            </article>
-
-            <article class="card card--pad">
-                <div class="card__icon"><i class="fas fa-mobile-alt"></i></div>
-                <h3 class="card__title">طراحی موبایل‌محور</h3>
-                <p class="card__body">کاملاً واکنش‌گرا، RTL فارسی، سریع و در اولویت موبایل.</p>
-            </article>
-
-            <article class="card card--pad">
-                <div class="card__icon"><i class="fas fa-headset"></i></div>
-                <h3 class="card__title">پشتیبانی شفاف</h3>
-                <p class="card__body">پیگیری تحویل و کیفیت از طریق فروشنده اصلی؛ مسئولیت‌ها روشن است.</p>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- ===== Model ===== -->
-    <section class="section">
-        <div class="grid grid--2" style="align-items:center;gap:2rem">
-            <div>
-                <span class="eyebrow">مدل همکاری در فروش</span>
-                <h2 class="section-title">ما چگونه کار می‌کنیم؟</h2>
-                <p class="lead" style="margin-top:1rem">ما یک پلتفرم معرفی مستقل هستیم که بسته‌های OKBIN VPN را با قیمت و حجم شفاف معرفی می‌کنیم. خرید نهایی از طریق بات تلگرام فروشنده اصلی انجام می‌شود.</p>
-                <div class="notice" style="margin-top:1.25rem"><strong>شفافیت:</strong> این سایت مستقل است و مالک برند OKBIN VPN نیست. ما فقط معرفی‌کننده محصولات هستیم.</div>
-                <a class="btn btn-ghost" style="margin-top:1.25rem" href="#faq">بیشتر بدانید</a>
-            </div>
-            <div>
-                <ol class="steps">
-                    <li class="step">
-                        <span class="step__num">۱</span>
-                        <div>
-                            <div class="step__title">معرفی محصول</div>
-                            <p class="step__body">ما بسته‌های OKBIN VPN را با قیمت و حجم شفاف معرفی می‌کنیم.</p>
-                        </div>
-                    </li>
-                    <li class="step">
-                        <span class="step__num">۲</span>
-                        <div>
-                            <div class="step__title">هدایت به بات فروشنده</div>
-                            <p class="step__body">با لینک ارجاع اختصاصی شما را به بات تلگرام فروشنده اصلی می‌فرستیم.</p>
-                        </div>
-                    </li>
-                    <li class="step">
-                        <span class="step__num">۳</span>
-                        <div>
-                            <div class="step__title">سفارش در فروشنده</div>
-                            <p class="step__body">سفارش، پرداخت و دریافت کانفیگ در بات فروشنده اصلی انجام می‌شود.</p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="section" id="faq">
-        <div class="section-head">
-            <span class="eyebrow">سؤالات متداول</span>
-            <h2 class="section-title" style="justify-content:center;border-right:none;padding-right:0">پرسش‌های رایج</h2>
-        </div>
-        <div class="faq">
-            <div class="faq__item">
-                <button class="faq__q" aria-expanded="false">قیمت‌ها به چه واحدی هستند؟<span class="faq__icon">+</span></button>
-                <div class="faq__a">همه قیمت‌ها به تومان هستند و اولیه/قابل تغییر می‌باشند؛ قیمت نهایی را فروشنده اصلی در بات تلگرام تأیید می‌کند.</div>
-            </div>
-            <div class="faq__item">
-                <button class="faq__q" aria-expanded="false">آیا شما مالک OKBIN VPN هستید؟<span class="faq__icon">+</span></button>
-                <div class="faq__a">خیر. این سایت مستقل است؛ مالک و ارائه‌دهنده اصلی سرویس برند OKBIN VPN است.</div>
-            </div>
-            <div class="faq__item">
-                <button class="faq__q" aria-expanded="false">خرید کجا انجام می‌شود؟<span class="faq__icon">+</span></button>
-                <div class="faq__a">در بات تلگرام فروشنده اصلی با لینک ارجاع ما. تحویل و پشتیبانی با فروشنده است.</div>
-            </div>
-            <div class="faq__item">
-                <button class="faq__q" aria-expanded="false">تحویل کانفیگ چقدر طول می‌کشد؟<span class="faq__icon">+</span></button>
-                <div class="faq__a">تحویل به صورت خودکار و فوری از طریق بات تلگرام انجام می‌شود؛ در صورت بروز مشکل با پشتیبانی فروشنده در تماس باشید.</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Final CTA ===== -->
-    <section class="section">
-        <div class="cta-band">
-            <h2 class="cta-band__title"><span class="grad">همین حالا خرید خود را کامل کنید</span></h2>
-            <p class="cta-band__sub">همین حالا بسته موردنظرتان را ببینید و از بات فروشنده اصلی OKBIN VPN بخرید.</p>
-            <div class="cta-band__actions">
-                <a class="btn btn-primary" href="https://t.me/okbin_bot" target="_blank" rel="noopener noreferrer sponsored">
-                    <i class="fab fa-telegram"></i> خرید از بات فروشنده
-                </a>
-                <a class="btn btn-ghost" href="#">قوانین و نکات خرید</a>
-            </div>
-            <p class="disclaimer" style="margin-top:1.25rem">قبل از خرید لطفاً <a href="#">نکات و قوانین سایت</a> را مطالعه کنید.</p>
-        </div>
-    </section>
-
-    <!-- ===== Footer ===== -->
+    </div>
+    
     <footer>
-        <p>© ۱۴۰۴ OKBIN VPN | تمام حقوق محفوظ است</p>
-        <p style="margin-top:0.5rem">این سایت یک پلتفرم معرفی مستقل است و مالک برند OKBIN VPN نمی‌باشد.</p>
+        تمام حقوق این سایت متعلق به سازنده میباشد و هر گونه کپی پیگرد قانونی خواهد داشت.
     </footer>
-
 </div>
-
-<script>
-    // FAQ toggle
-    document.querySelectorAll('.faq__q').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var expanded = this.getAttribute('aria-expanded') === 'true';
-            this.setAttribute('aria-expanded', !expanded);
-        });
-    });
-</script>
 
 </body>
 </html>
