@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAM C | بهینه‌ساز تصویر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.2rem;
+            color: #2d3e50;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        /* Drop zone */
+        .drop-zone {
+            background: #fefcf7;
+            border: 2px dashed #ffe2bc;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1.5rem;
+        }
+
+        .drop-zone.drag-over {
+            border-color: #e5a12e;
+            background: #fffaf0;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            background: #fefcf7;
+            border: 1px solid #fff0df;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .quality-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quality-slider {
+            width: 130px;
+            height: 6px;
+            -webkit-appearance: none;
+            background: #ffe2bc;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .quality-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #e5a12e;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .max-width-input {
+            width: 80px;
+            padding: 0.3rem 0.5rem;
+            border: 1px solid #ffe2bc;
+            border-radius: 0.8rem;
+            background: white;
+            text-align: center;
+        }
+
+        .format-radios {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .format-radios label {
+            background: #fffcf5;
+            border: 1px solid #ffe2bc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .format-radios label.active {
+            background: #f9e0a0;
+            color: #784a0e;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .image-card {
+            background: #ffffff;
+            border: 1px solid #fff0df;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .image-preview {
+            aspect-ratio: 4/3;
+            background: #fefcf7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .image-info {
+            padding: 0.8rem;
+            border-top: 1px solid #fff0df;
+        }
+
+        .file-name {
+            font-weight: 700;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.5rem;
+        }
+
+        .size-compare {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reduction-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.1rem 0.4rem;
+            border-radius: 1rem;
+            font-size: 0.65rem;
+        }
+
+        .reduction-badge.negative {
+            background: #ef4444;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-download {
+            flex: 1;
+            background: #f9e0a0;
+            border: none;
+            padding: 0.4rem;
+            border-radius: 1.5rem;
+            font-weight: 700;
+            font-size: 0.7rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            color: #784a0e;
+        }
+
+        .btn-remove {
+            background: none;
+            border: 1px solid #ffe2bc;
+            border-radius: 1.5rem;
+            padding: 0.3rem 0.6rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #ffe2bc;
+            border-radius: 2px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: #e5a12e;
+            transition: width 0.3s;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 1rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+        }
+
+        @media (max-width: 640px) {
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .format-radios {
+                justify-content: center;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+        <div>
+            <h1>RAM V.O</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN VOLUME OPTIMIZER · بهینه‌ساز تصویر</span>
+        </div>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- Drop Zone -->
+    <div id="dropZone" class="drop-zone">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e5a12e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 1rem;">
+            <path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+        </svg>
+        <p class="font-bold mb-1">تصاویر را اینجا بکشید و رها کنید</p>
+        <p class="text-sm mb-2" style="color:#b97f2e;">یا برای انتخاب کلیک کنید</p>
+        <p class="text-xs" style="color:#b97f2e;">فرمت‌های مجاز: JPG, PNG, WebP • حداکثر ۲۰ فایل • هر فایل تا ۳۰ مگابایت</p>
+        <input type="file" id="fileInput" class="hidden" accept="image/jpeg,image/png,image/webp" multiple style="display:none;">
+    </div>
+
+    <!-- Toolbar (hidden initially) -->
+    <div id="toolbar" class="toolbar" style="display: none;">
+        <div class="toolbar-info">
+            تعداد: <span id="fileCount">0</span> تصویر ·
+            صرفه‌جویی کل: <strong id="totalSaved">0 کیلوبایت</strong>
+        </div>
+        <div class="toolbar-actions" style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
+            <div class="quality-control">
+                <label>کیفیت:</label>
+                <input type="range" id="quality" class="quality-slider" min="10" max="100" value="80" step="5">
+                <span id="qualityValue" class="quality-value">0.8</span>
+            </div>
+            <div class="quality-control">
+                <label>عرض:</label>
+                <input type="number" id="maxWidth" class="max-width-input" placeholder="خودکار" min="1">
+            </div>
+            <div class="format-radios">
+                <span>فرمت:</span>
+                <label class="active"><input type="radio" name="outputFormat" value="auto" checked style="display:none;"> خودکار</label>
+                <label><input type="radio" name="outputFormat" value="image/jpeg" style="display:none;"> JPG</label>
+                <label><input type="radio" name="outputFormat" value="image/png" style="display:none;"> PNG</label>
+                <label><input type="radio" name="outputFormat" value="image/webp" style="display:none;"> WebP</label>
+            </div>
+            <button id="btnDownloadAll" class="btn btn-primary" style="display: none;">دانلود همه (ZIP)</button>
+            <button id="btnClearAll" class="btn">پاک کردن</button>
+        </div>
+    </div>
+
+    <!-- Grid for images -->
+    <div id="imageGrid" class="image-grid"></div>
+
+    <footer>🔒 فشرده‌سازی در مرورگر شما انجام می‌شود · هیچ تصویری به سرور ارسال نمی‌گردد · دانلود تکی یا گروهی به صورت ZIP</footer>
+</div>
+
+<script>
+    (function(){
+        const lang = 'fa';
+        const MAX_FILES = 20;
+        const MAX_SIZE = 30 * 1024 * 1024;
+
+        let images = [];          // { id, file, originalSize, compressedBlob, compressedSize, previewUrl, status }
+        let currentQuality = 0.8;
+
+        // DOM elements
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const toolbar = document.getElementById('toolbar');
+        const imageGrid = document.getElementById('imageGrid');
+        const qualitySlider = document.getElementById('quality');
+        const qualityValueEl = document.getElementById('qualityValue');
+        const maxWidthInput = document.getElementById('maxWidth');
+        const fileCountEl = document.getElementById('fileCount');
+        const totalSavedEl = document.getElementById('totalSaved');
+        const btnDownloadAll = document.getElementById('btnDownloadAll');
+        const btnClearAll = document.getElementById('btnClearAll');
+        const formatRadios = document.querySelectorAll('input[name="outputFormat"]');
+        const formatLabels = document.querySelectorAll('.format-radios label');
+
+        // Helper: format bytes (Persian digits)
+        function toPersianDigits(str) {
+            return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        }
+        function formatBytes(bytes) {
+            if (!bytes) return '0 B';
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(1024));
+            const val = bytes / Math.pow(1024, i);
+            return toPersianDigits(val.toFixed(1)) + ' ' + sizes[i];
+        }
+
+        // Update toolbar visibility and stats
+        function updateStats() {
+            const completed = images.filter(img => img.status === 'done');
+            const totalOriginal = completed.reduce((s, img) => s + img.originalSize, 0);
+            const totalCompressed = completed.reduce((s, img) => s + img.compressedSize, 0);
+            const saved = totalOriginal - totalCompressed;
+            fileCountEl.textContent = toPersianDigits(images.length);
+            totalSavedEl.textContent = saved > 0 ? formatBytes(saved) : '۰ B';
+            btnDownloadAll.style.display = completed.length > 0 ? 'inline-block' : 'none';
+            toolbar.style.display = images.length ? 'flex' : 'none';
+        }
+
+        // Get output format
+        function getOutputFormat() {
+            return document.querySelector('input[name="outputFormat"]:checked').value;
+        }
+
+        function getMaxWidth() {
+            const val = parseInt(maxWidthInput.value);
+            return val > 0 ? val : null;
+        }
+
+        function getFileExtension(format, originalName) {
+            if (format === 'auto') {
+                const ext = originalName.split('.').pop().toLowerCase();
+                return ext === 'jpg' || ext === 'jpeg' ? 'jpg' : ext;
+            }
+            const map = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+            return map[format] || 'jpg';
+        }
+
+        // Compress single image
+        async function compressImage(imageData) {
+            try {
+                const format = getOutputFormat();
+                const maxW = getMaxWidth();
+                const options = {
+                    maxSizeMB: 10,
+                    initialQuality: currentQuality,
+                    useWebWorker: true,
+                };
+                if (format !== 'auto') options.fileType = format;
+                if (maxW) options.maxWidthOrHeight = maxW;
+
+                const compressedBlob = await imageCompression(imageData.originalFile, options);
+                imageData.compressedBlob = compressedBlob;
+                imageData.compressedSize = compressedBlob.size;
+                imageData.status = 'done';
+
+                // Update UI card
+                const card = document.getElementById(`card-${imageData.id}`);
+                if (!card) return;
+                const newSizeSpan = card.querySelector('.size-new');
+                const reductionPercent = ((imageData.originalSize - imageData.compressedSize) / imageData.originalSize * 100).toFixed(0);
+                const isSmaller = imageData.compressedSize < imageData.originalSize;
+                newSizeSpan.innerHTML = `${formatBytes(imageData.compressedSize)} <span class="reduction-badge ${isSmaller ? '' : 'negative'}">${isSmaller ? '-' : '+'}${toPersianDigits(Math.abs(reductionPercent))}%</span>`;
+                const progressDiv = card.querySelector('.progress-bar');
+                if (progressDiv) progressDiv.style.display = 'none';
+                const actionsDiv = card.querySelector('.card-actions');
+                if (actionsDiv) actionsDiv.style.display = 'flex';
+
+                const ext = getFileExtension(format, imageData.originalFile.name);
+                const baseName = imageData.originalFile.name.replace(/\.[^/.]+$/, '');
+                const downloadBtn = card.querySelector('.btn-download');
+                const blobUrl = URL.createObjectURL(compressedBlob);
+                downloadBtn.href = blobUrl;
+                downloadBtn.download = `${baseName}-optimized.${ext}`;
+                updateStats();
+            } catch (err) {
+                console.error(err);
+                const card = document.getElementById(`card-${imageData.id}`);
+                if (card) {
+                    const newSizeSpan = card.querySelector('.size-new');
+                    newSizeSpan.innerHTML = '<span style="color:#ef4444;">خطا</span>';
+                    const progressDiv = card.querySelector('.progress-bar');
+                    if (progressDiv) progressDiv.style.display = 'none';
+                }
+                imageData.status = 'error';
+            }
+        }
+
+        // Render a new image card
+        function addImageCard(imageData) {
+            const card = document.createElement('div');
+            card.className = 'image-card';
+            card.id = `card-${imageData.id}`;
+            card.innerHTML = `
+                <div class="image-preview">
+                    <img src="${imageData.previewUrl}" alt="${imageData.originalFile.name}">
+                </div>
+                <div class="image-info">
+                    <div class="file-name" title="${imageData.originalFile.name}">${imageData.originalFile.name}</div>
+                    <div class="size-compare">
+                        <span class="size-original">${formatBytes(imageData.originalSize)}</span>
+                        <span class="size-new">در حال فشرده‌سازی...</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-bar-fill" style="width: 60%"></div></div>
+                    <div class="card-actions" style="display: none;">
+                        <a class="btn-download" download="">دانلود</a>
+                        <button class="btn-remove" data-id="${imageData.id}">✕ حذف</button>
+                    </div>
+                </div>
+            `;
+            imageGrid.appendChild(card);
+            card.querySelector('.btn-remove').addEventListener('click', () => removeImage(imageData.id));
+            return card;
+        }
+
+        async function handleFiles(files) {
+            const validFiles = Array.from(files).filter(f => f.type.startsWith('image/') && f.size <= MAX_SIZE);
+            if (validFiles.length === 0) return;
+            const slotsLeft = MAX_FILES - images.length;
+            const toAdd = validFiles.slice(0, slotsLeft);
+            if (toAdd.length === 0) return;
+
+            for (const file of toAdd) {
+                const id = Date.now() + Math.random();
+                const previewUrl = URL.createObjectURL(file);
+                const imageData = {
+                    id,
+                    originalFile: file,
+                    originalSize: file.size,
+                    compressedBlob: null,
+                    compressedSize: 0,
+                    previewUrl,
+                    status: 'compressing',
+                };
+                images.push(imageData);
+                addImageCard(imageData);
+                // start compression
+                await compressImage(imageData);
+            }
+            updateStats();
+        }
+
+        function removeImage(id) {
+            const img = images.find(i => i.id === id);
+            if (img && img.previewUrl) URL.revokeObjectURL(img.previewUrl);
+            images = images.filter(i => i.id !== id);
+            const card = document.getElementById(`card-${id}`);
+            if (card) card.remove();
+            updateStats();
+            if (images.length === 0) toolbar.style.display = 'none';
+        }
+
+        function clearAll() {
+            images.forEach(img => {
+                if (img.previewUrl) URL.revokeObjectURL(img.previewUrl);
+            });
+            images = [];
+            imageGrid.innerHTML = '';
+            toolbar.style.display = 'none';
+            maxWidthInput.value = '';
+        }
+
+        async function reconvertAll() {
+            for (const img of images) {
+                if (img.status === 'done' || img.status === 'compressing') {
+                    img.status = 'compressing';
+                    const card = document.getElementById(`card-${img.id}`);
+                    if (card) {
+                        const newSizeSpan = card.querySelector('.size-new');
+                        newSizeSpan.textContent = 'در حال فشرده‌سازی...';
+                        const progressDiv = card.querySelector('.progress-bar');
+                        if (progressDiv) progressDiv.style.display = 'block';
+                        const actionsDiv = card.querySelector('.card-actions');
+                        if (actionsDiv) actionsDiv.style.display = 'none';
+                    }
+                    await compressImage(img);
+                }
+            }
+            updateStats();
+        }
+
+        async function downloadAllAsZip() {
+            const completed = images.filter(img => img.status === 'done' && img.compressedBlob);
+            if (completed.length === 0) return;
+            if (completed.length === 1) {
+                const img = completed[0];
+                const ext = getFileExtension(getOutputFormat(), img.originalFile.name);
+                const baseName = img.originalFile.name.replace(/\.[^/.]+$/, '');
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(img.compressedBlob);
+                link.download = `${baseName}-optimized.${ext}`;
+                link.click();
+                return;
+            }
+            btnDownloadAll.textContent = 'در حال ساخت ZIP...';
+            btnDownloadAll.disabled = true;
+            try {
+                const zip = new JSZip();
+                for (const img of completed) {
+                    const ext = getFileExtension(getOutputFormat(), img.originalFile.name);
+                    const baseName = img.originalFile.name.replace(/\.[^/.]+$/, '');
+                    zip.file(`${baseName}-optimized.${ext}`, img.compressedBlob);
+                }
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(zipBlob);
+                link.download = 'optimized-images.zip';
+                link.click();
+            } catch (err) {
+                alert('خطا در ساخت فایل ZIP');
+            }
+            btnDownloadAll.textContent = 'دانلود همه (ZIP)';
+            btnDownloadAll.disabled = false;
+        }
+
+        // Event listeners
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+            fileInput.value = '';
+        });
+
+        qualitySlider.addEventListener('input', () => {
+            currentQuality = qualitySlider.value / 100;
+            qualityValueEl.textContent = currentQuality.toFixed(2);
+        });
+        qualitySlider.addEventListener('change', () => reconvertAll());
+        maxWidthInput.addEventListener('change', () => reconvertAll());
+
+        formatRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                formatLabels.forEach(lbl => {
+                    const inp = lbl.querySelector('input');
+                    lbl.classList.toggle('active', inp && inp.checked);
+                });
+                reconvertAll();
+            });
+        });
+
+        btnClearAll.addEventListener('click', clearAll);
+        btnDownloadAll.addEventListener('click', downloadAllAsZip);
+
+        // Initial quality display
+        qualityValueEl.textContent = '0.8';
+    })();
+</script>
+</body>
+</html>

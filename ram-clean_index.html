@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>RAM C | RAMTIN CLEAN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.5rem;
+            color: #2d3e50;
+        }
+
+        /* سفید و لیمویی ملایم */
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.7rem 1.6rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: #fff3e6;
+            border-color: #ffd8a3;
+            color: #bd7a24;
+        }
+
+        .btn-warning:hover {
+            background: #ffebd6;
+        }
+
+        .btn-outline {
+            background: white;
+            border-color: #ffe0b3;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 110px;
+            background: #ffffff;
+            border-radius: 1.25rem;
+            padding: 0.9rem 0.5rem;
+            text-align: center;
+            border: 1px solid #fff0df;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e5a12e;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .log-area {
+            background: #fefcf7;
+            border-radius: 1rem;
+            padding: 1rem;
+            max-height: 220px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.75rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #fff0e0;
+            color: #5a6e7c;
+        }
+
+        .quick-scan-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .tab-btn {
+            background: #fefaf2;
+            border-radius: 40px;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 1px solid #ffe2bc;
+            color: #b56f20;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: #fce6b4;
+            border-color: #f5cd8a;
+            color: #7a480c;
+        }
+
+        .file-list {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            padding: 0.5rem;
+            max-height: 450px;
+            overflow-y: auto;
+            border: 1px solid #fff0e2;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid #fff1e4;
+            font-size: 0.8rem;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .file-preview {
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #fef5e8;
+            border: 1px solid #ffe2bf;
+        }
+
+        .file-info {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .file-path {
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+            word-break: break-all;
+            font-size: 0.75rem;
+        }
+
+        .file-size {
+            background: #fef7ee;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #bb7a2c;
+        }
+
+        .delete-btn {
+            background: #fff3ea;
+            border: 1px solid #ffdbb5;
+            color: #c67f2c;
+            border-radius: 2rem;
+            padding: 0.2rem 0.9rem;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        .delete-btn:hover {
+            background: #ffebdb;
+        }
+
+        .badge-risk {
+            background: #ffe6d5;
+            color: #cc6b2c;
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.65rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 1rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+            letter-spacing: -0.3px;
+        }
+
+        .group-card {
+            background: #fffef9;
+            margin-bottom: 1rem;
+            border-radius: 1.2rem;
+            padding: 0.7rem;
+            border: 1px solid #fff0df;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" style="padding: 1.8rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+        <div>
+            <h1>RAM C</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN CLEAN · پاکساز هوشمند</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <button id="clearTempGuideBtn" class="btn"> راهنمای پاکسازی کش</button>
+            <!-- دکمه گیت‌هاب اضافه شد -->
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="quick-scan-buttons">
+        <button id="scanDesktopBtn" class="btn btn-primary"> اسکن دسکتاپ</button>
+        <button id="scanDownloadsBtn" class="btn btn-primary"> اسکن دانلودها</button>
+        <button id="scanCustomBtn" class="btn"> انتخاب پوشه دلخواه</button>
+    </div>
+
+    <div class="stats-panel">
+        <div class="stat-card"><div class="stat-number" id="totalFilesCount">0</div><div class="stat-label">فایل اسکن شده</div></div>
+        <div class="stat-card"><div class="stat-number" id="duplicateGroupsCount">0</div><div class="stat-label">گروه تکراری</div></div>
+        <div class="stat-card"><div class="stat-number" id="emptyFoldersCount">0</div><div class="stat-label">پوشه خالی</div></div>
+        <div class="stat-card"><div class="stat-number" id="suspiciousCount">0</div><div class="stat-label">فایل مشکوک (ویروس؟)</div></div>
+        <div class="stat-card"><div class="stat-number" id="largeFilesCount">0</div><div class="stat-label">حجم بالا >100MB</div></div>
+    </div>
+
+    <div class="log-area" id="logPanel">
+        📌 آماده اسکن. یکی از گزینه‌های بالا را انتخاب کنید.<br>
+        🔐 مرورگر برای دسترسی به پوشه درخواست مجوز می‌کند (لطفاً اجازه دهید).
+    </div>
+
+    <div class="results-tabs" id="tabsContainer">
+        <button data-tab="duplicates" class="tab-btn active">تکراری واقعی</button>
+        <button data-tab="large" class="tab-btn">فایل‌های حجیم</button>
+        <button data-tab="suspicious" class="tab-btn">فایل‌های خطرناک</button>
+        <button data-tab="emptyFolders" class="tab-btn">پوشه‌های خالی</button>
+        <button data-tab="allFiles" class="tab-btn">همه فایل‌ها + تصاویر</button>
+    </div>
+
+    <div id="resultsContainer" class="file-list">
+        <div style="text-align:center; padding:2rem; color:#c2aa85;">منتظر شروع اسکن...</div>
+    </div>
+
+    <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 1.2rem;">
+        <button id="deleteAllEmptyFoldersBtn" class="btn btn-warning"> حذف همه پوشه‌های خالی</button>
+        <button id="refreshStatsBtn" class="btn"> بروزرسانی آمار</button>
+    </div>
+    <footer>
+        🔒 کاملاً محلی · فایل‌ها هرگز به سرور ارسال نمی‌شوند · تکراری‌ها با SHA-256 · نمایش پیش‌نمایش تصاویر
+    </footer>
+</div>
+
+<script>
+    // ---------- متغیرها ----------
+    let currentDirHandle = null;
+    let allFiles = [];           // {name, path, size, handle, hash, isImage}
+    let emptyFolders = [];
+    let duplicateGroups = [];
+    let largeFiles = [];
+    let suspiciousFiles = [];
+
+    const logPanel = document.getElementById('logPanel');
+    const totalSpan = document.getElementById('totalFilesCount');
+    const dupSpan = document.getElementById('duplicateGroupsCount');
+    const emptySpan = document.getElementById('emptyFoldersCount');
+    const suspSpan = document.getElementById('suspiciousCount');
+    const largeSpan = document.getElementById('largeFilesCount');
+    let activeTab = 'duplicates';
+    let objectURLs = []; // برای آزادسازی حافظه
+
+    function addLog(msg) {
+        const p = document.createElement('div');
+        p.textContent = msg;
+        logPanel.appendChild(p);
+        logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function formatSize(bytes) {
+        if (!bytes) return '0 B';
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(1024));
+        return (bytes / Math.pow(1024, i)).toFixed(1) + ' ' + sizes[i];
+    }
+
+    // تشخیص تصویر
+    function isImageFile(fileName) {
+        const ext = fileName.split('.').pop().toLowerCase();
+        return ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext);
+    }
+
+    // اسکن بازگشتی
+    async function scanDirRecursive(dirHandle, relPath = '') {
+        let files = [];
+        let emptyDirs = [];
+
+        for await (const entry of dirHandle.values()) {
+            const fullPath = relPath ? `${relPath}/${entry.name}` : entry.name;
+            if (entry.kind === 'file') {
+                const file = await entry.getFile();
+                files.push({
+                    name: entry.name,
+                    path: fullPath,
+                    size: file.size,
+                    handle: entry,
+                    hash: null,
+                    isImage: isImageFile(entry.name)
+                });
+            } else if (entry.kind === 'directory') {
+                let hasContent = false;
+                for await (const _ of entry.values()) { hasContent = true; break; }
+                if (!hasContent) {
+                    emptyDirs.push({ path: fullPath, handle: entry });
+                } else {
+                    const sub = await scanDirRecursive(entry, fullPath);
+                    files.push(...sub.files);
+                    emptyDirs.push(...sub.emptyDirs);
+                }
+            }
+        }
+        return { files, emptyDirs };
+    }
+
+    // محاسبه هش
+    async function computeHash(handle) {
+        const file = await handle.getFile();
+        if (file.size === 0) return '0'.repeat(64);
+        const buffer = await file.arrayBuffer();
+        const hashBuf = await crypto.subtle.digest('SHA-256', buffer);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+
+    // پیدا کردن تکراری واقعی
+    async function findDuplicates(filesList) {
+        addLog('🔍 محاسبه هش برای تشخیص تکراری‌های واقعی...');
+        const sizeMap = new Map();
+        for (const f of filesList) {
+            if (!sizeMap.has(f.size)) sizeMap.set(f.size, []);
+            sizeMap.get(f.size).push(f);
+        }
+        const groups = [];
+        let cnt = 0;
+        for (const [size, group] of sizeMap.entries()) {
+            if (group.length < 2) continue;
+            const hashGroup = new Map();
+            for (const file of group) {
+                if (!file.hash) {
+                    file.hash = await computeHash(file.handle);
+                    cnt++;
+                    if (cnt % 15 === 0) addLog(`⚙️ هش شده: ${cnt} فایل`);
+                }
+                if (!hashGroup.has(file.hash)) hashGroup.set(file.hash, []);
+                hashGroup.get(file.hash).push(file);
+            }
+            for (const [h, arr] of hashGroup) {
+                if (arr.length > 1) groups.push(arr);
+            }
+        }
+        addLog(`✅ ${groups.length} گروه تکراری واقعی یافت شد`);
+        return groups;
+    }
+
+    // فایل‌های مشکوک (پسوندهای خطرناک + کلمات کلیدی)
+    function getSuspicious(files) {
+        const dangerous = ['.exe', '.scr', '.bat', '.cmd', '.vbs', '.ps1', '.jar', '.msi', '.com', '.dll', '.sh', '.app', '.hta', '.js', '.vbe'];
+        return files.filter(f => {
+            const ext = f.name.slice(f.name.lastIndexOf('.')).toLowerCase();
+            return dangerous.includes(ext) || f.name.includes('crack') || f.name.includes('keygen') || f.name.includes('patch');
+        });
+    }
+
+    function getLarge(files, limitMB = 100) {
+        const limit = limitMB * 1024 * 1024;
+        return files.filter(f => f.size > limit);
+    }
+
+    // ----- رندر تب با نمایش تصاویر -----
+    async function renderCurrentTab() {
+        const container = document.getElementById('resultsContainer');
+        if (!container) return;
+        // پاک کردن URLهای قبلی
+        objectURLs.forEach(url => URL.revokeObjectURL(url));
+        objectURLs = [];
+
+        if (activeTab === 'duplicates') {
+            if (!duplicateGroups.length) { container.innerHTML = '<div style="padding:1rem;">هیچ فایل تکراری واقعی یافت نشد</div>'; return; }
+            let html = '';
+            for (let g of duplicateGroups) {
+                html += `<div class="group-card"><div class="badge-risk" style="background:#fff0e0;">گروه تکراری (${formatSize(g[0].size)})</div>`;
+                for (let f of g) {
+                    html += `<div class="file-item">
+                                <div class="file-info">
+                                    ${f.isImage ? '<div style="width:36px;height:36px;background:#fef0e2;border-radius:8px;display:flex;align-items:center;justify-content:center;">🖼️</div>' : '<div style="width:36px;"></div>'}
+                                    <span class="file-path">📄 ${f.path}</span>
+                                    <span class="file-size">${formatSize(f.size)}</span>
+                                </div>
+                                <button class="delete-btn" data-path="${f.path}" data-idx="${getFileIndex(f)}">حذف</button>
+                             </div>`;
+                }
+                html += `</div>`;
+            }
+            container.innerHTML = html;
+            attachDeleteEvents();
+        } 
+        else if (activeTab === 'large') {
+            if (!largeFiles.length) { container.innerHTML = '<div style="padding:1rem;">فایل حجیم بالای 100MB یافت نشد</div>'; return; }
+            let html = `<div class="file-item" style="background:#fff9f0;"><span>فایل</span><span>حجم</span><span></span></div>`;
+            for (let f of largeFiles) {
+                html += `<div class="file-item">
+                            <div class="file-info">
+                                ${f.isImage ? '<div style="width:36px;">🖼️</div>' : '<div style="width:36px;"></div>'}
+                                <span class="file-path">🐘 ${f.path}</span>
+                                <span class="file-size">${formatSize(f.size)}</span>
+                            </div>
+                            <button class="delete-btn" data-idx="${getFileIndex(f)}">حذف</button>
+                         </div>`;
+            }
+            container.innerHTML = html;
+            attachDeleteEvents();
+        }
+        else if (activeTab === 'suspicious') {
+            if (!suspiciousFiles.length) { container.innerHTML = '<div style="padding:1rem;">فایل خطرناک (ویروسی) یافت نشد</div>'; return; }
+            let html = '';
+            for (let f of suspiciousFiles) {
+                html += `<div class="file-item">
+                            <div class="file-info">
+                                <span class="badge-risk">⚠️ خطرناک</span>
+                                <span class="file-path">${f.path}</span>
+                                <span class="file-size">${formatSize(f.size)}</span>
+                            </div>
+                            <button class="delete-btn" data-idx="${getFileIndex(f)}">حذف</button>
+                         </div>`;
+            }
+            container.innerHTML = html;
+            attachDeleteEvents();
+        }
+        else if (activeTab === 'emptyFolders') {
+            if (!emptyFolders.length) { container.innerHTML = '<div style="padding:1rem;">پوشه خالی وجود ندارد</div>'; return; }
+            let html = '';
+            emptyFolders.forEach((fol, idx) => {
+                html += `<div class="file-item">
+                            <span class="file-path">📁 ${fol.path}</span>
+                            <button class="delete-btn empty-folder-del" data-folder-idx="${idx}">حذف پوشه</button>
+                         </div>`;
+            });
+            container.innerHTML = html;
+            document.querySelectorAll('.empty-folder-del').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const idx = parseInt(btn.dataset.folderIdx);
+                    const folder = emptyFolders[idx];
+                    if (confirm(`پوشه خالی "${folder.path}" حذف شود؟`)) {
+                        try {
+                            await folder.handle.remove();
+                            addLog(`🗑️ پوشه خالی حذف: ${folder.path}`);
+                            emptyFolders.splice(idx,1);
+                            renderCurrentTab();
+                            updateStats();
+                        } catch(e) { addLog(`خطا: ${e.message}`); }
+                    }
+                });
+            });
+        }
+        else if (activeTab === 'allFiles') {
+            if (!allFiles.length) { container.innerHTML = '<div style="padding:1rem;">فایلی یافت نشد</div>'; return; }
+            let html = `<div class="file-item" style="background:#fff9f2;"><span>پیش‌نمایش</span><span>مسیر</span><span>حجم</span><span></span></div>`;
+            for (let f of allFiles) {
+                let previewHtml = '';
+                if (f.isImage) {
+                    try {
+                        const fileBlob = await f.handle.getFile();
+                        const url = URL.createObjectURL(fileBlob);
+                        objectURLs.push(url);
+                        previewHtml = `<img src="${url}" class="file-preview" style="width:36px;height:36px;">`;
+                    } catch(e) { previewHtml = `<div style="width:36px;">🖼️</div>`; }
+                } else {
+                    previewHtml = `<div style="width:36px; text-align:center;">📄</div>`;
+                }
+                html += `<div class="file-item">
+                            <div class="file-info">
+                                ${previewHtml}
+                                <span class="file-path">${f.path}</span>
+                                <span class="file-size">${formatSize(f.size)}</span>
+                            </div>
+                            <button class="delete-btn" data-idx="${getFileIndex(f)}">حذف</button>
+                         </div>`;
+            }
+            container.innerHTML = html;
+            attachDeleteEvents();
+        }
+    }
+
+    function getFileIndex(fileObj) {
+        return allFiles.findIndex(f => f.path === fileObj.path && f.size === fileObj.size);
+    }
+
+    async function deleteFileByIndex(idx) {
+        if (idx < 0 || idx >= allFiles.length) return false;
+        const file = allFiles[idx];
+        try {
+            await file.handle.remove();
+            addLog(`✅ حذف شد: ${file.path}`);
+            allFiles.splice(idx, 1);
+            await reanalyzeAll();
+            updateStats();
+            renderCurrentTab();
+            return true;
+        } catch(e) {
+            addLog(`❌ خطا در حذف: ${e.message}`);
+            return false;
+        }
+    }
+
+    function attachDeleteEvents() {
+        document.querySelectorAll('.delete-btn[data-idx]').forEach(btn => {
+            btn.removeEventListener('click', window._delHandler);
+            const handler = async () => {
+                const idx = parseInt(btn.dataset.idx);
+                if (!isNaN(idx)) await deleteFileByIndex(idx);
+            };
+            btn.addEventListener('click', handler);
+            window._delHandler = handler;
+        });
+    }
+
+    async function reanalyzeAll() {
+        addLog('🔄 بازتحلیل داده‌ها...');
+        for (let f of allFiles) {
+            if (!f.hash && f.size > 0) f.hash = await computeHash(f.handle);
+        }
+        duplicateGroups = await findDuplicates(allFiles);
+        largeFiles = getLarge(allFiles);
+        suspiciousFiles = getSuspicious(allFiles);
+        if (currentDirHandle) {
+            const newScan = await scanDirRecursive(currentDirHandle, '');
+            emptyFolders = newScan.emptyDirs;
+        }
+    }
+
+    function updateStats() {
+        totalSpan.innerText = allFiles.length;
+        dupSpan.innerText = duplicateGroups.length;
+        emptySpan.innerText = emptyFolders.length;
+        suspSpan.innerText = suspiciousFiles.length;
+        largeSpan.innerText = largeFiles.length;
+    }
+
+    // اسکن کامل با هندل
+    async function performScan(dirHandle) {
+        currentDirHandle = dirHandle;
+        addLog(`📁 اسکن پوشه: ${dirHandle.name}`);
+        const { files, emptyDirs } = await scanDirRecursive(dirHandle, '');
+        allFiles = files;
+        emptyFolders = emptyDirs;
+        addLog(`🔎 ${allFiles.length} فایل یافت شد. محاسبه هش...`);
+        for (let i=0; i<allFiles.length; i++) {
+            if (allFiles[i].size===0) allFiles[i].hash = '0'.repeat(64);
+            else {
+                if (i%40===0) addLog(`هش: ${i+1}/${allFiles.length}`);
+                allFiles[i].hash = await computeHash(allFiles[i].handle);
+            }
+        }
+        duplicateGroups = await findDuplicates(allFiles);
+        largeFiles = getLarge(allFiles);
+        suspiciousFiles = getSuspicious(allFiles);
+        updateStats();
+        renderCurrentTab();
+        addLog(`✅ اسکن تمام شد. ${duplicateGroups.length} گروه تکراری, ${emptyFolders.length} پوشه خالی.`);
+    }
+
+    // دکمه‌های سریع
+    async function openFolderAndScan(startPathHint = '') {
+        try {
+            const opts = {};
+            if (startPathHint === 'desktop') opts.startIn = 'desktop';
+            else if (startPathHint === 'downloads') opts.startIn = 'downloads';
+            const dirHandle = await window.showDirectoryPicker(opts);
+            await performScan(dirHandle);
+        } catch (err) {
+            if (err.name !== 'AbortError') addLog(`خطا: ${err.message}`);
+            else addLog('انتخاب پوشه لغو شد.');
+        }
+    }
+
+    document.getElementById('scanDesktopBtn').addEventListener('click', () => openFolderAndScan('desktop'));
+    document.getElementById('scanDownloadsBtn').addEventListener('click', () => openFolderAndScan('downloads'));
+    document.getElementById('scanCustomBtn').addEventListener('click', () => openFolderAndScan());
+
+    document.getElementById('clearTempGuideBtn').addEventListener('click', () => {
+        alert('🧹 پاکسازی کش و فایل‌های موقت:\n\n1- در این ابزار می‌توانید پوشه Temp ویندوز را انتخاب کنید (C:\\Users\\YourUser\\AppData\\Local\\Temp)\n2- سپس در تب «همه فایل‌ها» فایل‌های اضافی را حذف کنید.\n3- برای پاکسازی کش مرورگر: Ctrl+Shift+Delete\n4- برای اجرای Disk Cleanup: Win+R -> cleanmgr');
+    });
+
+    document.getElementById('deleteAllEmptyFoldersBtn').addEventListener('click', async () => {
+        if (!emptyFolders.length) { alert('هیچ پوشه خالی نیست'); return; }
+        if(confirm(`${emptyFolders.length} پوشه خالی حذف شوند؟`)) {
+            for (let i=emptyFolders.length-1; i>=0; i--) {
+                try {
+                    await emptyFolders[i].handle.remove();
+                    addLog(`حذف پوشه خالی: ${emptyFolders[i].path}`);
+                    emptyFolders.splice(i,1);
+                } catch(e) { addLog(`خطا: ${e.message}`); }
+            }
+            renderCurrentTab();
+            updateStats();
+        }
+    });
+
+    document.getElementById('refreshStatsBtn').addEventListener('click', () => {
+        updateStats();
+        renderCurrentTab();
+    });
+
+    // تب ها
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeTab = btn.dataset.tab;
+            renderCurrentTab();
+        });
+    });
+</script>
+</body>
+</html>

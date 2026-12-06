@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAM C | تست تایپ فارسی – سرعت و دقت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.2rem;
+            color: #2d3e50;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 1rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+        }
+
+        /* ========== استایل‌های اختصاصی تست تایپ ========== */
+        .typing-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .mode-selection {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .mode-btn {
+            padding: 0.6rem 1.25rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.75rem;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+        .mode-btn.active {
+            background: #f9e0a0;
+            color: #784a0e;
+            border-color: #f9e0a0;
+        }
+        .mode-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-box {
+            background: #fefcf7;
+            border: 2px solid #fff0df;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2d3e50;
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            margin-top: 0.25rem;
+        }
+        .stat-record-label {
+            font-size: 0.6rem;
+            color: #e5a12e;
+            font-weight: 700;
+            min-height: 1rem;
+        }
+        .stat-box.showing-record .stat-value {
+            color: #e5a12e;
+        }
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #fff0e2;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #e5a12e;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .text-display-wrapper {
+            position: relative;
+        }
+        .text-display {
+            background: #fefcf7;
+            border: 3px solid #fff0df;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            line-height: 2.2;
+            direction: rtl;
+            text-align: right;
+            max-height: 250px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .text-display .cg.correct {
+            color: #10b981;
+        }
+        .text-display .cg.incorrect {
+            color: #ef4444;
+            background: #fee2e2;
+            text-decoration: underline wavy;
+        }
+        .text-display .cg.current {
+            background: #f9e0a0;
+            color: #784a0e;
+            border-radius: 2px;
+            animation: blink 1s infinite;
+        }
+        .text-display .cg.pending {
+            color: #bfae95;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.6} }
+        #typingInput {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            font-size: 1.1rem;
+            background: #ffffff;
+            border: 3px solid #fff0df;
+            border-radius: 1rem;
+            color: #2d3e50;
+            direction: rtl;
+            text-align: right;
+        }
+        #typingInput:focus {
+            outline: none;
+            border-color: #e5a12e;
+        }
+        .action-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.75rem;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .action-btn.primary {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+        .action-btn.success {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+        .countdown-overlay, .pause-overlay, .start-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,254,247,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 1rem;
+            z-index: 10;
+        }
+        .countdown-overlay.show, .pause-overlay.show, .start-overlay:not(.hidden) {
+            display: flex;
+        }
+        .countdown-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #e5a12e;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+        .start-overlay-btn {
+            padding: 0.75rem 2rem;
+            background: #f9e0a0;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #784a0e;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: #ffffff;
+            border: 3px solid #fff0d6;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            max-width: 400px;
+            width: 90%;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ffe2bc;
+            background: #fffcf5;
+            cursor: pointer;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .result-item {
+            background: #fefcf7;
+            border: 2px solid #fff0df;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        .result-value.highlight {
+            color: #e5a12e;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .share-text-box {
+            background: #fefcf7;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            white-space: pre-line;
+        }
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d3e50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 300;
+        }
+        .toast.show { opacity: 1; }
+        @media (max-width: 640px) {
+            .stats-bar { gap: 0.4rem; }
+            .stat-box { padding: 0.4rem; }
+            .text-display { font-size: 1rem; padding: 1rem; }
+            .mode-btn { padding: 0.5rem 0.4rem; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
+        <div>
+            <h1>RAM T.CH</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN TYPE CHALLENGE · تست تایپ حرفه‌ای</span>
+        </div>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="typing-container">
+        <div class="mode-selection">
+            <button class="mode-btn" data-time="30">۳۰ ثانیه</button>
+            <button class="mode-btn active" data-time="60">۱ دقیقه</button>
+            <button class="mode-btn" data-time="120">۲ دقیقه</button>
+            <button class="mode-btn" data-time="300">۵ دقیقه</button>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-box" id="wpmStatBox"><div class="stat-record-label" id="wpmRecordLabel"></div><div class="stat-value" id="wpmStat">—</div><div class="stat-label">کلمه/دقیقه</div></div>
+            <div class="stat-box" id="accStatBox"><div class="stat-record-label" id="accRecordLabel"></div><div class="stat-value" id="accuracyStat">—</div><div class="stat-label">دقت</div></div>
+            <div class="stat-box"><div class="stat-record-label"></div><div class="stat-value" id="timeStat">۶۰</div><div class="stat-label">ثانیه</div></div>
+            <div class="stat-box"><div class="stat-record-label"></div><div class="stat-value" id="charsStat">—</div><div class="stat-label">کاراکتر</div></div>
+        </div>
+        <div class="progress-container"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div></div>
+        <div class="text-display-wrapper">
+            <div class="text-display" id="textDisplay"><span id="textContent"></span></div>
+            <div class="countdown-overlay" id="countdownOverlay"><div class="countdown-number" id="countdownNumber">۳</div></div>
+            <div class="pause-overlay" id="pauseOverlay"><div class="pause-text" style="font-size:1.5rem;">⏸️ توقف موقت</div><div class="pause-subtext">برای ادامه کلیک کنید</div></div>
+            <div class="start-overlay hidden" id="startOverlay"><button class="start-overlay-btn" id="startBtn">⌨️ شروع تایپ</button></div>
+        </div>
+        <input type="text" id="typingInput" placeholder="دکمه شروع را بزنید..." autocomplete="off" spellcheck="false" disabled>
+        <div class="action-row" id="actionRow">
+            <button class="action-btn primary" id="restartBtn" data-show="idle finished active">شروع مجدد</button>
+            <button class="action-btn" id="pauseBtn" data-show="active">⏸️ توقف</button>
+            <button class="action-btn" id="newTextBtn" data-show="finished">متن جدید</button>
+            <button class="action-btn" id="statsBtn" data-show="finished">📊 رکوردها</button>
+        </div>
+    </div>
+    <footer>🔒 بهترین رکورد شما در مرورگر ذخیره می‌شود · تمرین کنید و سرعت تایپ خود را افزایش دهید</footer>
+</div>
+
+<div class="modal-overlay" id="resultsModal"><div class="modal"><div class="modal-header"><span class="modal-title">نتیجه تست</span><button class="modal-close" id="closeResults">✕</button></div><div class="results-grid"><div class="result-item"><div class="result-value highlight" id="resultWpm">۰</div><div class="result-label">کلمه/دقیقه</div></div><div class="result-item"><div class="result-value" id="resultAccuracy">۱۰۰٪</div><div class="result-label">دقت</div></div><div class="result-item"><div class="result-value" id="resultChars">۰</div><div class="result-label">کاراکتر صحیح</div></div><div class="result-item"><div class="result-value" id="resultErrors">۰</div><div class="result-label">خطا</div></div></div><div style="display:flex; gap:0.75rem;"><button class="action-btn primary" id="tryAgainBtn">تلاش مجدد</button><button class="action-btn success" id="shareResultBtn">اشتراک</button></div></div></div>
+<div class="modal-overlay" id="shareModal"><div class="modal"><div class="modal-header"><span class="modal-title">اشتراک نتیجه</span><button class="modal-close" id="closeShare">✕</button></div><div class="share-text-box" id="shareTextBox"></div><div class="share-buttons" style="display:flex; gap:0.5rem;"><button class="action-btn" id="copyShareBtn">کپی متن</button><button class="action-btn" id="telegramShareBtn" style="background:#0088cc; color:white;">تلگرام</button></div></div></div>
+<div class="modal-overlay" id="statsModal"><div class="modal"><div class="modal-header"><span class="modal-title">رکوردهای شما</span><button class="modal-close" id="closeStats">✕</button></div><div id="statsContent" class="results-grid"></div><button class="action-btn" id="clearStatsBtn" style="background:#ef4444; color:white; border-color:#ef4444;">پاک کردن همه رکوردها</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+    const IS_EN = false; // always Persian for this version
+    // گسترده‌ترین لیست کلمات فارسی (بیش از ۵۰۰ کلمه)
+    const persianWords = [
+        'من', 'تو', 'او', 'ما', 'شما', 'آنها', 'این', 'آن', 'خود', 'هم', 'کسی', 'هیچکس', 'همه', 'هرکس',
+        'آسمان', 'زمین', 'خورشید', 'ماه', 'ستاره', 'ابر', 'باران', 'برف', 'باد', 'هوا', 'طوفان', 'رعد', 'برق',
+        'مه', 'تگرگ', 'رنگین‌کمان', 'غروب', 'طلوع', 'افق', 'فصل', 'بهار', 'تابستان', 'پاییز', 'زمستان',
+        'دریا', 'رودخانه', 'کوه', 'دشت', 'جنگل', 'بیابان', 'چشمه', 'آبشار', 'دره', 'تپه', 'ساحل', 'جزیره',
+        'درخت', 'گل', 'برگ', 'ریشه', 'شاخه', 'بوته', 'چمن', 'علف', 'باغ', 'گلخانه', 'گربه', 'سگ', 'اسب', 'پرنده',
+        'ماهی', 'پروانه', 'مورچه', 'زنبور', 'خرگوش', 'آهو', 'شیر', 'ببر', 'عقاب', 'کبوتر', 'گنجشک', 'طوطی',
+        'لاک‌پشت', 'دلفین', 'نهنگ', 'پدر', 'مادر', 'برادر', 'خواهر', 'دوست', 'همسایه', 'معلم', 'خانواده',
+        'فرزند', 'نوزاد', 'بچه', 'جوان', 'بزرگسال', 'پیر', 'مرد', 'زن', 'همسر', 'عمو', 'خاله', 'دایی', 'عمه',
+        'دست', 'پا', 'سر', 'چشم', 'گوش', 'دهان', 'قلب', 'مغز', 'بدن', 'روح', 'انگشت', 'بازو', 'شانه', 'زانو',
+        'پیشانی', 'لب', 'دندان', 'زبان', 'گلو', 'سینه', 'کمر', 'گردن', 'آب', 'نان', 'برنج', 'گوشت', 'مرغ',
+        'سبزی', 'میوه', 'سیب', 'پرتقال', 'انگور', 'هندوانه', 'گردو', 'بادام', 'پسته', 'عسل', 'شکر', 'نمک',
+        'فلفل', 'روغن', 'کره', 'پنیر', 'ماست', 'چای', 'قهوه', 'شیر', 'آبمیوه', 'دوغ', 'بستنی', 'کیک', 'شکلات',
+        'غذا', 'صبحانه', 'ناهار', 'شام', 'خانه', 'اتاق', 'آشپزخانه', 'حمام', 'پنجره', 'دیوار', 'سقف', 'کف',
+        'پله', 'بالکن', 'میز', 'صندلی', 'تخت', 'مبل', 'فرش', 'پرده', 'آینه', 'چراغ', 'ساعت', 'تلویزیون',
+        'یخچال', 'اجاق', 'قابلمه', 'بشقاب', 'لیوان', 'قاشق', 'چنگال', 'چاقو', 'کتاب', 'قلم', 'کاغذ', 'دفتر',
+        'پیراهن', 'شلوار', 'کفش', 'جوراب', 'کلاه', 'روسری', 'کت', 'پالتو', 'دستکش', 'عینک', 'کیف', 'چتر',
+        'ماشین', 'هواپیما', 'قطار', 'کشتی', 'دوچرخه', 'موتور', 'اتوبوس', 'تاکسی', 'مترو', 'پرواز', 'جاده',
+        'خیابان', 'چهارراه', 'پل', 'تونل', 'فرودگاه', 'ایستگاه', 'پارکینگ', 'ترافیک', 'بنزین', 'شهر', 'روستا',
+        'کشور', 'جهان', 'مدرسه', 'دانشگاه', 'بیمارستان', 'داروخانه', 'فروشگاه', 'بازار', 'رستوران', 'کتابخانه',
+        'موزه', 'پارک', 'مسجد', 'سینما', 'ورزشگاه', 'هتل', 'اداره', 'کارخانه', 'شادی', 'غم', 'عشق', 'امید',
+        'ترس', 'خنده', 'گریه', 'خشم', 'تعجب', 'آرامش', 'هیجان', 'نگرانی', 'خستگی', 'شجاعت', 'صبر', 'حسرت',
+        'افتخار', 'شرم', 'حسادت', 'مهربانی', 'خوب', 'بد', 'زیبا', 'بزرگ', 'کوچک', 'سریع', 'آهسته', 'گرم', 'سرد',
+        'تازه', 'سفید', 'سیاه', 'قرمز', 'آبی', 'سبز', 'زرد', 'نارنجی', 'بنفش', 'صورتی', 'طلایی', 'جدید', 'قدیم',
+        'نرم', 'سخت', 'آسان', 'مشکل', 'ساده', 'پیچیده', 'سنگین', 'سبک', 'بلند', 'کوتاه', 'پهن', 'باریک', 'عمیق',
+        'روشن', 'تاریک', 'تمیز', 'کثیف', 'خشک', 'شیرین', 'تلخ', 'ترش', 'شور', 'تند', 'ملایم', 'نزدیک', 'دور',
+        'راست', 'چپ', 'رفتن', 'آمدن', 'دیدن', 'شنیدن', 'خوردن', 'نوشیدن', 'خوابیدن', 'بیدار', 'نشستن', 'ایستادن',
+        'گفتن', 'نوشتن', 'خواندن', 'فهمیدن', 'دانستن', 'آموختن', 'ساختن', 'شکستن', 'بریدن', 'دوختن', 'پختن',
+        'شستن', 'خشک‌کردن', 'پوشیدن', 'برداشتن', 'گذاشتن', 'انداختن', 'کشیدن', 'فشار', 'بستن', 'خریدن', 'فروختن',
+        'دادن', 'گرفتن', 'بردن', 'آوردن', 'فرستادن', 'رسیدن', 'برگشتن', 'پرسیدن', 'جستجو', 'پیدا', 'گم', 'تلاش',
+        'کوشش', 'موفق', 'شکست', 'پیروزی', 'صبح', 'ظهر', 'عصر', 'شب', 'نیمه‌شب', 'سحر', 'روز', 'هفته', 'ماه', 'سال',
+        'ساعت', 'دقیقه', 'ثانیه', 'لحظه', 'امروز', 'دیروز', 'فردا', 'همیشه', 'هرگز', 'گاهی', 'اکنون', 'قبلا', 'بعدا',
+        'زود', 'دیر', 'تاریخ', 'قرن', 'دهه', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده',
+        'صد', 'هزار', 'میلیون', 'زیاد', 'کم', 'بیشتر', 'کمتر', 'خیلی', 'اندکی', 'تمام', 'نیمه', 'بخش', 'قسمت',
+        'نصف', 'دوبرابر', 'اول', 'آخر', 'وسط', 'کامپیوتر', 'موبایل', 'اینترنت', 'برنامه', 'نرم‌افزار', 'سخت‌افزار',
+        'وب‌سایت', 'ایمیل', 'رمز', 'پیام', 'تماس', 'دوربین', 'صفحه', 'کلید', 'موس', 'پرینتر', 'شبکه', 'سرور',
+        'فایل', 'پوشه', 'دانلود', 'آپلود', 'جستجو', 'هوش‌مصنوعی', 'رایانش', 'داده', 'اپلیکیشن', 'دانش', 'علم',
+        'کار', 'شغل', 'درس', 'امتحان', 'نمره', 'مدرک', 'تجربه', 'مهارت', 'پروژه', 'جلسه', 'گزارش', 'حقوق', 'مدیر',
+        'کارمند', 'همکار', 'مشتری', 'قرارداد', 'بودجه', 'باید', 'شاید', 'حتما', 'البته', 'بله', 'خیر', 'لطفا',
+        'ممنون', 'متشکر', 'ببخشید', 'اینجا', 'آنجا', 'کجا', 'چرا', 'چگونه', 'چه', 'کی', 'کدام', 'چند', 'بالا',
+        'پایین', 'جلو', 'عقب', 'داخل', 'خارج', 'کنار', 'روبرو', 'پشت', 'زیر', 'زندگی', 'مرگ', 'آزادی', 'صلح', 'جنگ',
+        'عدالت', 'قانون', 'حقوق', 'وظیفه', 'مسئولیت', 'فرهنگ', 'هنر', 'موسیقی', 'نقاشی', 'ادبیات', 'تاریخ', 'جغرافیا',
+        'ریاضی', 'فیزیک', 'سلامت', 'ورزش', 'تغذیه', 'بهداشت', 'درمان', 'دارو', 'پزشک', 'بیماری', 'تندرستی', 'انرژی',
+        'اقتصاد', 'تجارت', 'صنعت', 'کشاورزی', 'تولید', 'صادرات', 'واردات', 'سرمایه', 'سود', 'زیان'
+    ];
+    const words = persianWords;
+
+    let state = {
+        currentText: '', currentIndex: 0, timeLimit: 60, timeRemaining: 60, isRunning: false,
+        isFinished: false, isCountingDown: false, isPaused: false, correctChars: 0, incorrectChars: 0,
+        totalTyped: 0, startTime: null, timerInterval: null, countdownInterval: null, bestScores: {},
+        lastResult: null, shareText: '', uiState: 'idle' // idle, active, finished
+    };
+
+    const elements = {
+        textDisplay: document.getElementById('textDisplay'), textContent: document.getElementById('textContent'),
+        typingInput: document.getElementById('typingInput'), wpmStat: document.getElementById('wpmStat'),
+        accuracyStat: document.getElementById('accuracyStat'), timeStat: document.getElementById('timeStat'),
+        charsStat: document.getElementById('charsStat'), progressFill: document.getElementById('progressFill'),
+        countdownOverlay: document.getElementById('countdownOverlay'), countdownNumber: document.getElementById('countdownNumber'),
+        resultsModal: document.getElementById('resultsModal'), statsModal: document.getElementById('statsModal'),
+        shareModal: document.getElementById('shareModal'), toast: document.getElementById('toast'),
+        startOverlay: document.getElementById('startOverlay'), pauseOverlay: document.getElementById('pauseOverlay'),
+        restartBtn: document.getElementById('restartBtn'), pauseBtn: document.getElementById('pauseBtn'),
+        newTextBtn: document.getElementById('newTextBtn'), statsBtn: document.getElementById('statsBtn')
+    };
+    const modeBtns = document.querySelectorAll('.mode-btn');
+
+    function toPersian(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+    function showToast(msg) { elements.toast.textContent = msg; elements.toast.classList.add('show'); setTimeout(()=>elements.toast.classList.remove('show'),2000); }
+    function updateUIState(uiState) {
+        state.uiState = uiState;
+        const idle = uiState === 'idle', active = uiState === 'active', finished = uiState === 'finished';
+        if(idle){ elements.startOverlay.classList.remove('hidden'); elements.textDisplay.classList.add('no-scroll'); elements.textContent.classList.add('blurred'); elements.typingInput.disabled=true; elements.typingInput.placeholder='دکمه شروع را بزنید...'; }
+        if(active){ elements.startOverlay.classList.add('hidden'); elements.textDisplay.classList.remove('no-scroll'); elements.textContent.classList.remove('blurred'); elements.typingInput.disabled=false; elements.typingInput.placeholder='اینجا تایپ کنید...'; document.querySelectorAll('.stat-record-label').forEach(l=>l.textContent=''); document.querySelectorAll('.stat-box').forEach(b=>b.classList.remove('showing-record')); }
+        if(finished){ elements.startOverlay.classList.add('hidden'); elements.typingInput.disabled=true; }
+        document.querySelectorAll('#actionRow .action-btn[data-show]').forEach(btn=>{
+            const shows = btn.dataset.show.split(' ');
+            btn.style.display = shows.includes(uiState) ? 'flex' : 'none';
+        });
+    }
+
+    function loadBestScores() { try { state.bestScores = JSON.parse(localStorage.getItem('typing_best_scores')) || {}; } catch(e){ state.bestScores={}; } }
+    function saveBestScores() { localStorage.setItem('typing_best_scores', JSON.stringify(state.bestScores)); }
+    function showRecordStats() {
+        const key = `${state.timeLimit}s`;
+        const rec = state.bestScores[key];
+        if(rec){
+            elements.wpmStat.textContent = toPersian(rec.wpm);
+            elements.accuracyStat.textContent = toPersian(rec.accuracy) + '٪';
+            elements.timeStat.textContent = toPersian(state.timeLimit);
+            document.getElementById('wpmRecordLabel').textContent = 'رکورد';
+            document.getElementById('accRecordLabel').textContent = 'رکورد';
+            document.getElementById('wpmStatBox').classList.add('showing-record');
+            document.getElementById('accStatBox').classList.add('showing-record');
+        } else {
+            elements.wpmStat.textContent = '—'; elements.accuracyStat.textContent = '—';
+            elements.timeStat.textContent = toPersian(state.timeLimit);
+            document.getElementById('wpmRecordLabel').textContent = '';
+            document.getElementById('accRecordLabel').textContent = '';
+            document.getElementById('wpmStatBox').classList.remove('showing-record');
+            document.getElementById('accStatBox').classList.remove('showing-record');
+        }
+        elements.charsStat.textContent = '—';
+        document.querySelectorAll('#timeStatBox, #charsStatBox').forEach(b=>b.classList.remove('showing-record'));
+        elements.progressFill.style.width = '0%';
+    }
+
+    function selectRandomText() {
+        let minLen = Math.max(500, Math.ceil((state.timeLimit/60)*250));
+        let shuffled = [...words].sort(()=>Math.random()-0.5);
+        let selected = [], total=0;
+        for(let i=0; i<shuffled.length && total<minLen; i++){
+            selected.push(shuffled[i]);
+            total += shuffled[i].length + 1;
+        }
+        state.currentText = selected.join(' ').trim();
+        renderText();
+    }
+
+    function normalizeChar(ch) {
+        const map = {'ي':'ی','ك':'ک','أ':'ا','إ':'ا','آ':'ا','ؤ':'و','ئ':'ی','ة':'ه','٠':'۰','١':'۱','٢':'۲','٣':'۳','٤':'۴','٥':'۵','٦':'۶','٧':'۷','٨':'۸','٩':'۹'};
+        ch = ch.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u200B-\u200D\u200C\uFEFF]/g,'');
+        return map[ch] || ch;
+    }
+
+    function renderText() {
+        let chars = state.currentText.split('');
+        let html = '';
+        for(let i=0; i<chars.length; i++){
+            let cls = 'cg ';
+            if(i < state.currentIndex) cls += 'correct';
+            else if(i === state.currentIndex) cls += 'current';
+            else cls += 'pending';
+            html += `<span class="${cls}">${chars[i]}</span>`;
+        }
+        elements.textContent.innerHTML = html;
+    }
+
+    function updateStats() {
+        if(state.uiState !== 'active') return;
+        let elapsed = (state.timeLimit - state.timeRemaining) / 60;
+        let wpm = elapsed === 0 ? 0 : Math.round((state.correctChars/5) / elapsed);
+        let acc = (state.correctChars+state.incorrectChars)===0 ? 100 : Math.round((state.correctChars/(state.correctChars+state.incorrectChars))*100);
+        elements.wpmStat.textContent = toPersian(wpm);
+        elements.accuracyStat.textContent = toPersian(acc) + '٪';
+        elements.timeStat.textContent = toPersian(state.timeRemaining);
+        elements.charsStat.textContent = toPersian(state.correctChars);
+        let progress = (state.totalTyped / state.currentText.length) * 100;
+        elements.progressFill.style.width = progress + '%';
+    }
+
+    function handleInput(e) {
+        if(!state.isRunning) return;
+        let inputVal = elements.typingInput.value;
+        let textChars = state.currentText.split('');
+        let inputChars = inputVal.split('');
+        state.correctChars = 0; state.incorrectChars = 0;
+        for(let i=0; i<inputChars.length && i<textChars.length; i++){
+            if(normalizeChar(inputChars[i]) === normalizeChar(textChars[i])) state.correctChars++;
+            else state.incorrectChars++;
+        }
+        state.totalTyped = inputChars.length;
+        state.currentIndex = inputChars.length;
+        renderText();
+        updateStats();
+        if(inputChars.length >= textChars.length) finishTest();
+        // auto scroll
+        let currentSpan = elements.textContent.children[state.currentIndex];
+        if(currentSpan) currentSpan.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    function calculateWPM() { let elapsed = (state.timeLimit - state.timeRemaining)/60; return elapsed===0 ? 0 : Math.round((state.correctChars/5)/elapsed); }
+    function calculateAccuracy() { let total = state.correctChars+state.incorrectChars; return total===0 ? 100 : Math.round((state.correctChars/total)*100); }
+
+    function finishTest() {
+        if(state.timerInterval) clearInterval(state.timerInterval);
+        state.isRunning = false; state.isFinished = true;
+        let wpm = calculateWPM(), acc = calculateAccuracy();
+        let key = `${state.timeLimit}s`;
+        let isNew = !state.bestScores[key] || wpm > state.bestScores[key].wpm;
+        if(isNew && wpm>0){ state.bestScores[key] = {wpm, accuracy:acc, date:new Date().toISOString()}; saveBestScores(); }
+        state.lastResult = {wpm, acc, timeLimit:state.timeLimit, correctChars:state.correctChars, incorrectChars:state.incorrectChars};
+        document.getElementById('resultWpm').textContent = toPersian(wpm);
+        document.getElementById('resultAccuracy').textContent = toPersian(acc) + '٪';
+        document.getElementById('resultChars').textContent = toPersian(state.correctChars);
+        document.getElementById('resultErrors').textContent = toPersian(state.incorrectChars);
+        elements.resultsModal.classList.add('show');
+        updateUIState('finished');
+        setSettingsDisabled(false);
+    }
+
+    function startTest() {
+        if(state.isRunning) return;
+        state.isRunning = true; state.isFinished = false; state.startTime = Date.now();
+        state.timeRemaining = state.timeLimit; state.correctChars = 0; state.incorrectChars = 0; state.totalTyped = 0; state.currentIndex = 0;
+        elements.typingInput.value = ''; renderText(); updateStats();
+        updateUIState('active');
+        setSettingsDisabled(true);
+        if(state.timerInterval) clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(()=>{
+            if(!state.isRunning) return;
+            state.timeRemaining--;
+            updateStats();
+            if(state.timeRemaining <= 0) finishTest();
+        },1000);
+        elements.typingInput.focus();
+    }
+
+    function stopTest() { if(state.timerInterval) clearInterval(state.timerInterval); state.isRunning=false; setSettingsDisabled(false); elements.typingInput.blur(); }
+    function restart() { stopTest(); cancelCountdown(); state.isPaused=false; elements.pauseOverlay.classList.remove('show'); state.isFinished=false; state.currentIndex=0; state.correctChars=0; state.incorrectChars=0; state.totalTyped=0; state.timeRemaining=state.timeLimit; elements.typingInput.value=''; renderText(); updateStats(); updateUIState('idle'); showRecordStats(); }
+    function cancelCountdown() { if(state.countdownInterval) clearInterval(state.countdownInterval); state.isCountingDown=false; elements.countdownOverlay.classList.remove('show'); }
+    function startCountdown() {
+        if(state.isCountingDown) return;
+        state.isCountingDown = true;
+        elements.startOverlay.classList.add('hidden');
+        elements.countdownOverlay.classList.add('show');
+        elements.typingInput.disabled = true;
+        let count = 3;
+        elements.countdownNumber.textContent = toPersian(count);
+        state.countdownInterval = setInterval(()=>{
+            count--;
+            if(count>0) elements.countdownNumber.textContent = toPersian(count);
+            else { clearInterval(state.countdownInterval); state.countdownInterval=null; elements.countdownOverlay.classList.remove('show'); elements.typingInput.disabled=false; startTest(); state.isCountingDown=false; }
+        },800);
+    }
+    function pauseTest() { if(state.isRunning && !state.isPaused){ state.isPaused=true; if(state.timerInterval) clearInterval(state.timerInterval); elements.pauseOverlay.classList.add('show'); elements.typingInput.disabled=true; setSettingsDisabled(false); } }
+    function resumeTest() { if(state.isPaused){ state.isPaused=false; elements.pauseOverlay.classList.remove('show'); elements.typingInput.disabled=false; setSettingsDisabled(true); state.timerInterval = setInterval(()=>{ if(!state.isRunning) return; state.timeRemaining--; updateStats(); if(state.timeRemaining<=0) finishTest(); },1000); elements.typingInput.focus(); } }
+    function setSettingsDisabled(dis) { modeBtns.forEach(b=>b.classList.toggle('disabled', dis)); }
+    function showStatsModal() {
+        let content = document.getElementById('statsContent');
+        content.innerHTML = '';
+        ['30s','60s','120s','300s'].forEach(key=>{
+            let rec = state.bestScores[key];
+            let div = document.createElement('div'); div.className = 'result-item';
+            if(rec) div.innerHTML = `<div class="result-value highlight">${toPersian(rec.wpm)}</div><div class="result-label">${key.replace('s',' ثانیه')}</div><div style="font-size:0.7rem;">دقت: ${toPersian(rec.accuracy)}%</div>`;
+            else div.innerHTML = `<div class="result-value" style="color:#bfae95;">-</div><div class="result-label">${key.replace('s',' ثانیه')}</div>`;
+            content.appendChild(div);
+        });
+        elements.statsModal.classList.add('show');
+    }
+    function shareResults() {
+        if(!state.lastResult) return;
+        let {wpm, acc, timeLimit} = state.lastResult;
+        let timeLabel = {30:'۳۰ ثانیه',60:'۱ دقیقه',120:'۲ دقیقه',300:'۵ دقیقه'}[timeLimit] || timeLimit+'s';
+        let text = `تست تایپ فارسی ⌨️\n⚡ سرعت: ${toPersian(wpm)} کلمه/دقیقه\n🎯 دقت: ${toPersian(acc)}٪\n⏱️ زمان: ${timeLabel}\n\n🔗 tools.negareno.com/typing-test`;
+        state.shareText = text;
+        document.getElementById('shareTextBox').textContent = text;
+        elements.shareModal.classList.add('show');
+    }
+    function copyToClipboard(t) { navigator.clipboard.writeText(t).then(()=>showToast('کپی شد!')).catch(()=>showToast('خطا در کپی')); }
+
+    // event binding
+    modeBtns.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            if(state.isPaused){ resumeTest(); return; }
+            if(state.isRunning || state.isCountingDown) return;
+            modeBtns.forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            state.timeLimit = parseInt(btn.dataset.time);
+            state.timeRemaining = state.timeLimit;
+            restart();
+        });
+    });
+    elements.typingInput.addEventListener('input', handleInput);
+    document.getElementById('startBtn').addEventListener('click', (e)=>{ e.stopPropagation(); startCountdown(); });
+    elements.startOverlay.addEventListener('click', startCountdown);
+    elements.restartBtn.addEventListener('click', restart);
+    elements.newTextBtn.addEventListener('click', ()=>{ selectRandomText(); restart(); });
+    elements.statsBtn.addEventListener('click', showStatsModal);
+    elements.pauseBtn.addEventListener('click', ()=>{ if(state.isPaused) resumeTest(); else pauseTest(); });
+    document.getElementById('closeResults').addEventListener('click', ()=>elements.resultsModal.classList.remove('show'));
+    document.getElementById('closeStats').addEventListener('click', ()=>elements.statsModal.classList.remove('show'));
+    document.getElementById('closeShare').addEventListener('click', ()=>elements.shareModal.classList.remove('show'));
+    document.getElementById('tryAgainBtn').addEventListener('click', ()=>{ elements.resultsModal.classList.remove('show'); restart(); });
+    document.getElementById('shareResultBtn').addEventListener('click', shareResults);
+    document.getElementById('copyShareBtn').addEventListener('click', ()=>{ if(state.shareText) copyToClipboard(state.shareText); elements.shareModal.classList.remove('show'); });
+    document.getElementById('telegramShareBtn').addEventListener('click', ()=>{ if(state.shareText) window.open(`https://t.me/share/url?url=${encodeURIComponent('https://tools.negareno.com/typing-test')}&text=${encodeURIComponent(state.shareText)}`,'_blank'); elements.shareModal.classList.remove('show'); });
+    document.getElementById('clearStatsBtn').addEventListener('click', ()=>{ if(confirm('پاک کردن همه رکوردها؟')){ state.bestScores={}; saveBestScores(); showStatsModal(); showRecordStats(); } });
+    elements.pauseOverlay.addEventListener('click', resumeTest);
+    document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape' && (elements.resultsModal.classList.contains('show')||elements.statsModal.classList.contains('show')||elements.shareModal.classList.contains('show'))){ elements.resultsModal.classList.remove('show'); elements.statsModal.classList.remove('show'); elements.shareModal.classList.remove('show'); return; }
+        if(e.key==='Escape' && state.isRunning){ stopTest(); state.isFinished=false; state.currentIndex=0; state.correctChars=0; state.incorrectChars=0; state.timeRemaining=state.timeLimit; elements.typingInput.value=''; selectRandomText(); renderText(); updateUIState('idle'); showRecordStats(); }
+    });
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden && state.isRunning && !state.isPaused) pauseTest(); });
+    window.addEventListener('blur', ()=>{ if(state.isRunning && !state.isPaused) pauseTest(); });
+
+    loadBestScores();
+    selectRandomText();
+    renderText();
+    updateUIState('idle');
+    showRecordStats();
+})();
+</script>
+</body>
+</html>

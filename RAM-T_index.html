@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAM C | تایمر هوشمند</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.2rem;
+            color: #2d3e50;
+        }
+
+        /* کارت اصلی با تم لیمویی-سفید */
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.6rem 1.3rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        .timer-container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .timer-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            border: 1px solid #fff0df;
+        }
+
+        /* تب‌های اصلی */
+        .main-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: #fefaf2;
+            padding: 0.3rem;
+            border-radius: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ffe2bc;
+        }
+
+        .main-tab {
+            flex: 1;
+            padding: 0.6rem 0.2rem;
+            border: none;
+            background: transparent;
+            border-radius: 1.8rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b56f20;
+        }
+
+        .main-tab.active {
+            background: #fce6b4;
+            color: #7a480c;
+            border-color: #f5cd8a;
+        }
+
+        .timer-panel { display: none; }
+        .timer-panel.active { display: block; }
+
+        /* حالت‌های پومودورو */
+        .mode-tabs {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .mode-tab {
+            padding: 0.4rem 1rem;
+            border: 1px solid #ffe2bc;
+            border-radius: 2rem;
+            background: #fefaf2;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .mode-tab.active {
+            background: #fce6b4;
+            color: #7a480c;
+        }
+
+        /* نمایشگر دایره‌ای */
+        .timer-display {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 1.2rem;
+            position: relative;
+        }
+
+        .timer-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fefcf7;
+            border: 4px solid #ffe2b5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .timer-progress {
+            position: absolute;
+            inset: 0;
+        }
+
+        .timer-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-progress circle {
+            fill: none;
+            stroke: #e5a12e;
+            stroke-width: 7;
+            stroke-linecap: round;
+            stroke-dasharray: 754;
+            stroke-dashoffset: 754;
+            transition: stroke-dashoffset 0.2s linear;
+        }
+
+        .timer-time {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #c8821f;
+            z-index: 1;
+        }
+
+        .timer-time.with-ms {
+            font-size: 2rem;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            color: #b97f2e;
+            margin-top: 0.4rem;
+        }
+
+        /* ورودی زمان */
+        .time-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+            direction: ltr;
+        }
+
+        .time-input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-input {
+            width: 65px;
+            padding: 0.6rem;
+            border: 1.5px solid #ffe2bc;
+            border-radius: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            background: #fffcf5;
+            color: #2d3e50;
+        }
+
+        .time-input-label {
+            font-size: 0.7rem;
+            color: #b97f2e;
+        }
+
+        .quick-times {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .quick-time-btn {
+            background: #fefaf2;
+            border: 1px solid #ffe2bc;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: #b56f20;
+        }
+
+        .control-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #f9e0a0;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 0 0.3rem;
+            color: #784a0e;
+            font-size: 1.3rem;
+        }
+
+        .control-btn.secondary {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            color: #b97f2e;
+        }
+
+        .laps-container {
+            max-height: 160px;
+            overflow-y: auto;
+            margin-top: 1rem;
+            border-top: 1px solid #fff0e0;
+            display: none;
+        }
+        .laps-container.has-laps { display: block; }
+        .lap-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            border-bottom: 1px solid #fff0e2;
+            color: #5a6e7c;
+        }
+
+        .dismiss-alarm-btn {
+            background: #fce6b4;
+            border: 1px solid #f5cd8a;
+            padding: 0.6rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: none;
+            width: 100%;
+            cursor: pointer;
+            color: #784a0e;
+        }
+        .dismiss-alarm-btn.visible { display: flex; justify-content: center; gap: 0.5rem; }
+
+        .settings-panel {
+            background: #fefcf7;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            display: none;
+            border: 1px solid #ffe2bc;
+        }
+        .settings-panel.active { display: block; }
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.6rem 0;
+            align-items: center;
+        }
+        .setting-input {
+            width: 65px;
+            padding: 0.3rem;
+            border: 1px solid #ffe2bc;
+            border-radius: 0.8rem;
+            background: white;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            background: #fefaf2;
+            border-radius: 1rem;
+            padding: 0.6rem;
+            margin-top: 1rem;
+            border: 1px solid #ffe2bc;
+        }
+        .session-dot {
+            width: 10px;
+            height: 10px;
+            background: #ffe2b5;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 2px;
+        }
+        .session-dot.completed { background: #e5a12e; }
+        footer {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 0.8rem;
+        }
+        h1 { font-weight: 700; color: #c8821f; letter-spacing: -0.3px; }
+        .btn-warning {
+            background: #fff3e6;
+            border-color: #ffd8a3;
+            color: #bd7a24;
+        }
+    </style>
+</head>
+<body>
+<div class="card" style="padding: 1.6rem 1.2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
+        <div>
+            <h1>RAM T</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN TIMER · تایمر هوشمند</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="timer-container">
+        <div class="timer-card">
+            <div class="main-tabs">
+                <button class="main-tab active" data-panel="countdown">تایمر</button>
+                <button class="main-tab" data-panel="stopwatch">کرنومتر</button>
+                <button class="main-tab" data-panel="pomodoro">پومودورو</button>
+            </div>
+
+            <!-- ================== تایمر معکوس ================= -->
+            <div id="countdownPanel" class="timer-panel active">
+                <div class="time-input-container">
+                    <div class="time-input-group">
+                        <input type="text" id="cdHours" class="time-input" value="0" inputmode="numeric">
+                        <span class="time-input-label">ساعت</span>
+                    </div>
+                    <span style="font-size:1.5rem;">:</span>
+                    <div class="time-input-group">
+                        <input type="text" id="cdMins" class="time-input" value="5" inputmode="numeric">
+                        <span class="time-input-label">دقیقه</span>
+                    </div>
+                    <span style="font-size:1.5rem;">:</span>
+                    <div class="time-input-group">
+                        <input type="text" id="cdSecs" class="time-input" value="0" inputmode="numeric">
+                        <span class="time-input-label">ثانیه</span>
+                    </div>
+                </div>
+                <div class="quick-times">
+                    <button class="quick-time-btn" data-sec="60">۱ دقیقه</button>
+                    <button class="quick-time-btn" data-sec="300">۵ دقیقه</button>
+                    <button class="quick-time-btn" data-sec="600">۱۰ دقیقه</button>
+                    <button class="quick-time-btn" data-sec="1800">۳۰ دقیقه</button>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div class="timer-progress"><svg viewBox="0 0 260 260"><circle id="cdProgress" cx="130" cy="130" r="120"></circle></svg></div>
+                        <div id="cdTime" class="timer-time">05:00</div>
+                        <div id="cdLabel" class="timer-label">آماده</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 0.8rem;">
+                    <button id="cdReset" class="control-btn secondary">⟳</button>
+                    <button id="cdPlay" class="control-btn">▶</button>
+                    <button id="cdFull" class="control-btn secondary">⛶</button>
+                </div>
+                <button id="cdDismiss" class="dismiss-alarm-btn">🔔 خاموش کردن زنگ</button>
+            </div>
+
+            <!-- ================== کرنومتر ================= -->
+            <div id="stopwatchPanel" class="timer-panel">
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div id="swTime" class="timer-time with-ms">00:00.00</div>
+                        <div id="swLabel" class="timer-label">کرنومتر</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 1rem;">
+                    <button id="swLap" class="control-btn secondary">⏱️</button>
+                    <button id="swPlay" class="control-btn">▶</button>
+                    <button id="swReset" class="control-btn secondary">⟳</button>
+                </div>
+                <div id="lapsList" class="laps-container"></div>
+            </div>
+
+            <!-- ================== پومودورو ================= -->
+            <div id="pomodoroPanel" class="timer-panel">
+                <div class="mode-tabs">
+                    <button class="mode-tab active" data-mode="work">کار</button>
+                    <button class="mode-tab" data-mode="shortBreak">استراحت کوتاه</button>
+                    <button class="mode-tab" data-mode="longBreak">استراحت بلند</button>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div class="timer-progress"><svg viewBox="0 0 260 260"><circle id="pomoProgress" cx="130" cy="130" r="120"></circle></svg></div>
+                        <div id="pomoTime" class="timer-time">25:00</div>
+                        <div id="pomoLabel" class="timer-label">آماده شروع</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 0.8rem;">
+                    <button id="pomoReset" class="control-btn secondary">⟳</button>
+                    <button id="pomoPlay" class="control-btn">▶</button>
+                    <button id="pomoSkip" class="control-btn secondary">⏩</button>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 0.4rem; margin: 0.6rem 0;" id="sessionDots"></div>
+                <button id="pomoDismiss" class="dismiss-alarm-btn">🔕 خاموش</button>
+                <button id="pomoSettingsBtn" class="btn" style="width:100%; margin-top:0.5rem;">⚙️ تنظیمات پومودورو</button>
+                <div id="pomoSettingsPanel" class="settings-panel">
+                    <div class="setting-row"><span>مدت کار (دقیقه)</span><input type="number" id="workTime" value="25" min="1" max="60" class="setting-input"></div>
+                    <div class="setting-row"><span>استراحت کوتاه</span><input type="number" id="shortBreak" value="5" min="1" max="30" class="setting-input"></div>
+                    <div class="setting-row"><span>استراحت بلند</span><input type="number" id="longBreak" value="15" min="1" max="45" class="setting-input"></div>
+                </div>
+                <div class="stats-row">
+                    <div><span id="todaySessions">0</span><br><small>جلسات امروز</small></div>
+                    <div><span id="totalFocusMins">0</span><br><small>دقیقه تمرکز</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>🔒 کاملاً محلی · هشدار صوتی و نوتیفیکیشن · قفل صفحه (Wake Lock) · ذخیره آمار در مرورگر</footer>
+</div>
+
+<script>
+    (function(){
+        // ---------- کمک‌کننده‌های فارسی/انگلیسی ----------
+        const toEng = (str) => String(str).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+        const toPer = (num) => String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        
+        // ویک لاک
+        let activeWakeLock = null;
+        async function requestWake() { try { if('wakeLock' in navigator) activeWakeLock = await navigator.wakeLock.request('screen'); } catch(e){} }
+        function releaseWake() { if(activeWakeLock) { activeWakeLock.release(); activeWakeLock = null; } }
+
+        // صدا و هشدار
+        let alarmInterval = null;
+        function playBeep() { try { let ctx = new (window.AudioContext||window.webkitAudioContext)(); let osc = ctx.createOscillator(); let gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value=880; gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.6); osc.start(); osc.stop(ctx.currentTime+0.5); } catch(e){} }
+        function startAlarm(){ playBeep(); alarmInterval=setInterval(playBeep,1500); }
+        function stopAlarm(){ if(alarmInterval){clearInterval(alarmInterval); alarmInterval=null;} }
+        let flashInterval=null; let origTitle=document.title;
+        function startFlash(msg){ stopFlash(); let c=0; flashInterval=setInterval(()=>{ document.title=(c++%2===0)?msg:origTitle; },800); }
+        function stopFlash(){ if(flashInterval){clearInterval(flashInterval); flashInterval=null; document.title=origTitle;} }
+        function notify(title,body){ if('Notification' in window && Notification.permission==='granted') new Notification(title,{body}); else if(Notification.permission==='default') Notification.requestPermission(); }
+        function vibrate(){ if(navigator.vibrate) navigator.vibrate(200); }
+        function finishEffect(circleEl, dismissBtn, msgTitle){ startAlarm(); startFlash(msgTitle); vibrate(); circleEl?.classList.add('finished'); if(dismissBtn) dismissBtn.classList.add('visible'); releaseWake(); }
+        function dismissAll(circleEl, dismissBtn){ stopAlarm(); stopFlash(); circleEl?.classList.remove('finished'); if(dismissBtn) dismissBtn.classList.remove('visible'); }
+
+        // ================ تایمر معکوس ================
+        let cdRemaining=300, cdTotal=300, cdInterval=null, cdRunning=false;
+        const cdHour=document.getElementById('cdHours'), cdMin=document.getElementById('cdMins'), cdSec=document.getElementById('cdSecs');
+        const cdTimeDiv=document.getElementById('cdTime'), cdLabel=document.getElementById('cdLabel'), cdProgress=document.getElementById('cdProgress');
+        const cdPlay=document.getElementById('cdPlay'), cdReset=document.getElementById('cdReset'), cdDismiss=document.getElementById('cdDismiss'), cdFull=document.getElementById('cdFull');
+        const timerCard = document.querySelector('.timer-card');
+        function updateCDDisplay(){
+            let m=Math.floor(cdRemaining/60), s=cdRemaining%60;
+            cdTimeDiv.innerText=toPer(`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`);
+            let circum=2*Math.PI*120; let progress=(cdTotal-cdRemaining)/cdTotal;
+            cdProgress.style.strokeDasharray=circum;
+            cdProgress.style.strokeDashoffset=circum*(1-progress);
+        }
+        function getInputSec(){ let h=parseInt(toEng(cdHour.value)||0), m=parseInt(toEng(cdMin.value)||0), s=parseInt(toEng(cdSec.value)||0); return h*3600+m*60+s; }
+        function setInputFromSec(sec){ cdHour.value=toPer(Math.floor(sec/3600)); cdMin.value=toPer(Math.floor((sec%3600)/60)); cdSec.value=toPer(sec%60); }
+        function cdTick(){ if(cdRemaining>0){ cdRemaining--; updateCDDisplay(); } else { clearInterval(cdInterval); cdRunning=false; cdPlay.innerHTML='▶'; finishEffect(document.querySelector('#countdownPanel .timer-circle'), cdDismiss, '⏰ تایمر تمام شد!'); notify('تایمر به پایان رسید','زمان شما تمام شد.'); cdLabel.innerText='تمام شد!'; } }
+        cdPlay.onclick=()=>{
+            if(cdRunning){ clearInterval(cdInterval); cdRunning=false; cdPlay.innerHTML='▶'; releaseWake(); cdLabel.innerText='متوقف'; }
+            else{ if(cdRemaining===0){ cdTotal=getInputSec(); cdRemaining=cdTotal; updateCDDisplay(); }
+                if(cdRemaining>0){ requestWake(); cdInterval=setInterval(cdTick,1000); cdRunning=true; cdPlay.innerHTML='⏸'; cdLabel.innerText='در حال شمارش...';
+                    dismissAll(document.querySelector('#countdownPanel .timer-circle'), cdDismiss);
+                }
+            }
+        };
+        cdReset.onclick=()=>{ clearInterval(cdInterval); cdRunning=false; cdPlay.innerHTML='▶'; cdTotal=getInputSec(); cdRemaining=cdTotal; updateCDDisplay(); cdLabel.innerText='آماده'; dismissAll(document.querySelector('#countdownPanel .timer-circle'), cdDismiss); releaseWake(); };
+        cdDismiss.onclick=()=>{ dismissAll(document.querySelector('#countdownPanel .timer-circle'), cdDismiss); };
+        [cdHour,cdMin,cdSec].forEach(inp=>{ inp.onchange=()=>{ if(!cdRunning){ cdTotal=getInputSec(); cdRemaining=cdTotal; updateCDDisplay(); } } });
+        document.querySelectorAll('.quick-time-btn').forEach(btn=>{ btn.onclick=()=>{ let sec=parseInt(btn.dataset.sec); setInputFromSec(sec); if(!cdRunning){ cdTotal=sec; cdRemaining=sec; updateCDDisplay(); } }; });
+        function toggleFullscreen(){ if(!document.fullscreenElement){ timerCard.requestFullscreen(); } else { document.exitFullscreen(); } }
+        cdFull.onclick=toggleFullscreen;
+        document.addEventListener('fullscreenchange',()=>timerCard.classList.toggle('is-fullscreen',!!document.fullscreenElement));
+
+        // ================ کرنومتر ================
+        let swRunning=false, swElapsed=0, swStart=0, swInterval=null, laps=[];
+        const swTime=document.getElementById('swTime'), swLabel=document.getElementById('swLabel'), swPlay=document.getElementById('swPlay'), swReset=document.getElementById('swReset'), swLap=document.getElementById('swLap'), lapsDiv=document.getElementById('lapsList');
+        function formatMS(ms){ let m=Math.floor(ms/60000), s=Math.floor((ms%60000)/1000), cs=Math.floor((ms%1000)/10); return toPer(`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}.${cs.toString().padStart(2,'0')}`); }
+        function updateSW(){ swTime.innerText=formatMS(swElapsed); }
+        function swTick(){ swElapsed=Date.now()-swStart; updateSW(); }
+        function renderLaps(){ if(laps.length===0){ lapsDiv.classList.remove('has-laps'); lapsDiv.innerHTML=''; return; } lapsDiv.classList.add('has-laps'); lapsDiv.innerHTML=laps.map((lap,i)=>`<div class="lap-item"><span>لپ ${toPer(i+1)}</span><span>${formatMS(lap)}</span><span>${i>0?'+'+formatMS(lap-laps[i-1]):''}</span></div>`).join(''); }
+        swPlay.onclick=()=>{ if(swRunning){ clearInterval(swInterval); swRunning=false; swPlay.innerHTML='▶'; swLabel.innerText='متوقف'; } else { swStart=Date.now()-swElapsed; swInterval=setInterval(swTick,10); swRunning=true; swPlay.innerHTML='⏸'; swLabel.innerText='در حال اجرا'; } };
+        swReset.onclick=()=>{ clearInterval(swInterval); swRunning=false; swElapsed=0; laps=[]; updateSW(); swPlay.innerHTML='▶'; swLabel.innerText='کرنومتر'; renderLaps(); };
+        swLap.onclick=()=>{ if(swRunning){ laps.push(swElapsed); renderLaps(); } };
+
+        // ================ پومودورو ================
+        let pomoRunning=false, pomoMode='work', pomoRemaining=25*60, pomoTotal=25*60, pomoInterval=null, completedSessions=0;
+        const pomoTime=document.getElementById('pomoTime'), pomoLabel=document.getElementById('pomoLabel'), pomoProgress=document.getElementById('pomoProgress');
+        const pomoPlay=document.getElementById('pomoPlay'), pomoReset=document.getElementById('pomoReset'), pomoSkip=document.getElementById('pomoSkip'), pomoDismiss=document.getElementById('pomoDismiss');
+        const workInput=document.getElementById('workTime'), shortInput=document.getElementById('shortBreak'), longInput=document.getElementById('longBreak');
+        const sessionDotsDiv=document.getElementById('sessionDots'), todaySpan=document.getElementById('todaySessions'), focusSpan=document.getElementById('totalFocusMins');
+        const settingsPanel=document.getElementById('pomoSettingsPanel'), settingsBtn=document.getElementById('pomoSettingsBtn');
+        settingsBtn.onclick=()=>settingsPanel.classList.toggle('active');
+        function getDurationByMode(mode){ if(mode==='work') return parseInt(workInput.value)*60; if(mode==='shortBreak') return parseInt(shortInput.value)*60; return parseInt(longInput.value)*60; }
+        function updatePomoUI(){ let m=Math.floor(pomoRemaining/60), s=pomoRemaining%60; pomoTime.innerText=toPer(`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`); let circum=2*Math.PI*120, progress=(pomoTotal-pomoRemaining)/pomoTotal; pomoProgress.style.strokeDasharray=circum; pomoProgress.style.strokeDashoffset=circum*(1-progress); }
+        function updatePomoLabel(){ let texts={work:pomoRunning?'در حال تمرکز...':'آماده کار',shortBreak:pomoRunning?'استراحت کوتاه':'استراحت',longBreak:pomoRunning?'استراحت بلند':'استراحت'}; pomoLabel.innerText=texts[pomoMode]; }
+        function saveStats(addMin=0){ let today=new Date().toDateString(); let stats=JSON.parse(localStorage.getItem('pomo_stats')||'{}'); if(stats.date!==today){ stats={date:today,sessions:0,minutes:0}; } if(addMin) stats.minutes+=addMin; stats.sessions=completedSessions; localStorage.setItem('pomo_stats',JSON.stringify(stats)); todaySpan.innerText=toPer(stats.sessions); focusSpan.innerText=toPer(stats.minutes); }
+        function loadStats(){ let stats=JSON.parse(localStorage.getItem('pomo_stats')||'{}'); if(stats.date===new Date().toDateString()){ completedSessions=stats.sessions||0; todaySpan.innerText=toPer(completedSessions); focusSpan.innerText=toPer(stats.minutes||0); } else { todaySpan.innerText='0'; focusSpan.innerText='0'; } updateSessionDots(); }
+        function updateSessionDots(){ let count=completedSessions%4; sessionDotsDiv.innerHTML=''; for(let i=0;i<4;i++){ let dot=document.createElement('span'); dot.className='session-dot'; if(i<count) dot.classList.add('completed'); sessionDotsDiv.appendChild(dot); } }
+        function switchPomoMode(mode){ pomoMode=mode; pomoTotal=getDurationByMode(mode); pomoRemaining=pomoTotal; updatePomoUI(); updatePomoLabel(); document.querySelectorAll('.mode-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.mode===mode)); }
+        function pomoTick(){ if(pomoRemaining>0){ pomoRemaining--; updatePomoUI(); } else { clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; let circle=document.querySelector('#pomodoroPanel .timer-circle'); if(pomoMode==='work'){ finishEffect(circle,pomoDismiss,'⏰ وقت استراحت!'); notify('پومودورو','زمان کار تمام شد، استراحت کن'); completedSessions++; saveStats(parseInt(workInput.value)); updateSessionDots(); switchPomoMode( (completedSessions%4===0)?'longBreak':'shortBreak'); } else { finishEffect(circle,pomoDismiss,'⏰ برگرد به کار'); notify('استراحت تمام شد','زمان تمرکز دوباره'); switchPomoMode('work'); } } }
+        pomoPlay.onclick=()=>{ let circle=document.querySelector('#pomodoroPanel .timer-circle'); if(pomoRunning){ clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; releaseWake(); updatePomoLabel(); } else { dismissAll(circle,pomoDismiss); requestWake(); pomoInterval=setInterval(pomoTick,1000); pomoRunning=true; pomoPlay.innerHTML='⏸'; updatePomoLabel(); } };
+        pomoReset.onclick=()=>{ clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; pomoRemaining=pomoTotal; updatePomoUI(); updatePomoLabel(); dismissAll(document.querySelector('#pomodoroPanel .timer-circle'),pomoDismiss); releaseWake(); };
+        pomoSkip.onclick=()=>{ clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; if(pomoMode==='work'){ let nextMode=(completedSessions%4===3)?'longBreak':'shortBreak'; switchPomoMode(nextMode); } else { switchPomoMode('work'); } dismissAll(document.querySelector('#pomodoroPanel .timer-circle'),pomoDismiss); };
+        pomoDismiss.onclick=()=>{ dismissAll(document.querySelector('#pomodoroPanel .timer-circle'),pomoDismiss); };
+        [workInput,shortInput,longInput].forEach(inp=>{ inp.onchange=()=>{ localStorage.setItem('pomo_settings',JSON.stringify({work:workInput.value,short:shortInput.value,long:longInput.value})); if(!pomoRunning){ pomoTotal=getDurationByMode(pomoMode); pomoRemaining=pomoTotal; updatePomoUI(); } }; });
+        (function loadPomoSettings(){ let s=JSON.parse(localStorage.getItem('pomo_settings')||'{}'); if(s.work) workInput.value=s.work; if(s.short) shortInput.value=s.short; if(s.long) longInput.value=s.long; pomoTotal=getDurationByMode(pomoMode); pomoRemaining=pomoTotal; updatePomoUI(); loadStats(); })();
+        document.querySelectorAll('.mode-tab').forEach(tab=>{ tab.onclick=()=>{ if(!pomoRunning) switchPomoMode(tab.dataset.mode); }; });
+
+        // تب‌های اصلی
+        const mainTabs=document.querySelectorAll('.main-tab');
+        const panels={countdown:document.getElementById('countdownPanel'), stopwatch:document.getElementById('stopwatchPanel'), pomodoro:document.getElementById('pomodoroPanel')};
+        mainTabs.forEach(tab=>{ tab.onclick=()=>{ mainTabs.forEach(t=>t.classList.remove('active')); tab.classList.add('active'); Object.values(panels).forEach(p=>p.classList.remove('active')); panels[tab.dataset.panel].classList.add('active'); }; });
+        
+        updateCDDisplay();
+        switchPomoMode('work');
+    })();
+</script>
+</body>
+</html>

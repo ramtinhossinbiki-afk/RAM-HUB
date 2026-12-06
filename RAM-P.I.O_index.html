@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAM C | ادغام PDF آنلاین</title>
+    <!-- لینک‌های کتابخانه‌های مورد نیاز -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.2rem;
+            color: #2d3e50;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 1rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+        }
+
+        /* استایل‌های اختصاصی ادغام PDF با تم RAM C */
+        .upload-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            color: #e5a12e;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3e50;
+        }
+
+        .upload-hint {
+            font-size: 0.85rem;
+            color: #b97f2e;
+        }
+
+        .drop-zone {
+            background: #fefcf7;
+            border: 2px dashed #ffe2bc;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .drop-zone.drag-over {
+            border-color: #e5a12e;
+            background: #fffaf0;
+        }
+
+        .files-list {
+            margin-top: 1.5rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .files-list.show {
+            display: flex;
+        }
+
+        #filesContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .files-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .files-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #2d3e50;
+        }
+
+        .files-count {
+            font-size: 0.85rem;
+            color: #b97f2e;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: #ffffff;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.75rem;
+            transition: all 0.2s;
+            cursor: grab;
+        }
+
+        .file-item:active {
+            cursor: grabbing;
+        }
+
+        .sortable-ghost {
+            opacity: 0.4;
+            border-style: dashed;
+        }
+
+        .sortable-chosen {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            border-color: #e5a12e;
+        }
+
+        .file-drag-handle {
+            color: #bfae95;
+            flex-shrink: 0;
+        }
+
+        .file-drag-handle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: #ef4444;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .file-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #2d3e50;
+        }
+
+        .file-meta {
+            font-size: 0.75rem;
+            color: #b97f2e;
+        }
+
+        .file-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #e5a12e;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .file-remove, .file-rotate {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #bfae95;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .file-remove:hover {
+            color: #ef4444;
+            background: rgba(239,68,68,0.1);
+        }
+
+        .file-rotate:hover {
+            color: #e5a12e;
+            background: rgba(229,161,46,0.1);
+        }
+
+        .add-more-area {
+            margin-top: 0.5rem;
+            border: 2px dashed #ffe2bc;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            color: #b97f2e;
+            display: none;
+        }
+
+        .add-more-area.show {
+            display: block;
+        }
+
+        .add-more-area:hover {
+            border-color: #e5a12e;
+            color: #e5a12e;
+        }
+
+        .settings-section {
+            background: #fefcf7;
+            border: 2px solid #ffe2bc;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            display: none;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .settings-section.show {
+            display: flex;
+        }
+
+        .setting-item {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .setting-item--ltr {
+            direction: ltr;
+        }
+
+        .filename-input {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 2rem;
+            background: #ffffff;
+            color: #2d3e50;
+            font-size: 0.9rem;
+        }
+
+        .filename-input:focus {
+            outline: none;
+            border-color: #e5a12e;
+        }
+
+        .actions-section {
+            display: none;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .actions-section.show {
+            display: flex;
+        }
+
+        .progress-section {
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .progress-section.show {
+            display: block;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #ffe2bc;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e5a12e;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #b97f2e;
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(16,185,129,0.1);
+            border: 2px solid #10b981;
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.5rem;
+            color: #10b981;
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .result-meta {
+            font-size: 0.85rem;
+            color: #b97f2e;
+            margin: 0.5rem 0;
+        }
+
+        @media (max-width: 480px) {
+            .drop-zone {
+                padding: 1.5rem;
+            }
+            .file-item {
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            .file-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.55rem;
+            }
+            .actions-section {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+        <div>
+            <h1>RAM P.I.O</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN PDF IN ONE · ادغام PDF حرفه‌ای</span>
+        </div>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="drop-zone" id="uploadArea">
+        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+        </svg>
+        <div class="upload-text">کلیک کنید یا فایل‌های PDF را اینجا رها کنید</div>
+        <div class="upload-hint">چند فایل انتخاب کنید • حداکثر 30 مگابایت هر کدام</div>
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple hidden>
+    </div>
+
+    <div class="files-list" id="filesList">
+        <div class="files-header">
+            <span class="files-title">فایل‌ها</span>
+            <span class="files-count" id="filesCount"></span>
+        </div>
+        <div id="filesContainer"></div>
+    </div>
+
+    <div class="add-more-area" id="addMoreArea">
+        <input type="file" id="addMoreInput" accept=".pdf,application/pdf" multiple hidden>
+        + افزودن فایل بیشتر
+    </div>
+
+    <div class="settings-section" id="settingsSection">
+        <div class="setting-item">
+            <label for="normalizeSizes" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                <input type="checkbox" id="normalizeSizes" style="width:18px; height:18px; accent-color:#e5a12e;">
+                <span>یکسان‌سازی اندازه صفحات</span>
+            </label>
+        </div>
+        <div class="setting-item setting-item--ltr">
+            <input type="text" id="outputFileName" class="filename-input" value="merged">
+            <span>.pdf</span>
+        </div>
+    </div>
+
+    <div class="actions-section" id="actionsSection">
+        <button class="btn btn-primary" id="mergeBtn" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
+            </svg>
+            ادغام PDF‌ها
+        </button>
+        <button class="btn" id="resetBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+            </svg>
+            شروع مجدد
+        </button>
+    </div>
+
+    <div class="progress-section" id="progressSection">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText"></div>
+    </div>
+
+    <div class="result-section" id="resultSection">
+        <svg class="result-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <div class="result-title">ادغام کامل شد!</div>
+        <div class="result-meta" id="resultMeta"></div>
+        <button class="btn btn-primary" id="downloadBtn" style="margin-top: 0.5rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+            </svg>
+            دانلود PDF ادغام‌شده
+        </button>
+    </div>
+
+    <footer>🔒 تمام پردازش در مرورگر شما انجام می‌شود · هیچ فایلی به سرور ارسال نمی‌گردد · قابلیت تغییر ترتیب و چرخش صفحات</footer>
+</div>
+
+<script>
+    const { PDFDocument, degrees } = PDFLib;
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const addMoreInput = document.getElementById('addMoreInput');
+    const addMoreArea = document.getElementById('addMoreArea');
+    const filesList = document.getElementById('filesList');
+    const filesContainer = document.getElementById('filesContainer');
+    const filesCount = document.getElementById('filesCount');
+    const settingsSection = document.getElementById('settingsSection');
+    const actionsSection = document.getElementById('actionsSection');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressSection = document.getElementById('progressSection');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const resultSection = document.getElementById('resultSection');
+    const resultMeta = document.getElementById('resultMeta');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const outputFileName = document.getElementById('outputFileName');
+    const normalizeSizes = document.getElementById('normalizeSizes');
+
+    let pdfFiles = []; // { name, size, pages, bytes, rotation }
+    let mergedPdfBytes = null;
+    let sortable = null;
+
+    function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    // بارگذاری فایل‌ها
+    function handleFiles(fileList) {
+        const pdfs = Array.from(fileList).filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+        if (pdfs.length === 0) return;
+
+        uploadArea.style.pointerEvents = 'none';
+        uploadArea.style.opacity = '0.6';
+        addMoreArea.style.pointerEvents = 'none';
+
+        (async () => {
+            for (const file of pdfs) {
+                if (file.size > 30 * 1024 * 1024) {
+                    alert('فایل بزرگ است: ' + file.name);
+                    continue;
+                }
+                if (pdfFiles.some(f => f.name === file.name && f.size === file.size)) continue;
+
+                try {
+                    const bytes = await file.arrayBuffer();
+                    let pdfDoc;
+                    try {
+                        pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+                    } catch (err) {
+                        const msg = err.message || '';
+                        if (msg.toLowerCase().includes('encrypt') || err.name === 'EncryptedPDFError')
+                            alert('فایل PDF رمزگذاری شده است: ' + file.name);
+                        else
+                            alert('خطا در خواندن PDF: ' + file.name + '\n' + msg.slice(0, 160));
+                        continue;
+                    }
+                    const pages = pdfDoc.getPageCount();
+                    pdfFiles.push({
+                        name: file.name,
+                        size: file.size,
+                        pages: pages,
+                        bytes: bytes,
+                        rotation: 0
+                    });
+                } catch (err) {
+                    alert('خطا در خواندن: ' + file.name);
+                }
+            }
+            uploadArea.style.pointerEvents = '';
+            uploadArea.style.opacity = '';
+            addMoreArea.style.pointerEvents = '';
+            if (pdfFiles.length === 0) return;
+            renderFilesList();
+            updateUI();
+        })();
+    }
+
+    function renderFilesList() {
+        filesContainer.innerHTML = '';
+        const totalPages = pdfFiles.reduce((s, f) => s + f.pages, 0);
+        const totalSize = pdfFiles.reduce((s, f) => s + f.size, 0);
+        filesCount.textContent = `${pdfFiles.length} فایل • ${totalPages} صفحه • ${formatSize(totalSize)}`;
+
+        pdfFiles.forEach((f, i) => {
+            const safeName = escapeHtml(f.name);
+            const rot = f.rotation || 0;
+            const rotLabel = rot ? ` • ${rot}°` : '';
+            const div = document.createElement('div');
+            div.className = 'file-item';
+            div.dataset.index = i;
+            div.innerHTML = `
+                <span class="file-drag-handle">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5"/></svg>
+                </span>
+                <span class="file-number">${i+1}</span>
+                <div class="file-icon">PDF</div>
+                <div class="file-details">
+                    <div class="file-name" title="${safeName}">${safeName}</div>
+                    <div class="file-meta">${f.pages} صفحه • ${formatSize(f.size)}${rotLabel}</div>
+                </div>
+                <button class="file-rotate" data-idx="${i}" title="چرخش ۹۰° (الان ${rot}°)"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg></button>
+                <button class="file-remove" data-idx="${i}" title="حذف"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            `;
+            filesContainer.appendChild(div);
+        });
+
+        // حذف
+        document.querySelectorAll('.file-remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.dataset.idx);
+                pdfFiles.splice(idx, 1);
+                renderFilesList();
+                updateUI();
+            });
+        });
+        // چرخش
+        document.querySelectorAll('.file-rotate').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.dataset.idx);
+                pdfFiles[idx].rotation = ((pdfFiles[idx].rotation || 0) + 90) % 360;
+                renderFilesList();
+            });
+        });
+
+        if (sortable) sortable.destroy();
+        sortable = new Sortable(filesContainer, {
+            animation: 200,
+            handle: '.file-drag-handle',
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            onEnd: (evt) => {
+                const item = pdfFiles.splice(evt.oldIndex, 1)[0];
+                pdfFiles.splice(evt.newIndex, 0, item);
+                renderFilesList();
+            }
+        });
+    }
+
+    function updateUI() {
+        const hasFiles = pdfFiles.length > 0;
+        uploadArea.style.display = hasFiles ? 'none' : '';
+        filesList.classList.toggle('show', hasFiles);
+        addMoreArea.classList.toggle('show', hasFiles);
+        settingsSection.classList.toggle('show', hasFiles);
+        actionsSection.classList.toggle('show', hasFiles);
+        mergeBtn.disabled = pdfFiles.length < 2;
+        resultSection.classList.remove('show');
+        progressSection.classList.remove('show');
+    }
+
+    // ادغام
+    mergeBtn.addEventListener('click', async () => {
+        if (pdfFiles.length < 2) return;
+
+        mergeBtn.disabled = true;
+        progressSection.classList.add('show');
+        resultSection.classList.remove('show');
+        progressFill.style.width = '0%';
+        progressText.textContent = 'شروع ادغام...';
+
+        try {
+            const mergedDoc = await PDFDocument.create();
+            const total = pdfFiles.length;
+            const normalize = normalizeSizes.checked;
+            const srcDocs = [];
+
+            // بارگذاری همه فایل‌ها
+            progressText.textContent = 'خواندن فایل‌ها...';
+            for (let i = 0; i < total; i++) {
+                srcDocs.push(await PDFDocument.load(pdfFiles[i].bytes, { ignoreEncryption: true }));
+                progressFill.style.width = Math.round(((i+1)/total)*15) + '%';
+            }
+
+            // یکسان‌سازی اندازه: بزرگترین صفحه
+            let targetW = 0, targetH = 0;
+            if (normalize) {
+                let maxArea = 0;
+                srcDocs.forEach((doc, i) => {
+                    const addRot = pdfFiles[i].rotation || 0;
+                    doc.getPages().forEach(p => {
+                        const rot = (p.getRotation().angle + addRot) % 360;
+                        const { width: w, height: h } = p.getSize();
+                        const effW = (rot === 90 || rot === 270) ? h : w;
+                        const effH = (rot === 90 || rot === 270) ? w : h;
+                        const area = effW * effH;
+                        if (area > maxArea) {
+                            maxArea = area;
+                            targetW = effW;
+                            targetH = effH;
+                        }
+                    });
+                });
+            }
+
+            for (let i = 0; i < total; i++) {
+                const pct = 15 + Math.round(((i+0.5)/total)*80);
+                progressFill.style.width = pct + '%';
+                progressText.textContent = `پردازش فایل ${i+1} از ${total}...`;
+
+                const srcDoc = srcDocs[i];
+                const addRot = pdfFiles[i].rotation || 0;
+
+                if (!normalize) {
+                    const pages = await mergedDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+                    pages.forEach(page => {
+                        if (addRot) {
+                            const cur = page.getRotation().angle || 0;
+                            page.setRotation(degrees((cur + addRot) % 360));
+                        }
+                        mergedDoc.addPage(page);
+                    });
+                } else {
+                    const srcPages = srcDoc.getPages();
+                    const indices = srcDoc.getPageIndices();
+                    const embedded = await mergedDoc.embedPdf(srcDoc, indices);
+                    embedded.forEach((emb, idx) => {
+                        const srcPage = srcPages[idx];
+                        const rot = (srcPage.getRotation().angle + addRot) % 360;
+                        const { width: w, height: h } = srcPage.getSize();
+                        const effW = (rot === 90 || rot === 270) ? h : w;
+                        const effH = (rot === 90 || rot === 270) ? w : h;
+                        const scale = Math.min(targetW / effW, targetH / effH);
+                        const finalW = effW * scale;
+                        const finalH = effH * scale;
+                        const px = (targetW - finalW) / 2;
+                        const py = (targetH - finalH) / 2;
+                        const sw_s = w * scale;
+                        const sh_s = h * scale;
+                        let dx, dy;
+                        if (rot === 0)        { dx = px; dy = py; }
+                        else if (rot === 90)  { dx = px + sh_s; dy = py; }
+                        else if (rot === 180) { dx = px + sw_s; dy = py + sh_s; }
+                        else                  { dx = px; dy = py + sw_s; }
+                        const newPage = mergedDoc.addPage([targetW, targetH]);
+                        newPage.drawPage(emb, { x: dx, y: dy, xScale: scale, yScale: scale, rotate: degrees(rot) });
+                    });
+                }
+            }
+
+            progressFill.style.width = '95%';
+            progressText.textContent = 'ذخیره‌سازی...';
+            mergedPdfBytes = await mergedDoc.save();
+            progressFill.style.width = '100%';
+            progressText.textContent = 'انجام شد!';
+
+            const totalPages = mergedDoc.getPageCount();
+            resultMeta.textContent = `${pdfFiles.length} فایل ادغام شد • ${totalPages} صفحه • ${formatSize(mergedPdfBytes.byteLength)}`;
+            setTimeout(() => {
+                progressSection.classList.remove('show');
+                resultSection.classList.add('show');
+            }, 400);
+        } catch (err) {
+            progressText.textContent = 'خطا در ادغام';
+            progressFill.style.background = '#ef4444';
+            setTimeout(() => {
+                progressSection.classList.remove('show');
+                progressFill.style.background = '#e5a12e';
+            }, 2000);
+        }
+        mergeBtn.disabled = pdfFiles.length < 2;
+    });
+
+    // دانلود
+    downloadBtn.addEventListener('click', () => {
+        if (!mergedPdfBytes) return;
+        const name = (outputFileName.value.trim() || 'merged') + '.pdf';
+        const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+
+    // ریست
+    resetBtn.addEventListener('click', () => {
+        pdfFiles = [];
+        mergedPdfBytes = null;
+        if (sortable) { sortable.destroy(); sortable = null; }
+        filesContainer.innerHTML = '';
+        outputFileName.value = 'merged';
+        normalizeSizes.checked = false;
+        uploadArea.style.display = '';
+        filesList.classList.remove('show');
+        addMoreArea.classList.remove('show');
+        settingsSection.classList.remove('show');
+        actionsSection.classList.remove('show');
+        resultSection.classList.remove('show');
+        progressSection.classList.remove('show');
+    });
+
+    // رویدادهای آپلود
+    uploadArea.addEventListener('click', () => fileInput.click());
+    uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('drag-over');
+        handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = '';
+    });
+    addMoreArea.addEventListener('click', (e) => {
+        if (e.target === addMoreInput) return;
+        addMoreInput.click();
+    });
+    addMoreInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        addMoreInput.value = '';
+    });
+    addMoreArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        addMoreArea.style.borderColor = '#e5a12e';
+        addMoreArea.style.color = '#e5a12e';
+    });
+    addMoreArea.addEventListener('dragleave', () => {
+        addMoreArea.style.borderColor = '';
+        addMoreArea.style.color = '';
+    });
+    addMoreArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        addMoreArea.style.borderColor = '';
+        addMoreArea.style.color = '';
+        handleFiles(e.dataTransfer.files);
+    });
+
+    // مقداردهی اولیه
+    updateUI();
+</script>
+</body>
+</html>
+```

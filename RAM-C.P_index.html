@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAM C | برش تصویر و ساخت عکس ۳×۴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.2rem;
+            color: #2d3e50;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        /* drop zone */
+        .drop-zone {
+            background: #fefcf7;
+            border: 2px dashed #ffe2bc;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1.5rem;
+        }
+        .drop-zone.drag-over {
+            border-color: #e5a12e;
+            background: #fffaf0;
+        }
+
+        /* editor area */
+        .ic-editor { display: none; }
+        .ic-editor.active { display: block; }
+
+        .ic-stage {
+            background: #1e1e1e;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .ic-canvas-wrap {
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        .ic-canvas-wrap canvas {
+            display: block;
+            pointer-events: none;
+        }
+
+        .ic-crop {
+            position: absolute;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 9999px rgba(0,0,0,0.55);
+            cursor: move;
+            touch-action: none;
+        }
+        .ic-crop::before,
+        .ic-crop::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+        }
+        .ic-crop::before {
+            inset: 0 33.333%;
+            border-left: 1px solid rgba(255,255,255,0.28);
+            border-right: 1px solid rgba(255,255,255,0.28);
+        }
+        .ic-crop::after {
+            inset: 33.333% 0;
+            border-top: 1px solid rgba(255,255,255,0.28);
+            border-bottom: 1px solid rgba(255,255,255,0.28);
+        }
+
+        .ic-handle {
+            position: absolute;
+            width: 28px; height: 28px;
+            background: transparent;
+            z-index: 11;
+            touch-action: none;
+        }
+        .ic-handle::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        .ic-handle.nw { top: -14px; left: -14px; cursor: nw-resize; }
+        .ic-handle.ne { top: -14px; right: -14px; cursor: ne-resize; }
+        .ic-handle.sw { bottom: -14px; left: -14px; cursor: sw-resize; }
+        .ic-handle.se { bottom: -14px; right: -14px; cursor: se-resize; }
+        .ic-handle.n  { top: -14px; left: 50%; margin-left: -14px; cursor: n-resize; }
+        .ic-handle.s  { bottom: -14px; left: 50%; margin-left: -14px; cursor: s-resize; }
+        .ic-handle.e  { right: -14px; top: 50%; margin-top: -14px; cursor: e-resize; }
+        .ic-handle.w  { left: -14px; top: 50%; margin-top: -14px; cursor: w-resize; }
+
+        .ic-size-badge {
+            position: absolute;
+            top: 8px; left: 8px;
+            background: rgba(0,0,0,0.72);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            pointer-events: none;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .ic-chips {
+            display: flex;
+            justify-content: safe center;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.25rem 0 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .ic-chip {
+            flex-shrink: 0;
+            padding: 0.55rem 0.95rem;
+            border: 2px solid #ffe2bc;
+            background: #fefcf7;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: #b97f2e;
+            white-space: nowrap;
+        }
+        .ic-chip.active {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+
+        .ic-panel {
+            background: #fefcf7;
+            border: 2px solid #fff0df;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .ic-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+        .ic-row > label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #b97f2e;
+            flex-shrink: 0;
+            min-width: 70px;
+        }
+        .ic-num-pair {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .ic-num {
+            flex: 1;
+            padding: 0.6rem 0.5rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.4rem;
+            background: #ffffff;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            direction: ltr;
+        }
+        .ic-num:focus {
+            outline: none;
+            border-color: #e5a12e;
+        }
+        .ic-unit-toggle {
+            display: flex;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.4rem;
+            overflow: hidden;
+        }
+        .ic-unit-toggle button {
+            padding: 0.55rem 0.6rem;
+            background: #ffffff;
+            border: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+        .ic-unit-toggle button.active {
+            background: #f9e0a0;
+            color: #784a0e;
+        }
+        .ic-fmts {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .ic-fmts button {
+            flex: 1;
+            padding: 0.6rem 0.5rem;
+            border: 2px solid #ffe2bc;
+            background: #ffffff;
+            border-radius: 0.4rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+        .ic-fmts button.active {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+        .ic-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .ic-btn {
+            flex: 1;
+            padding: 0.9rem 1rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: #ffffff;
+            color: #b97f2e;
+        }
+        .ic-btn-primary {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+        .ic-info {
+            font-size: 0.75rem;
+            color: #bfae95;
+            text-align: center;
+            margin-top: 0.85rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 1rem;
+        }
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+        }
+        @media (max-width: 640px) {
+            .ic-row > label { min-width: 100%; margin-bottom: 0.2rem; }
+            .ic-num-pair { min-width: 0; }
+            .ic-fmts { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+        <div>
+            <h1>RAM C.P</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN CUT THE PICTURE · برش و تغییر اندازه تصویر</span>
+        </div>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <!-- ناحیه آپلود -->
+    <div id="dropZone" class="drop-zone">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e5a12e" stroke-width="1.5" style="margin:0 auto 1rem;">
+            <path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+        </svg>
+        <p class="font-bold mb-1">برای انتخاب بزنید یا تصویر را اینجا بکشید</p>
+        <p class="text-sm mb-1" style="color:#b97f2e;">JPG، PNG، WebP، GIF — حداکثر ۳۰ مگابایت</p>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <!-- ویرایشگر (پس از بارگذاری) -->
+    <div id="editor" class="ic-editor">
+        <div class="ic-stage" id="stage">
+            <div class="ic-canvas-wrap" id="canvasWrap">
+                <canvas id="canvas"></canvas>
+                <div id="cropBox" class="ic-crop">
+                    <div class="ic-size-badge" id="sizeBadge">0×0</div>
+                    <div class="ic-handle nw" data-h="nw"></div>
+                    <div class="ic-handle ne" data-h="ne"></div>
+                    <div class="ic-handle sw" data-h="sw"></div>
+                    <div class="ic-handle se" data-h="se"></div>
+                    <div class="ic-handle n" data-h="n"></div>
+                    <div class="ic-handle s" data-h="s"></div>
+                    <div class="ic-handle e" data-h="e"></div>
+                    <div class="ic-handle w" data-h="w"></div>
+                </div>
+            </div>
+        </div>
+        <div class="ic-chips" id="chips">
+            <button class="ic-chip active" data-aspect="free">آزاد</button>
+            <button class="ic-chip" data-aspect="1:1">۱:۱</button>
+            <button class="ic-chip" data-aspect="4:5">۴:۵</button>
+            <button class="ic-chip" data-aspect="16:9">۱۶:۹</button>
+            <button class="ic-chip" data-aspect="9:16">۹:۱۶</button>
+            <button class="ic-chip" data-preset-aspect="3:4" data-preset-w="300" data-preset-h="400">۳×۴ (پاسپورت)</button>
+            <button class="ic-chip" data-preset-aspect="2:3" data-preset-w="400" data-preset-h="600">۴×۶ (چاپ)</button>
+        </div>
+        <div class="ic-panel">
+            <div class="ic-row">
+                <label>خروجی:</label>
+                <div class="ic-num-pair">
+                    <input type="number" id="outW" class="ic-num" min="1" inputmode="numeric">
+                    <span class="ic-x-sep" style="color:#b97f2e;">×</span>
+                    <input type="number" id="outH" class="ic-num" min="1" inputmode="numeric">
+                </div>
+                <div class="ic-unit-toggle" id="unitToggle">
+                    <button data-unit="px" class="active">px</button>
+                    <button data-unit="%">%</button>
+                </div>
+            </div>
+            <div class="ic-row">
+                <label>فرمت:</label>
+                <div class="ic-fmts" id="fmts">
+                    <button data-fmt="png" class="active">PNG</button>
+                    <button data-fmt="jpeg">JPEG</button>
+                    <button data-fmt="webp">WebP</button>
+                </div>
+            </div>
+        </div>
+        <div class="ic-actions">
+            <button id="newBtn" class="ic-btn">↺ تصویر جدید</button>
+            <button id="downloadBtn" class="ic-btn ic-btn-primary">↓ دانلود</button>
+        </div>
+        <p class="ic-info">🔒 پردازش در مرورگر شما — هیچ فایلی به سرور ارسال نمی‌شود</p>
+    </div>
+    <footer>برش و تغییر اندازه کاملاً محلی · پشتیبانی از استاندارد ۳×۴ پاسپورت و ۴×۶ چاپ · خروجی با کیفیت اصلی</footer>
+</div>
+
+<script>
+(function(){
+    // ---- DOM elements ----
+    const dropZone   = document.getElementById('dropZone');
+    const fileInput  = document.getElementById('fileInput');
+    const editor     = document.getElementById('editor');
+    const stage      = document.getElementById('stage');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const canvas     = document.getElementById('canvas');
+    const ctx        = canvas.getContext('2d');
+    const cropBox    = document.getElementById('cropBox');
+    const sizeBadge  = document.getElementById('sizeBadge');
+    const outW       = document.getElementById('outW');
+    const outH       = document.getElementById('outH');
+    const chips      = document.getElementById('chips');
+    const fmts       = document.getElementById('fmts');
+    const newBtn     = document.getElementById('newBtn');
+    const downloadBtn= document.getElementById('downloadBtn');
+    const unitToggle = document.getElementById('unitToggle');
+
+    let img = null;               // HTMLImageElement
+    let fileName = 'image';
+    let crop = { x: 0, y: 0, w: 0, h: 0 };   // در مختصات تصویر اصلی (پیکسل)
+    let scale = 1;                // نسبت نمایش (canvas px / تصویر اصلی px)
+    let aspect = null;            // نسبت ابعاد قفل شده
+    let format = 'png';
+    let outputManuallySet = false;
+    let unit = 'px';              // 'px' یا '%'
+
+    const MAX_DIM = 12000;
+    const MIN_DIM = 10;
+
+    // ---- آپلود و راه‌اندازی ----
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        if (e.dataTransfer.files[0]) loadImage(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) loadImage(e.target.files[0]);
+    });
+
+    function loadImage(file) {
+        if (!file.type.startsWith('image/')) {
+            alert('لطفاً یک فایل تصویری انتخاب کنید');
+            return;
+        }
+        if (file.size > 30 * 1024 * 1024) {
+            alert('حجم فایل نباید بیش از ۳۰ مگابایت باشد');
+            return;
+        }
+        fileName = file.name.replace(/\.[^/.]+$/, '');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const i = new Image();
+            i.onload = () => {
+                if (i.width < MIN_DIM || i.height < MIN_DIM) {
+                    alert('تصویر خیلی کوچک است');
+                    return;
+                }
+                if (i.width > MAX_DIM || i.height > MAX_DIM) {
+                    alert(`ابعاد تصویر از ${MAX_DIM} پیکسل بیشتر است`);
+                    return;
+                }
+                img = i;
+                initEditor();
+            };
+            i.onerror = () => alert('بارگذاری تصویر ممکن نشد');
+            i.src = e.target.result;
+        };
+        reader.onerror = () => alert('خطا در خواندن فایل');
+        reader.readAsDataURL(file);
+    }
+
+    function initEditor() {
+        dropZone.style.display = 'none';
+        editor.classList.add('active');
+        outputManuallySet = false;
+        aspect = null;
+        // فعال کردن تراشه آزاد
+        chips.querySelectorAll('.ic-chip').forEach(c => c.classList.toggle('active', c.dataset.aspect === 'free'));
+        fitCanvas();
+        // کراپ اولیه = کل تصویر
+        crop = { x: 0, y: 0, w: img.width, h: img.height };
+        layoutCropBox();
+    }
+
+    // تنظیم اندازه canvas متناسب با stage
+    function fitCanvas() {
+        const availW = stage.clientWidth - 16;
+        const availH = Math.min(window.innerHeight * 0.6, 700);
+        const maxW = Math.max(200, availW);
+        const maxH = Math.max(200, availH);
+        let dw = img.width, dh = img.height;
+        const ar = dw / dh;
+        if (dw > maxW) { dw = maxW; dh = dw / ar; }
+        if (dh > maxH) { dh = maxH; dw = dh * ar; }
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width  = Math.round(dw * dpr);
+        canvas.height = Math.round(dh * dpr);
+        canvas.style.width  = dw + 'px';
+        canvas.style.height = dh + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, dw, dh);
+        scale = dw / img.width;
+    }
+
+    // به‌روزرسانی موقعیت و ابعاد جعبه برش بر اساس scale
+    function layoutCropBox() {
+        cropBox.style.left   = (crop.x * scale) + 'px';
+        cropBox.style.top    = (crop.y * scale) + 'px';
+        cropBox.style.width  = (crop.w * scale) + 'px';
+        cropBox.style.height = (crop.h * scale) + 'px';
+        sizeBadge.textContent = `${Math.round(crop.w)} × ${Math.round(crop.h)}`;
+        if (!outputManuallySet) {
+            if (unit === '%') {
+                outW.value = 100;
+                outH.value = 100;
+            } else {
+                outW.value = Math.round(crop.w);
+                outH.value = Math.round(crop.h);
+            }
+        } else if (unit === 'px') {
+            const ar = crop.w / crop.h;
+            const w = parseInt(outW.value) || Math.round(crop.w);
+            outH.value = Math.round(w / ar);
+        }
+    }
+
+    // ریسایز ویندوز
+    let resizeTO = null;
+    window.addEventListener('resize', () => {
+        if (!img) return;
+        clearTimeout(resizeTO);
+        resizeTO = setTimeout(() => { fitCanvas(); layoutCropBox(); }, 80);
+    });
+
+    // ---- مدیریت حرکت و کشیدن (pointer events) ----
+    let drag = null;
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    cropBox.addEventListener('pointerdown', (e) => {
+        if (drag) return;
+        e.preventDefault();
+        const handle = e.target.dataset && e.target.dataset.h;
+        drag = {
+            type: handle || 'move',
+            startX: e.clientX,
+            startY: e.clientY,
+            startCrop: { ...crop },
+            pointerId: e.pointerId
+        };
+        try { cropBox.setPointerCapture(e.pointerId); } catch(_) {}
+    });
+
+    cropBox.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.pointerId) return;
+        e.preventDefault();
+        const dx = (e.clientX - drag.startX) / scale;
+        const dy = (e.clientY - drag.startY) / scale;
+        if (drag.type === 'move') doMove(dx, dy);
+        else doResize(dx, dy);
+        layoutCropBox();
+    });
+
+    function endDrag(e) {
+        if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+        drag = null;
+        try { cropBox.releasePointerCapture(e.pointerId); } catch(_) {}
+    }
+    cropBox.addEventListener('pointerup', endDrag);
+    cropBox.addEventListener('pointercancel', endDrag);
+
+    function doMove(dx, dy) {
+        const s = drag.startCrop;
+        crop.x = clamp(s.x + dx, 0, img.width  - s.w);
+        crop.y = clamp(s.y + dy, 0, img.height - s.h);
+    }
+
+    function doResize(dx, dy) {
+        const s = drag.startCrop;
+        const tt = drag.type;
+        let { x, y, w, h } = s;
+        const minS = MIN_DIM;
+
+        if (tt.includes('e')) w = clamp(s.w + dx, minS, img.width - s.x);
+        if (tt.includes('w')) {
+            let newX = s.x + dx;
+            let newW = s.w - dx;
+            if (newX < 0) { newW = s.x + s.w; newX = 0; }
+            if (newW < minS) { newX = s.x + s.w - minS; newW = minS; }
+            x = newX; w = newW;
+        }
+        if (tt.includes('s')) h = clamp(s.h + dy, minS, img.height - s.y);
+        if (tt.includes('n')) {
+            let newY = s.y + dy;
+            let newH = s.h - dy;
+            if (newY < 0) { newH = s.y + s.h; newY = 0; }
+            if (newH < minS) { newY = s.y + s.h - minS; newH = minS; }
+            y = newY; h = newH;
+        }
+
+        if (aspect) {
+            const isCorner = tt.length === 2;
+            const isEdgeNS = tt === 'n' || tt === 's';
+            const driveByW = isCorner ? Math.abs(dx) >= Math.abs(dy) : !isEdgeNS;
+            if (driveByW) {
+                h = w / aspect;
+                if (tt.includes('n')) y = s.y + s.h - h;
+                if (!isCorner) { const cy = s.y + s.h / 2; y = cy - h / 2; }
+            } else {
+                w = h * aspect;
+                if (tt.includes('w')) x = s.x + s.w - w;
+                if (!isCorner) { const cx = s.x + s.w / 2; x = cx - w / 2; }
+            }
+            // محدودیت به تصویر
+            if (x < 0) { w += x; h = w / aspect; if (tt.includes('n')) y = s.y + s.h - h; x = 0; }
+            if (y < 0) { h += y; w = h * aspect; if (tt.includes('w')) x = s.x + s.w - w; y = 0; }
+            if (x + w > img.width)  { w = img.width  - x; h = w / aspect; if (tt.includes('n')) y = s.y + s.h - h; }
+            if (y + h > img.height) { h = img.height - y; w = h * aspect; if (tt.includes('w')) x = s.x + s.w - w; }
+            if (w < minS) { w = minS; h = w / aspect; }
+            if (h < minS) { h = minS; w = h * aspect; }
+        }
+        crop.x = x; crop.y = y; crop.w = w; crop.h = h;
+    }
+
+    // ---- نسبت‌های از پیش تعیین شده ----
+    function applyAspect(a) {
+        if (a === 'free') {
+            aspect = null;
+            return;
+        }
+        const [aw, ah] = a.split(':').map(Number);
+        aspect = aw / ah;
+        let nw = crop.w;
+        let nh = nw / aspect;
+        if (nh > img.height) { nh = img.height; nw = nh * aspect; }
+        if (nw > img.width)  { nw = img.width;  nh = nw / aspect; }
+        const cx = crop.x + crop.w / 2;
+        const cy = crop.y + crop.h / 2;
+        crop.x = clamp(cx - nw / 2, 0, img.width  - nw);
+        crop.y = clamp(cy - nh / 2, 0, img.height - nh);
+        crop.w = nw; crop.h = nh;
+    }
+
+    chips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.ic-chip');
+        if (!chip || !img) return;
+        chips.querySelectorAll('.ic-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        if (chip.dataset.presetAspect) {
+            const a = chip.dataset.presetAspect;
+            const w = parseInt(chip.dataset.presetW);
+            const h = parseInt(chip.dataset.presetH);
+            applyAspect(a);
+            if (unit !== 'px') {
+                unit = 'px';
+                unitToggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.unit === 'px'));
+            }
+            outputManuallySet = true;
+            outW.value = w;
+            outH.value = h;
+            layoutCropBox();
+            outW.value = w;
+            outH.value = h;
+            return;
+        }
+        applyAspect(chip.dataset.aspect);
+        layoutCropBox();
+    });
+
+    // ---- همگام‌سازی ابعاد خروجی ----
+    function syncOutput(driver) {
+        if (!img) return;
+        outputManuallySet = true;
+        if (unit === '%') {
+            const v = clamp(parseInt((driver === 'w' ? outW : outH).value) || 1, 1, 1000);
+            outW.value = v;
+            outH.value = v;
+            return;
+        }
+        const ar = crop.w / crop.h;
+        if (driver === 'w') {
+            const v = clamp(parseInt(outW.value) || 1, 1, MAX_DIM);
+            outW.value = v;
+            outH.value = Math.max(1, Math.round(v / ar));
+        } else {
+            const v = clamp(parseInt(outH.value) || 1, 1, MAX_DIM);
+            outH.value = v;
+            outW.value = Math.max(1, Math.round(v * ar));
+        }
+    }
+    outW.addEventListener('input', () => syncOutput('w'));
+    outH.addEventListener('input', () => syncOutput('h'));
+
+    // ---- فرمت خروجی ----
+    fmts.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-fmt]');
+        if (!btn) return;
+        fmts.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        format = btn.dataset.fmt;
+    });
+
+    // ---- واحد px / % ----
+    unitToggle.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-unit]');
+        if (!btn || !img) return;
+        const newUnit = btn.dataset.unit;
+        if (newUnit === unit) return;
+        unitToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (newUnit === '%') {
+            const curW = parseInt(outW.value) || Math.round(crop.w);
+            const pct = clamp(Math.round((curW / crop.w) * 100), 1, 1000);
+            outW.value = pct;
+            outH.value = pct;
+        } else {
+            const pct = (parseInt(outW.value) || 100) / 100;
+            outW.value = clamp(Math.round(crop.w * pct), 1, MAX_DIM);
+            outH.value = clamp(Math.round(crop.h * pct), 1, MAX_DIM);
+        }
+        unit = newUnit;
+    });
+
+    // ---- دانلود ----
+    downloadBtn.addEventListener('click', () => {
+        if (!img) return;
+        let tw, th;
+        if (unit === '%') {
+            const pct = clamp(parseInt(outW.value) || 100, 1, 1000) / 100;
+            tw = clamp(Math.round(crop.w * pct), 1, MAX_DIM);
+            th = clamp(Math.round(crop.h * pct), 1, MAX_DIM);
+        } else {
+            tw = clamp(parseInt(outW.value) || Math.round(crop.w), 1, MAX_DIM);
+            th = clamp(parseInt(outH.value) || Math.round(crop.h), 1, MAX_DIM);
+        }
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = tw; outCanvas.height = th;
+        const octx = outCanvas.getContext('2d');
+        octx.imageSmoothingQuality = 'high';
+        octx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, tw, th);
+        const mime = format === 'jpeg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
+        const ext  = format === 'jpeg' ? 'jpg' : format;
+        const q    = format === 'png' ? undefined : 0.92;
+        outCanvas.toBlob((blob) => {
+            if (!blob) { alert('خروجی تصویر ممکن نشد'); return; }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${fileName}-edited.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }, mime, q);
+    });
+
+    // ---- تصویر جدید ----
+    newBtn.addEventListener('click', () => {
+        img = null;
+        dropZone.style.display = '';
+        editor.classList.remove('active');
+        fileInput.value = '';
+        aspect = null;
+        outputManuallySet = false;
+        format = 'png';
+        unit = 'px';
+        chips.querySelectorAll('.ic-chip').forEach(c => c.classList.toggle('active', c.dataset.aspect === 'free'));
+        fmts.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.fmt === 'png'));
+        unitToggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.unit === 'px'));
+    });
+})();
+</script>
+</body>
+</html>

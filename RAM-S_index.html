@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RAM C | بازی سایمون</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fffef7;
+            padding: 2rem 1.2rem;
+            color: #2d3e50;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
+            border: 1px solid #fff0d6;
+            overflow: hidden;
+        }
+
+        .btn {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #f9e0a0;
+            border: none;
+            color: #784a0e;
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f7d97e;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #bfae95;
+            border-top: 1px solid #fff0e2;
+            padding-top: 1rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+        }
+
+        /* استایل‌های اختصاصی بازی سایمون */
+        .simon-container {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .simon-card {
+            background: #fefcf7;
+            border: 2px solid #fff0df;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .simon-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            background: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #ffe2bc;
+        }
+
+        .simon-score, .simon-highscore {
+            font-size: 1.1rem;
+        }
+
+        .simon-score span, .simon-highscore span {
+            color: #e5a12e;
+        }
+
+        /* دکمه‌های سایمون */
+        .simon-buttons {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin: 1rem auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: #2d3e50;
+            border-radius: 50%;
+            padding: 12px;
+            background: #2d3e50;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .simon-btn {
+            border-radius: 28% 28% 32% 32%;
+            cursor: pointer;
+            transition: all 0.05s linear;
+            filter: brightness(0.85);
+            box-shadow: inset 0 -8px 0 rgba(0,0,0,0.2);
+        }
+
+        .simon-btn.active {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px currentColor;
+            transform: scale(0.98);
+        }
+
+        .green-btn {
+            background: #2ecc71;
+            border-radius: 60% 28% 28% 60%;
+            box-shadow: inset -6px -6px 0 rgba(0,0,0,0.2);
+        }
+        .red-btn {
+            background: #e74c3c;
+            border-radius: 28% 60% 60% 28%;
+        }
+        .yellow-btn {
+            background: #f1c40f;
+            border-radius: 28% 28% 60% 60%;
+        }
+        .blue-btn {
+            background: #3498db;
+            border-radius: 60% 60% 28% 28%;
+        }
+
+        /* پیام وضعیت */
+        .simon-message {
+            background: #2d3e50;
+            color: white;
+            padding: 0.6rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            letter-spacing: 1px;
+        }
+
+        /* کنترل‌ها */
+        .simon-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .ctrl-group {
+            background: #fefcf7;
+            border: 1px solid #ffe2bc;
+            border-radius: 2rem;
+            padding: 0.3rem 0.5rem;
+            display: inline-flex;
+            gap: 0.25rem;
+        }
+
+        .ctrl-btn {
+            background: #ffffff;
+            border: 1px solid #ffe2bc;
+            border-radius: 2rem;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+
+        .ctrl-btn.active {
+            background: #f9e0a0;
+            color: #784a0e;
+        }
+
+        .mute-btn {
+            background: #ffffff;
+            border: 1px solid #ffe2bc;
+            border-radius: 2rem;
+            padding: 0.3rem 0.8rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .simon-buttons { gap: 8px; }
+            .ctrl-btn { padding: 0.2rem 0.6rem; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
+        <div>
+            <h1>RAM S</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN SIMON · بازی سایمون</span>
+        </div>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="simon-container">
+        <div class="simon-card">
+            <div class="simon-stats">
+                <div class="simon-score">امتیاز: <span id="currentScore">0</span></div>
+                <div class="simon-highscore">بهترین: <span id="highScore">0</span></div>
+            </div>
+            <div class="simon-buttons" id="simonButtons">
+                <div class="simon-btn green-btn" data-color="green" data-sound="green"></div>
+                <div class="simon-btn red-btn" data-color="red" data-sound="red"></div>
+                <div class="simon-btn yellow-btn" data-color="yellow" data-sound="yellow"></div>
+                <div class="simon-btn blue-btn" data-color="blue" data-sound="blue"></div>
+            </div>
+            <div class="simon-message" id="simonMsg">▶ شروع بازی</div>
+            <div class="simon-controls">
+                <div class="ctrl-group">
+                    <button class="ctrl-btn" data-mode="game">🎮 بازی</button>
+                    <button class="ctrl-btn" data-mode="training">🏋️ تمرین</button>
+                </div>
+                <div class="ctrl-group">
+                    <button class="ctrl-btn" data-speed="auto">⚡ خودکار</button>
+                    <button class="ctrl-btn" data-speed="slow">🐢 آهسته</button>
+                    <button class="ctrl-btn" data-speed="normal">⏺ معمولی</button>
+                    <button class="ctrl-btn" data-speed="fast">🐇 سریع</button>
+                </div>
+                <div class="ctrl-group">
+                    <button class="ctrl-btn" data-sound-type="electronic">🎵 الکترونیک</button>
+                    <button class="ctrl-btn" data-sound-type="80s">📻 ۸۰</button>
+                    <button class="ctrl-btn" data-sound-type="piano">🎹 پیانو</button>
+                    <button class="ctrl-btn" data-sound-type="organ">🎚️ ارگ</button>
+                    <button class="ctrl-btn" data-sound-type="xylo">🥁 زیلوفون</button>
+                </div>
+                <button id="resetHighScoreBtn" class="ctrl-btn" style="background:#fff3ea;">🔄 ریست رکورد</button>
+                <button id="muteBtn" class="mute-btn">🔊 صدا</button>
+            </div>
+        </div>
+    </div>
+    <footer>🔒 بازی معروف سایمون · تمرین حافظه و تمرکز · حالت تمرین با اشتباه مجاز · انتخاب سرعت و صدا</footer>
+</div>
+
+<script>
+    (function(){
+        // ---------- تعریف صداها با AudioContext ----------
+        let audioCtx = null;
+        let isMuted = false;
+        let currentSoundType = 'electronic'; // electronic, 80s, piano, organ, xylo
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+
+        // فرکانس‌های پایه برای نت‌ها (هر رنگ یک نت)
+        const soundFreqs = {
+            electronic: { green: 523.25, red: 493.88, yellow: 440.00, blue: 392.00 },
+            '80s': { green: 659.25, red: 587.33, blue: 523.25, yellow: 493.88 },
+            piano: { green: 523.25, red: 493.88, yellow: 440.00, blue: 392.00 },
+            organ: { green: 523.25, red: 493.88, yellow: 440.00, blue: 392.00 },
+            xylo: { green: 1046.50, red: 987.77, yellow: 880.00, blue: 783.99 }
+        };
+
+        function playSound(color) {
+            if (isMuted) return;
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const freq = soundFreqs[currentSoundType][color] || 440;
+                osc.frequency.value = freq;
+                osc.type = currentSoundType === 'electronic' ? 'sine' : (currentSoundType === '80s' ? 'square' : 'sine');
+                gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 0.4);
+            } catch(e) { console.warn(e); }
+        }
+
+        // ---------- وضعیت بازی ----------
+        let gameMode = 'game';      // 'game' or 'training'
+        let speedMode = 'auto';     // 'auto', 'slow', 'normal', 'fast'
+        let sequence = [];           // آرایه‌ای از رنگ‌ها (green, red, yellow, blue)
+        let playerStep = 0;
+        let isPlayingSequence = false;
+        let canInput = false;
+        let currentScore = 0;
+        let highScore = parseInt(localStorage.getItem('simonHighScore') || '0');
+        let timeoutId = null;
+        let speedDelay = 800;        // پیش‌فرض معمولی
+
+        // عناصر DOM
+        const msgDiv = document.getElementById('simonMsg');
+        const scoreSpan = document.getElementById('currentScore');
+        const highScoreSpan = document.getElementById('highScore');
+        const btns = document.querySelectorAll('.simon-btn');
+        const modeBtns = document.querySelectorAll('[data-mode]');
+        const speedBtns = document.querySelectorAll('[data-speed]');
+        const soundTypeBtns = document.querySelectorAll('[data-sound-type]');
+        const resetHighScoreBtn = document.getElementById('resetHighScoreBtn');
+        const muteBtn = document.getElementById('muteBtn');
+
+        highScoreSpan.innerText = highScore;
+
+        // به‌روزرسانی رابط کاربری برای سرعت
+        function updateSpeedDelay() {
+            if (speedMode === 'slow') speedDelay = 1000;
+            else if (speedMode === 'normal') speedDelay = 700;
+            else if (speedMode === 'fast') speedDelay = 400;
+            else speedDelay = 600; // auto در ابتدا آهسته است و بعداً افزایش می‌یابد
+        }
+
+        // محاسبه تأخیر خودکار بر اساس سطح (هر چه امتیاز بیشتر، سریع‌تر)
+        function getAutoDelay() {
+            let base = 800;
+            let reduction = Math.min(500, currentScore * 15);
+            return Math.max(300, base - reduction);
+        }
+
+        function getCurrentDelay() {
+            if (speedMode === 'auto') return getAutoDelay();
+            if (speedMode === 'slow') return 1000;
+            if (speedMode === 'normal') return 700;
+            return 400;
+        }
+
+        // نمایش دنباله
+        async function playSequence() {
+            if (isPlayingSequence) return;
+            isPlayingSequence = true;
+            canInput = false;
+            msgDiv.innerText = '👀 نگاه کن...';
+            for (let i = 0; i < sequence.length; i++) {
+                const color = sequence[i];
+                const btn = document.querySelector(`.simon-btn[data-color="${color}"]`);
+                if (!btn) continue;
+                btn.classList.add('active');
+                playSound(color);
+                await new Promise(r => setTimeout(r, 300));
+                btn.classList.remove('active');
+                await new Promise(r => setTimeout(r, 150));
+            }
+            isPlayingSequence = false;
+            canInput = true;
+            msgDiv.innerText = '🎮 نوبت تو!';
+        }
+
+        // افزودن یک رنگ جدید به دنباله
+        function addRandomColor() {
+            const colors = ['green', 'red', 'yellow', 'blue'];
+            const random = colors[Math.floor(Math.random() * 4)];
+            sequence.push(random);
+        }
+
+        // شروع بازی جدید (ریست کامل)
+        function newGame() {
+            if (timeoutId) clearTimeout(timeoutId);
+            sequence = [];
+            playerStep = 0;
+            currentScore = 0;
+            scoreSpan.innerText = currentScore;
+            msgDiv.innerText = '🎮 شروع بازی...';
+            canInput = false;
+            isPlayingSequence = false;
+            addRandomColor();
+            playSequence();
+        }
+
+        // پایان بازی (اشتباه در حالت GAME)
+        function gameOver() {
+            canInput = false;
+            isPlayingSequence = false;
+            msgDiv.innerText = '💀 بازی تمام شد! دکمه بازی را بزنید';
+            if (timeoutId) clearTimeout(timeoutId);
+        }
+
+        // بررسی حرکت بازیکن
+        function onPlayerClick(color) {
+            if (!canInput || isPlayingSequence) return;
+
+            // پخش صدای کلیک
+            playSound(color);
+
+            // بررسی صحت
+            const expectedColor = sequence[playerStep];
+            if (color !== expectedColor) {
+                // اشتباه!
+                if (gameMode === 'game') {
+                    gameOver();
+                    return;
+                } else {
+                    // حالت تمرین: دوباره دنباله را نشان بده
+                    msgDiv.innerText = '❌ اشتباه! دوباره نگاه کن...';
+                    canInput = false;
+                    if (timeoutId) clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => {
+                        playSequence();
+                    }, 1000);
+                    return;
+                }
+            }
+
+            // درست است
+            playerStep++;
+            if (playerStep === sequence.length) {
+                // مرحله کامل شد
+                currentScore++;
+                scoreSpan.innerText = currentScore;
+                if (currentScore > highScore) {
+                    highScore = currentScore;
+                    highScoreSpan.innerText = highScore;
+                    localStorage.setItem('simonHighScore', highScore);
+                    msgDiv.innerText = '🏆 رکورد جدید!';
+                } else {
+                    msgDiv.innerText = '✅ مرحله کامل!';
+                }
+                // اضافه کردن رنگ جدید
+                addRandomColor();
+                playerStep = 0;
+                canInput = false;
+                if (timeoutId) clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => {
+                    playSequence();
+                }, 800);
+            } else {
+                // ادامه مرحله
+                msgDiv.innerText = '✔️ درست! ادامه بده...';
+            }
+        }
+
+        // راه‌اندازی مجدد دستی (مثلاً با کلیک روی برچسب)
+        function restartGame() {
+            if (timeoutId) clearTimeout(timeoutId);
+            sequence = [];
+            playerStep = 0;
+            currentScore = 0;
+            scoreSpan.innerText = currentScore;
+            canInput = false;
+            isPlayingSequence = false;
+            addRandomColor();
+            playSequence();
+        }
+
+        // ---------- رویدادهای دکمه‌ها ----------
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const color = btn.dataset.color;
+                if (color) onPlayerClick(color);
+            });
+        });
+
+        // حالت بازی (game / training)
+        modeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                gameMode = btn.dataset.mode;
+                restartGame();
+            });
+        });
+        // حالت سرعت
+        speedBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                speedBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                speedMode = btn.dataset.speed;
+                updateSpeedDelay();
+                restartGame();
+            });
+        });
+        // نوع صدا
+        soundTypeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                soundTypeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentSoundType = btn.dataset.soundType;
+                // تست صدای سبز
+                if (!isMuted) playSound('green');
+            });
+        });
+        // ریست رکورد
+        resetHighScoreBtn.addEventListener('click', () => {
+            highScore = 0;
+            highScoreSpan.innerText = '0';
+            localStorage.setItem('simonHighScore', '0');
+            if (currentScore > 0) {
+                currentScore = 0;
+                scoreSpan.innerText = '0';
+                restartGame();
+            }
+        });
+        // قطع/وصل صدا
+        muteBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            muteBtn.innerHTML = isMuted ? '🔇 بی‌صدا' : '🔊 صدا';
+            if (!isMuted && audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        });
+
+        // فعال کردن صدا پس از اولین تعامل کاربر (قانون مرورگرها)
+        document.body.addEventListener('click', () => {
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }, { once: true });
+
+        // تنظیم حالت اولیه
+        document.querySelector('[data-mode="game"]').classList.add('active');
+        document.querySelector('[data-speed="auto"]').classList.add('active');
+        document.querySelector('[data-sound-type="electronic"]').classList.add('active');
+        updateSpeedDelay();
+        restartGame();
+    })();
+</script>
+</body>
+</html>
