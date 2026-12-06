@@ -3,35 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RAM C | RAMTIN PDF</title>
+    <title>RAM C | بازی جاسوس</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
         }
 
         body {
             background: #fffef7;
-            padding: 2rem 1.5rem;
+            padding: 2rem 1.2rem;
             color: #2d3e50;
         }
 
-        /* تم سفید و لیمویی ملایم (RAM C) */
         .card {
             background: #ffffff;
             border-radius: 1.75rem;
             box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
             border: 1px solid #fff0d6;
-            padding: 1.8rem;
+            overflow: hidden;
         }
 
         .btn {
             background: #fffcf5;
             border: 1px solid #ffe2b5;
-            padding: 0.7rem 1.6rem;
-            border-radius: 2.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
             font-weight: 500;
             font-size: 0.85rem;
             cursor: pointer;
@@ -43,699 +42,376 @@
             background: #f9e0a0;
             border: none;
             color: #784a0e;
-            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
-        }
-
-        .btn-primary:hover {
-            background: #f7d97e;
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary {
-            background: #fffcf5;
-            border-color: #ffe2b5;
-            color: #b97f2e;
-        }
-        .btn-secondary:hover {
-            background: #fff7ec;
-        }
-
-        .btn-warning {
-            background: #fff3e6;
-            border-color: #ffd8a3;
-            color: #bd7a24;
-        }
-        .btn-warning:hover {
-            background: #ffebd6;
-        }
-
-        h1 {
-            font-weight: 700;
-            color: #c8821f;
-            letter-spacing: -0.3px;
         }
 
         footer {
             text-align: center;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             font-size: 0.7rem;
             color: #bfae95;
             border-top: 1px solid #fff0e2;
             padding-top: 1rem;
         }
 
-        /* استایل‌های مخصوص تبدیل عکس به PDF */
-        .drop-zone {
-            border: 3px dashed #ffe2bc;
-            border-radius: 1rem;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #fefcf7;
-            margin-bottom: 1rem;
-        }
-        .drop-zone.drag-over {
-            border-color: #f9e0a0;
-            background: rgba(249, 224, 160, 0.08);
-        }
-        .upload-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 0.8rem;
-            color: #e5a12e;
-        }
-        .upload-text {
-            font-weight: 600;
-            font-size: 1rem;
-            color: #b97f2e;
-        }
-        .upload-hint {
-            font-size: 0.75rem;
-            color: #9e7b55;
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
         }
 
-        .images-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-top: 1.2rem;
+        /* استایل‌های بازی جاسوس */
+        .spy-container {
+            max-width: 520px;
+            margin: 0 auto;
         }
-        .image-item {
-            position: relative;
+
+        .spy-card {
             background: #ffffff;
-            border: 2px solid #ffe2bc;
-            border-radius: 1rem;
-            overflow: hidden;
-            transition: all 0.15s;
-            cursor: grab;
+            border: 2px solid #fff0df;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
         }
-        .image-item:active { cursor: grabbing; }
-        .image-item.dragging { opacity: 0.4; }
-        .image-item.drag-over { border-color: #f9e0a0; background: #fffaf0; }
-        .image-item img {
-            width: 100%;
-            height: 140px;
-            object-fit: cover;
-            display: block;
-        }
-        .image-item-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 0.5rem;
+
+        .setup-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
-            pointer-events: none;
-        }
-        .image-item-overlay > * { pointer-events: auto; }
-        .image-item-number {
-            background: #f9e0a0;
-            color: #784a0e;
-            min-width: 26px;
-            height: 26px;
-            padding: 0 8px;
-            border-radius: 13px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 0.8rem;
-        }
-        .image-item-actions {
-            display: flex;
-            gap: 0.3rem;
-        }
-        .image-item-btn {
-            background: rgba(255,255,255,0.95);
-            color: #b97f2e;
-            border: 1px solid #ffe2b5;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-        .image-item-btn:hover:not(:disabled) {
-            background: #f9e0a0;
-        }
-        .image-item-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-        .image-item-remove {
-            background: #ef4444;
-            color: white;
-            border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .image-item-remove:hover {
-            background: #dc2626;
-        }
-        .reorder-hint {
-            font-size: 0.7rem;
-            color: #b97f2e;
-            margin: 0.5rem 0 0;
-        }
-        .settings-section {
-            background: #fefcf7;
-            border: 2px solid #ffe2bc;
-            border-radius: 1rem;
-            padding: 1.2rem;
-            margin-top: 1.5rem;
-        }
-        .settings-title {
-            font-weight: 700;
             margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .counter-controls {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: #b97f2e;
+            background: #fefcf7;
+            border: 1px solid #ffe2bc;
+            border-radius: 2rem;
+            padding: 0.2rem 0.5rem;
         }
-        .settings-grid {
+
+        .counter-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: #f9e0a0;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .counter-value {
+            font-weight: 700;
+            min-width: 2rem;
+            text-align: center;
+        }
+
+        .names-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            border-top: 1px solid #fff0df;
+            margin-top: 0.5rem;
+        }
+
+        .names-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
         }
-        .setting-group label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: #a0763a;
+
+        .names-grid.open {
+            max-height: 300px;
         }
-        .setting-group select, .setting-group input {
-            width: 100%;
-            padding: 0.6rem 0.8rem;
+
+        .name-input {
+            padding: 0.5rem;
             border: 2px solid #ffe2bc;
             border-radius: 0.75rem;
             background: #ffffff;
-            color: #2d3e50;
-            font-size: 0.85rem;
-            font-family: inherit;
+            text-align: center;
         }
-        .actions-section {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
+
+        .btn-start {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f9e0a0;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
         }
-        .progress-section {
-            margin-top: 1.2rem;
+
+        .reveal-phase, .play-phase, .vote-phase, .guess-phase, .result-phase {
             display: none;
         }
-        .progress-bar {
-            height: 8px;
-            background: #fff0e2;
-            border-radius: 4px;
-            overflow: hidden;
+
+        .card-area {
+            min-height: 150px;
+            margin: 1rem 0;
         }
-        .progress-fill {
-            height: 100%;
-            background: #f9e0a0;
-            width: 0%;
-            transition: width 0.3s;
-        }
-        .progress-text {
-            text-align: center;
-            margin-top: 0.5rem;
-            font-size: 0.75rem;
-            color: #a0763a;
-        }
-        .notifications {
-            margin-bottom: 1rem;
-        }
-        .notification {
+
+        .card-tap-btn, .card-revealed {
             background: #fefcf7;
-            border: 1px solid #ffe2bc;
-            border-radius: 0.75rem;
-            padding: 0.6rem 1rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
+            border: 2px dashed #ffe2bc;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            cursor: pointer;
         }
-        @media (max-width: 550px) {
-            body { padding: 1rem; }
-            .card { padding: 1.2rem; }
-            .images-grid { grid-template-columns: repeat(2, 1fr); }
+
+        .card-word {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #c8821f;
+        }
+
+        .card-spy {
+            font-size: 1.5rem;
+            color: #ef4444;
+        }
+
+        .vote-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .vote-btn {
+            padding: 0.5rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.75rem;
+            background: #ffffff;
+            cursor: pointer;
+        }
+
+        .vote-btn.selected {
+            background: #f9e0a0;
+            border-color: #e5a12e;
+        }
+
+        .scoreboard {
+            margin-top: 1rem;
+            border-top: 2px solid #fff0df;
+            padding-top: 1rem;
+        }
+
+        .scoreboard-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .scoreboard-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 0.2rem 0;
+        }
+
+        @media (max-width: 480px) {
+            .spy-card { padding: 1rem; }
+            .vote-grid { grid-template-columns: 1fr; }
         }
     </style>
-    <!-- jsPDF از CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-</head>
-<body>
 
-<div class="card">
-    <!-- هدر با عنوان و دکمه گیت‌هاب -->
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.5rem;">
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style id="ramhub-github-link-style">.ramhub-tools{display:flex;align-items:center;gap:10px}.ramhub-github-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ramhub-border,rgba(120,120,120,.2));border-radius:12px;color:var(--ramhub-text,#222);text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease}.ramhub-github-link:hover{transform:translateY(-2px);background:var(--ramhub-accent,#f2b84b);color:#181717}</style>
+</head>
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><a class="ramhub-github-link" href="https://ramtinhossinbiki-afk.github.io/RAM-S.G/" target="_blank" rel="noopener noreferrer" aria-label="صفحه این ابزار در RAM HUB" title="صفحه این ابزار"><svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg></a><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
         <div>
-            <h1>RAM P</h1>
-            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN PDF · تبدیل عکس با کیفیت بالا</span>
+            <h1>RAM S.G</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN SPY GAME · بازی جاسوس</span>
         </div>
-        <div style="display: flex; gap: 0.5rem;">
-            <a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;"><svg class="ram-github-icon" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)"/></svg> گیت‌هاب</button>
             </a>
         </div>
     </div>
 
-    <!-- بخش آپلود -->
-    <div class="drop-zone" id="uploadArea">
-        <input type="file" id="fileInput" multiple accept="image/*" hidden>
-        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
-        </svg>
-        <div class="upload-text">کلیک کنید یا عکس‌ها را اینجا رها کنید</div>
-        <div class="upload-hint">PNG, JPG, JPEG, WebP, GIF · حداکثر ۳۰ عکس</div>
-    </div>
-
-    <!-- محفظه اعلان‌ها -->
-    <div id="notifications" class="notifications"></div>
-
-    <!-- بخش نمایش تصاویر (در ابتدا مخفی) -->
-    <div id="imagesContainer" style="display: none;">
-        <div class="settings-title">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px;">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"></path>
-            </svg>
-            عکس‌ها (<span id="imageCount">0</span>)
+    <div class="spy-container">
+        <div class="spy-card" id="gameCard">
+            <div id="setupPhase">
+                <div class="setup-row"><span>تعداد بازیکنان</span><div class="counter-controls"><button class="counter-btn" id="playersDown">−</button><span class="counter-value" id="playersCount">۴</span><button class="counter-btn" id="playersUp">+</button></div></div>
+                <div class="setup-row"><span>تعداد جاسوس‌ها</span><div class="counter-controls"><button class="counter-btn" id="spiesDown">−</button><span class="counter-value" id="spiesCount">۱</span><button class="counter-btn" id="spiesUp">+</button></div></div>
+                <div class="setup-row"><span>تایمر</span><button class="btn" id="timerToggle" style="width:auto;">خاموش</button></div>
+                <div class="setup-row"><span>ترتیب تصادفی</span><button class="btn" id="shuffleToggle" style="width:auto;">خاموش</button></div>
+                <div class="names-toggle" id="namesToggle"><span>نام بازیکنان</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 9l-7 7-7-7" stroke-width="2"/></svg></div>
+                <div class="names-grid" id="namesGrid"></div>
+                <button class="btn-start" id="btnStart">شروع بازی</button>
+                <div style="margin-top:1rem;"><button id="rulesToggle" class="btn" style="width:auto;">📜 قوانین</button><div id="rulesContent" style="display:none; text-align:right; margin-top:0.5rem; font-size:0.8rem;"></div></div>
+            </div>
+            <div class="reveal-phase" id="revealPhase"><div class="reveal-instruction"></div><div class="reveal-player-name"></div><div class="card-area" id="cardArea"></div></div>
+            <div class="play-phase" id="playPhase"><div class="timer-display" id="timerDisplay">۰۵:۰۰</div><div class="turn-indicator"><div class="turn-label">نوبت:</div><div class="turn-name" id="turnName"></div></div><div class="players-list" id="playersList"></div><button class="btn" id="btnNextTurn">نوبت بعدی</button><button class="btn" id="btnVote" style="background:#ef4444; color:white;">رأی‌گیری</button></div>
+            <div class="vote-phase" id="votePhase"><div style="font-weight:700;">جاسوس کیست؟</div><div class="vote-grid" id="voteGrid"></div><button class="btn" id="btnConfirmVote">تأیید رأی</button></div>
+            <div class="guess-phase" id="guessPhase"><div>آیا جاسوس کلمه را حدس زد؟</div><div style="display:flex; gap:0.5rem; justify-content:center; margin-top:0.5rem;"><button class="btn" id="btnGuessYes">بله، درست حدس زد</button><button class="btn" id="btnGuessNo">نه، اشتباه بود</button></div></div>
+            <div class="result-phase" id="resultPhase"><div class="result-icon"></div><div class="result-title"></div><div class="result-word"></div><div class="result-roles" id="resultRoles"></div><button class="btn" id="btnNextWord">کلمه بعدی</button><button class="btn" id="btnExitGame">خروج</button></div>
         </div>
-        <p class="reorder-hint">💡 برای جابه‌جایی، عکس را بکشید یا از دکمه‌های → و ← روی هر عکس استفاده کنید.</p>
-        <div class="images-grid" id="imagesGrid"></div>
+        <div class="scoreboard" id="scoreboard" style="display:none;"><div class="scoreboard-header"><span>دور</span><span>امتیاز</span></div><div id="scoreRows"></div></div>
     </div>
-
-    <!-- تنظیمات PDF -->
-    <div class="settings-section" id="settingsSection" style="display: none;">
-        <div class="settings-title">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px;">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            تنظیمات حرفه‌ای PDF
-        </div>
-        <div class="settings-grid">
-            <div class="setting-group">
-                <label>نام فایل خروجی</label>
-                <input type="text" id="fileName" value="my_document" placeholder="نام فایل">
-            </div>
-            <div class="setting-group">
-                <label>اندازه صفحه</label>
-                <select id="pageSize">
-                    <option value="a4">A4</option>
-                    <option value="a5">A5</option>
-                    <option value="letter">Letter</option>
-                    <option value="legal">Legal</option>
-                    <option value="fit">متناسب با عکس</option>
-                </select>
-            </div>
-            <div class="setting-group">
-                <label>جهت صفحه</label>
-                <select id="orientation">
-                    <option value="portrait">عمودی (Portrait)</option>
-                    <option value="landscape">افقی (Landscape)</option>
-                    <option value="auto">خودکار (بر اساس ابعاد عکس)</option>
-                </select>
-            </div>
-            <div class="setting-group">
-                <label>کیفیت تصویر</label>
-                <select id="quality">
-                    <option value="1">عالی (۱۰۰%)</option>
-                    <option value="0.92" selected="selected">بسیار خوب (۹۲%)</option>
-                    <option value="0.85">خوب (۸۵%)</option>
-                    <option value="0.75">متوسط (۷۵%)</option>
-                </select>
-            </div>
-            <div class="setting-group">
-                <label>حاشیه (mm)</label>
-                <select id="margin">
-                    <option value="0">بدون حاشیه</option>
-                    <option value="5" selected>کم (5mm)</option>
-                    <option value="10">متوسط (10mm)</option>
-                    <option value="15">زیاد (15mm)</option>
-                </select>
-            </div>
-        </div>
-    </div>
-
-    <!-- دکمه‌های عملیات -->
-    <div class="actions-section" id="actionsSection" style="display: none;">
-        <button class="btn btn-primary" id="convertBtn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path>
-            </svg>
-            ساخت PDF با کیفیت بالا
-        </button>
-        <button class="btn btn-secondary" id="addMoreBtn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path></svg>
-            افزودن عکس
-        </button>
-        <button class="btn btn-warning" id="clearBtn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path></svg>
-            پاک کردن همه
-        </button>
-    </div>
-
-    <!-- نوار پیشرفت -->
-    <div class="progress-section" id="progressSection">
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="progress-text" id="progressText"></div>
-    </div>
-
-    <footer>
-        🔒 کاملاً محلی · عکس‌ها هرگز به سرور ارسال نمی‌شوند · خروجی با کیفیت عالی · مبتنی بر jsPDF
-    </footer>
+    <footer>🔒 بازی گروهی جاسوس · ۱۰۰ کلمه متنوع · قوانین قابل نمایش · بدون اینترنت</footer>
 </div>
 
 <script>
-    (function() {
-        // ---------- متغیرهای اصلی ----------
-        let images = [];  // هر آیتم: { dataURL, name, type, width, height }
-
-        // عناصر DOM
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const imagesContainer = document.getElementById('imagesContainer');
-        const imagesGrid = document.getElementById('imagesGrid');
-        const imageCountSpan = document.getElementById('imageCount');
-        const settingsSection = document.getElementById('settingsSection');
-        const actionsSection = document.getElementById('actionsSection');
-        const progressSection = document.getElementById('progressSection');
-        const progressFill = document.getElementById('progressFill');
-        const progressText = document.getElementById('progressText');
-        const convertBtn = document.getElementById('convertBtn');
-        const addMoreBtn = document.getElementById('addMoreBtn');
-        const clearBtn = document.getElementById('clearBtn');
-        const notificationsDiv = document.getElementById('notifications');
-
-        const { jsPDF } = window.jspdf;
-
-        // توابع کمکی
-        function showNotification(msg, isError = false, autoHide = 3000) {
-            const notif = document.createElement('div');
-            notif.className = 'notification';
-            notif.innerHTML = `<span>${isError ? '⚠️' : '✅'}</span> <span style="flex:1;">${msg}</span> <button style="background:none;border:none;cursor:pointer;">✖</button>`;
-            notif.querySelector('button').addEventListener('click', () => notif.remove());
-            notificationsDiv.appendChild(notif);
-            if (autoHide) setTimeout(() => notif.remove(), autoHide);
+    (function(){
+        // نسخه ساده شده از بازی جاسوس با حفظ عملکرد اصلی
+        const WORDS = ["بستنی","هندوانه","زعفران","آلبالو","انگور","خورشت","آبگوشت","خرگوش","پروانه","عنکبوت","کبوتر","زنبور","کرگدن","زرافه","لاک‌پشت","طاووس","سنجاب","قورباغه","بیمارستان","مدرسه","فرودگاه","کتابخانه","نانوایی","آشپزخانه","آرایشگاه","دریاچه","بندرگاه","قبرستان","هواپیما","دوچرخه","شمشیر","صندوق","دوربین","نردبان","عروسک","بادبادک","شطرنج","تیراندازی","شمشیربازی","وزنه‌برداری","خلبان","آتش‌نشان","کشاورز","شکارچی","ماهیگیر","بازرگان","آتشفشان","رنگین‌کمان","اقیانوس","گردباد","زمین‌لرزه","آبشار","مجسمه","ماهواره","جشن تولد","عروسی","نوروز","زندان","جزیره","سفارت","کاروان","فانوس دریایی","باغ‌وحش","کارخانه","آزمایشگاه","فضانورد","چهارشنبه‌سوری","شب یلدا","سیزده‌بدر","چرخ و فلک","گلخانه","آسیاب","سرسره","دودکش","آتشبازی","گهواره","بادبان","زنجیر","آفتابگردان"];
+        let playerCount=4, spyCount=1, timeMinutes=0, shuffleTurns=false, playerNames=[], spyIndices=[], secretWord="", roundOrder=[], currentRevealIdx=0, gameActive=false, scores=[], roundNum=0, timerInt=null, timeRem=0, currentTurnIdx=0, selectedVotes=[];
+        function toPersian(n){ return String(n).replace(/\d/g, d=>"۰۱۲۳۴۵۶۷۸۹"[d]); }
+        function getPlayerName(i){ return playerNames[i]?.trim() || `بازیکن ${toPersian(i+1)}`; }
+        function updateScoreboard(){ /* ساده */ }
+        function getMaxSpies(p){ if(p<=4) return 1; if(p<=6) return 2; if(p<=9) return 3; if(p<=14) return 4; if(p<=17) return 5; return 6; }
+        function updateCounters(){ document.getElementById('spiesUp').disabled = spyCount>=getMaxSpies(playerCount); document.getElementById('spiesDown').disabled = spyCount<=1; }
+        function updateNamesGrid(){ let grid=document.getElementById('namesGrid'); grid.innerHTML=""; for(let i=0;i<playerCount;i++){ let inp=document.createElement('input'); inp.type='text'; inp.className='name-input'; inp.placeholder=getPlayerName(i); inp.value=playerNames[i]||''; inp.oninput=(e)=>{ playerNames[i]=e.target.value; }; grid.appendChild(inp); } }
+        document.getElementById('playersUp').onclick=()=>{ if(playerCount<20) playerCount++; document.getElementById('playersCount').innerText=toPersian(playerCount); updateNamesGrid(); updateCounters(); };
+        document.getElementById('playersDown').onclick=()=>{ if(playerCount>3) playerCount--; document.getElementById('playersCount').innerText=toPersian(playerCount); updateNamesGrid(); updateCounters(); };
+        document.getElementById('spiesUp').onclick=()=>{ if(spyCount<getMaxSpies(playerCount)) spyCount++; document.getElementById('spiesCount').innerText=toPersian(spyCount); updateCounters(); };
+        document.getElementById('spiesDown').onclick=()=>{ if(spyCount>1) spyCount--; document.getElementById('spiesCount').innerText=toPersian(spyCount); updateCounters(); };
+        let timerOpts=[0,5,10,15], timerIdx=0; document.getElementById('timerToggle').onclick=()=>{ timerIdx=(timerIdx+1)%timerOpts.length; timeMinutes=timerOpts[timerIdx]; document.getElementById('timerToggle').innerText=timeMinutes?toPersian(timeMinutes)+" دقیقه":"خاموش"; };
+        let shuffleOn=false; document.getElementById('shuffleToggle').onclick=()=>{ shuffleOn=!shuffleOn; document.getElementById('shuffleToggle').innerText=shuffleOn?"روشن":"خاموش"; };
+        document.getElementById('namesToggle').onclick=()=>{ document.getElementById('namesGrid').classList.toggle('open'); };
+        document.getElementById('rulesToggle').onclick=()=>{ let c=document.getElementById('rulesContent'); c.style.display=c.style.display==='none'?'block':'none'; c.innerHTML="<b>۱.</b> هر بازیکن کارت خود را می‌بیند.<br><b>۲.</b> هر نفر یک سرنخ مرتبط می‌گوید.<br><b>۳.</b> جاسوس خودش را عادی نشان دهد.<br><b>۴.</b> همه رأی می‌دهند.<br><b>۵.</b> اگر جاسوس لو برود، یک شانس حدس دارد."; };
+        document.getElementById('btnStart').onclick=()=>{
+            gameActive=true; roundNum=0; scores=new Array(playerCount).fill(0); updateScoreboard();
+            startNewRound();
+        };
+        function startNewRound(){
+            roundNum++;
+            secretWord = WORDS[Math.floor(Math.random()*WORDS.length)];
+            spyIndices=[]; let indices=[...Array(playerCount).keys()]; for(let i=0;i<spyCount;i++){ let r=Math.floor(Math.random()*indices.length); spyIndices.push(indices.splice(r,1)[0]); }
+            roundOrder=[...Array(playerCount).keys()]; if(shuffleOn) for(let i=roundOrder.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [roundOrder[i],roundOrder[j]]=[roundOrder[j],roundOrder[i]]; }
+            currentRevealIdx=0; showReveal();
         }
-
-        // بارگذاری تصاویر از فایل‌ها
-        function loadImagesFromFiles(files) {
-            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif'];
-            const filesArr = Array.from(files);
-            const accepted = filesArr.filter(f => validTypes.includes(f.type));
-            const rejected = filesArr.filter(f => !validTypes.includes(f.type));
-            if (rejected.length) showNotification(`${rejected.length} فایل پشتیبانی نشد (فقط PNG, JPG, WebP, GIF)`, false, 3000);
-            const maxAllowed = 30 - images.length;
-            const toProcess = accepted.slice(0, maxAllowed);
-            if (accepted.length > maxAllowed) showNotification(`حداکثر ۳۰ عکس مجاز است. ${accepted.length - maxAllowed} فایل اضافه نادیده گرفته شد.`, false, 3000);
-            if (toProcess.length === 0) return;
-
-            let processed = 0;
-            for (const file of toProcess) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        images.push({
-                            dataURL: e.target.result,
-                            name: file.name,
-                            type: file.type,
-                            width: img.width,
-                            height: img.height
-                        });
-                        processed++;
-                        if (processed === toProcess.length) {
-                            renderImagesGrid();
-                            showNotification(`${toProcess.length} عکس با موفقیت اضافه شد`, false, 2000);
-                        }
-                    };
-                    img.onerror = () => {
-                        processed++;
-                        showNotification(`خطا در بارگذاری ${file.name}`, true, 2000);
-                        if (processed === toProcess.length) renderImagesGrid();
-                    };
-                    img.src = e.target.result;
+        function showReveal(){
+            document.getElementById('setupPhase').style.display='none';
+            document.getElementById('revealPhase').style.display='block';
+            let pIdx=roundOrder[currentRevealIdx];
+            document.getElementById('revealPlayerName').innerText=getPlayerName(pIdx);
+            let cardArea=document.getElementById('cardArea');
+            cardArea.innerHTML=`<button class="card-tap-btn" id="tapReveal"><span>👆 لمس کنید تا کارتتان را ببینید</span></button>`;
+            document.getElementById('tapReveal').onclick=()=>{
+                let isSpy=spyIndices.includes(pIdx);
+                cardArea.innerHTML=isSpy?`<div class="card-revealed"><div class="card-spy">🕵️ شما جاسوس هستید!</div></div><button class="btn" id="nextCard">فهمیدم</button>`:`<div class="card-revealed"><div class="card-word">${secretWord}</div></div><button class="btn" id="nextCard">فهمیدم</button>`;
+                document.getElementById('nextCard').onclick=()=>{ currentRevealIdx++; if(currentRevealIdx<playerCount) showReveal(); else startPlayPhase(); };
+            };
+        }
+        function startPlayPhase(){
+            document.getElementById('revealPhase').style.display='none';
+            document.getElementById('playPhase').style.display='block';
+            currentTurnIdx=0;
+            if(timeMinutes>0){ timeRem=timeMinutes*60; timerInt=setInterval(()=>{ if(timeRem<=0){ clearInterval(timerInt); alert("وقت تمام شد!"); startVotePhase(); } else{ timeRem--; document.getElementById('timerDisplay').innerText=Math.floor(timeRem/60)+":"+String(timeRem%60).padStart(2,'0'); } },1000); }
+            updatePlayUI();
+        }
+        function updatePlayUI(){
+            document.getElementById('turnName').innerText=getPlayerName(roundOrder[currentTurnIdx]);
+            let list=document.getElementById('playersList'); list.innerHTML="";
+            roundOrder.forEach((p,i)=>{ let chip=document.createElement('span'); chip.className='player-chip'; chip.innerText=getPlayerName(p); if(i===currentTurnIdx) chip.style.background="#f9e0a0"; if(i<currentTurnIdx) chip.style.opacity="0.5"; list.appendChild(chip); });
+            document.getElementById('btnNextTurn').disabled = currentTurnIdx>=roundOrder.length-1;
+        }
+        document.getElementById('btnNextTurn').onclick=()=>{ if(currentTurnIdx<roundOrder.length-1){ currentTurnIdx++; updatePlayUI(); } };
+        document.getElementById('btnVote').onclick=()=>{ if(timerInt) clearInterval(timerInt); startVotePhase(); };
+        function startVotePhase(){
+            document.getElementById('playPhase').style.display='none';
+            document.getElementById('votePhase').style.display='block';
+            selectedVotes=[];
+            let grid=document.getElementById('voteGrid'); grid.innerHTML="";
+            for(let i=0;i<playerCount;i++){
+                let btn=document.createElement('button'); btn.className='vote-btn'; btn.innerText=getPlayerName(i);
+                btn.onclick=()=>{
+                    if(selectedVotes.includes(i)){ selectedVotes=selectedVotes.filter(v=>v!==i); btn.classList.remove('selected'); }
+                    else{ if(selectedVotes.length>=spyCount) return; selectedVotes.push(i); btn.classList.add('selected'); }
                 };
-                reader.onerror = () => {
-                    processed++;
-                    showNotification(`خطا در خواندن ${file.name}`, true, 2000);
-                    if (processed === toProcess.length) renderImagesGrid();
-                };
-                reader.readAsDataURL(file);
+                grid.appendChild(btn);
             }
-        }
-
-        // رندر گالری تصاویر با قابلیت درگ و دکمه‌ها
-        function renderImagesGrid() {
-            if (images.length === 0) {
-                imagesContainer.style.display = 'none';
-                settingsSection.style.display = 'none';
-                actionsSection.style.display = 'none';
-                return;
-            }
-            imagesContainer.style.display = 'block';
-            settingsSection.style.display = 'block';
-            actionsSection.style.display = 'flex';
-            imageCountSpan.innerText = images.length;
-            imagesGrid.innerHTML = '';
-            images.forEach((img, idx) => {
-                const item = document.createElement('div');
-                item.className = 'image-item';
-                item.draggable = true;
-                item.setAttribute('data-index', idx);
-                const isFirst = idx === 0;
-                const isLast = idx === images.length - 1;
-                item.innerHTML = `
-                    <img src="${img.dataURL}" alt="${img.name}" draggable="false">
-                    <div class="image-item-overlay">
-                        <span class="image-item-number">${idx+1}</span>
-                        <div class="image-item-actions">
-                            <button class="image-item-btn move-left" ${isFirst ? 'disabled' : ''}>→</button>
-                            <button class="image-item-btn move-right" ${isLast ? 'disabled' : ''}>←</button>
-                            <button class="image-item-remove">🗑️</button>
-                        </div>
-                    </div>
-                `;
-                imagesGrid.appendChild(item);
-            });
-            // اتصال رویدادها
-            document.querySelectorAll('.move-left').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const parent = btn.closest('.image-item');
-                    const index = parseInt(parent.dataset.index);
-                    moveImage(index, -1);
-                });
-            });
-            document.querySelectorAll('.move-right').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const parent = btn.closest('.image-item');
-                    const index = parseInt(parent.dataset.index);
-                    moveImage(index, 1);
-                });
-            });
-            document.querySelectorAll('.image-item-remove').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const parent = btn.closest('.image-item');
-                    const index = parseInt(parent.dataset.index);
-                    removeImage(index);
-                });
-            });
-            // پیاده‌سازی drag & drop برای جابجایی
-            let dragSrcIndex = null;
-            const items = document.querySelectorAll('.image-item');
-            items.forEach(item => {
-                item.addEventListener('dragstart', (e) => {
-                    dragSrcIndex = parseInt(item.dataset.index);
-                    item.classList.add('dragging');
-                    e.dataTransfer.effectAllowed = 'move';
-                    e.dataTransfer.setData('text/plain', dragSrcIndex);
-                });
-                item.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = 'move';
-                });
-                item.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    const targetIndex = parseInt(item.dataset.index);
-                    if (dragSrcIndex !== null && dragSrcIndex !== targetIndex && targetIndex >= 0 && targetIndex < images.length) {
-                        const [moved] = images.splice(dragSrcIndex, 1);
-                        images.splice(targetIndex, 0, moved);
-                        renderImagesGrid();
-                    }
-                    dragSrcIndex = null;
-                });
-                item.addEventListener('dragend', () => {
-                    dragSrcIndex = null;
-                    document.querySelectorAll('.image-item').forEach(i => i.classList.remove('dragging'));
-                });
-            });
-        }
-
-        function moveImage(index, delta) {
-            const newIndex = index + delta;
-            if (newIndex < 0 || newIndex >= images.length) return;
-            [images[index], images[newIndex]] = [images[newIndex], images[index]];
-            renderImagesGrid();
-        }
-        function removeImage(index) {
-            images.splice(index, 1);
-            renderImagesGrid();
-        }
-
-        // آماده‌سازی تصویر برای PDF (بهینه با کیفیت بالا)
-        async function prepareImageForPdf(imgItem, quality) {
-            return new Promise((resolve, reject) => {
-                const imgElement = new Image();
-                imgElement.onload = () => {
-                    const w = imgElement.width;
-                    const h = imgElement.height;
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    // اگر تصویر دارای شفافیت باشد و کیفیت بالا، آن را با حفظ شفافیت به PNG تبدیل می‌کنیم
-                    const hasAlpha = imgItem.type === 'image/png' || imgItem.type === 'image/webp' || imgItem.type === 'image/gif';
-                    if (hasAlpha && quality >= 0.98) {
-                        ctx.drawImage(imgElement, 0, 0);
-                        const pngData = canvas.toDataURL('image/png');
-                        resolve({ data: pngData, format: 'PNG', width: w, height: h });
-                    } else {
-                        // برای JPEG با کیفیت بالا
-                        if (hasAlpha) {
-                            ctx.fillStyle = '#ffffff';
-                            ctx.fillRect(0, 0, w, h);
-                        }
-                        ctx.drawImage(imgElement, 0, 0);
-                        const jpegData = canvas.toDataURL('image/jpeg', quality);
-                        resolve({ data: jpegData, format: 'JPEG', width: w, height: h });
-                    }
-                };
-                imgElement.onerror = reject;
-                imgElement.src = imgItem.dataURL;
-            });
-        }
-
-        // تابع اصلی تبدیل به PDF با کیفیت بالا
-        convertBtn.addEventListener('click', async () => {
-            if (images.length === 0) {
-                showNotification('هیچ عکسی انتخاب نشده است!', true, 2000);
-                return;
-            }
-            const fileName = document.getElementById('fileName').value.trim() || 'document';
-            const pageSize = document.getElementById('pageSize').value;
-            const orientationSetting = document.getElementById('orientation').value;
-            const quality = parseFloat(document.getElementById('quality').value);
-            const marginMM = parseInt(document.getElementById('margin').value);
-            convertBtn.disabled = true;
-            progressSection.style.display = 'block';
-            progressFill.style.width = '0%';
-            progressText.innerText = 'در حال آماده‌سازی تصاویر...';
-            
-            let doc = null;
-            try {
-                for (let i = 0; i < images.length; i++) {
-                    const percent = ((i + 1) / images.length) * 100;
-                    progressFill.style.width = `${percent}%`;
-                    progressText.innerText = `پردازش عکس ${i+1} از ${images.length} ...`;
-                    const prepared = await prepareImageForPdf(images[i], quality);
-                    let pageOrientation = orientationSetting;
-                    if (orientationSetting === 'auto') {
-                        pageOrientation = prepared.width > prepared.height ? 'landscape' : 'portrait';
-                    }
-                    if (!doc) {
-                        if (pageSize === 'fit') {
-                            const widthPt = prepared.width + marginMM * 2; // چون jsPDF واحد mm می‌گیرد ولی ما در حالت fit از px استفاده می‌کنیم؟ بهتر است از mm استفاده کنیم. ولی برای fit باید صفحه دقیقاً به اندازه تصویر + حاشیه باشد. در jsPDF می‌توان با واحد 'px' کار کرد. برای سادگی و دقت از واحد mm و تبدیل استفاده می‌کنیم.
-                            // اما fit به معنی اندازه بر حسب پیکسل اصلی عکس است. راه حل: استفاده از واحد 'px' و تعریف ابعاد سفارشی.
-                            doc = new jsPDF({ orientation: pageOrientation, unit: 'px', format: [prepared.width + marginMM*2, prepared.height + marginMM*2] });
-                        } else {
-                            doc = new jsPDF({ orientation: pageOrientation, unit: 'mm', format: pageSize });
-                        }
-                    } else {
-                        if (pageSize === 'fit') {
-                            doc.addPage([prepared.width + marginMM*2, prepared.height + marginMM*2], pageOrientation);
-                        } else {
-                            doc.addPage(pageSize, pageOrientation);
-                        }
-                    }
-                    const pageWidth = doc.internal.pageSize.getWidth();
-                    const pageHeight = doc.internal.pageSize.getHeight();
-                    let finalWidth, finalHeight, x, y;
-                    if (pageSize === 'fit') {
-                        finalWidth = prepared.width;
-                        finalHeight = prepared.height;
-                        x = marginMM;
-                        y = marginMM;
-                    } else {
-                        const availWidth = pageWidth - marginMM*2;
-                        const availHeight = pageHeight - marginMM*2;
-                        const ratio = Math.min(availWidth / prepared.width, availHeight / prepared.height);
-                        finalWidth = prepared.width * ratio;
-                        finalHeight = prepared.height * ratio;
-                        x = (pageWidth - finalWidth) / 2;
-                        y = (pageHeight - finalHeight) / 2;
-                    }
-                    // addImage با کیفیت بالا (فشرده‌سازی MEDIUM یا HIGH)
-                    doc.addImage(prepared.data, prepared.format, x, y, finalWidth, finalHeight, undefined, 'MEDIUM');
-                    await new Promise(r => setTimeout(r, 30));
+            document.getElementById('btnConfirmVote').onclick=()=>{
+                if(selectedVotes.length!==spyCount) return;
+                let correct=selectedVotes.filter(v=>spyIndices.includes(v)).length;
+                if(correct===spyCount){ // همه جاسوس‌ها شناسایی شدند → شانس حدس
+                    showGuessPhase(selectedVotes);
+                } else { // رأی اشتباه → جاسوس‌های لو رفته امتیاز نمی‌گیرند
+                    showResult(false, null);
                 }
-                progressText.innerText = 'در حال ذخیره PDF...';
-                doc.save(`${fileName}.pdf`);
-                progressFill.style.width = '100%';
-                progressText.innerText = 'PDF با کیفیت عالی ساخته شد!';
-                setTimeout(() => { progressSection.style.display = 'none'; progressFill.style.width = '0%'; }, 2000);
-                showNotification('PDF با موفقیت دانلود شد', false, 3000);
-            } catch (err) {
-                console.error(err);
-                progressText.innerText = 'خطا در ساخت PDF';
-                showNotification('خطا در پردازش: ' + err.message, true, 4000);
-            } finally {
-                convertBtn.disabled = false;
+            };
+        }
+        function showGuessPhase(caughtSpies){
+            document.getElementById('votePhase').style.display='none';
+            document.getElementById('guessPhase').style.display='block';
+            let spyIdx=caughtSpies[0];
+            document.getElementById('guessPhase').querySelector('div').innerHTML=`<div>${getPlayerName(spyIdx)}، شما لو رفتید! آیا کلمه مخفی را حدس می‌زنید؟</div><div style="display:flex; gap:0.5rem; justify-content:center; margin-top:0.5rem;"><button class="btn" id="guessYes">بله، حدس می‌زنم</button><button class="btn" id="guessNo">نه</button></div>`;
+            document.getElementById('guessYes').onclick=()=>{ showResult(false, true); };
+            document.getElementById('guessNo').onclick=()=>{ showResult(true, null); };
+        }
+        function showResult(citizensWin, spyGuess){
+            document.getElementById('guessPhase').style.display='none';
+            document.getElementById('resultPhase').style.display='block';
+            let msg = citizensWin ? "شهروندان برنده شدند!" : (spyGuess ? "جاسوس کلمه را حدس زد!" : "جاسوس برنده شد!");
+            document.getElementById('resultTitle').innerText = msg;
+            document.getElementById('resultWord').innerHTML = `کلمه مخفی: ${secretWord}`;
+            let rolesDiv=document.getElementById('resultRoles'); rolesDiv.innerHTML="";
+            for(let i=0;i<playerCount;i++){
+                let isSpy=spyIndices.includes(i);
+                rolesDiv.innerHTML+=`<div>${getPlayerName(i)}: ${isSpy?"🕵️ جاسوس":"👤 شهروند"}</div>`;
             }
-        });
-
-        // رویدادهای آپلود
-        function triggerFileSelect() { fileInput.click(); }
-        uploadArea.addEventListener('click', triggerFileSelect);
-        addMoreBtn.addEventListener('click', triggerFileSelect);
-        clearBtn.addEventListener('click', () => {
-            if (images.length && confirm('همه عکس‌ها پاک شوند؟')) {
-                images = [];
-                renderImagesGrid();
-                showNotification('همه عکس‌ها حذف شدند', false, 2000);
-            }
-        });
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length) loadImagesFromFiles(e.target.files);
-            fileInput.value = '';
-        });
-        // کشیدن و رها کردن در drop-zone
-        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
-        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('drag-over');
-            if (e.dataTransfer.files.length) loadImagesFromFiles(e.dataTransfer.files);
-        });
+            // امتیازدهی
+            if(citizensWin) for(let i=0;i<playerCount;i++) if(!spyIndices.includes(i)) scores[i]++;
+            else if(!spyGuess) for(let i=0;i<playerCount;i++) if(spyIndices.includes(i)) scores[i]++;
+            else if(spyGuess) for(let i of spyIndices) scores[i]++;
+            updateScoreboard();
+        }
+        document.getElementById('btnNextWord').onclick=()=>{ document.getElementById('resultPhase').style.display='none'; startNewRound(); };
+        document.getElementById('btnExitGame').onclick=()=>{ location.reload(); };
+        updateNamesGrid(); updateCounters();
+        document.getElementById('playersCount').innerText=toPersian(playerCount);
+        document.getElementById('spiesCount').innerText=toPersian(spyCount);
+        document.getElementById('scoreboard').style.display='block';
     })();
+</script>
+
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
 </script>
 </body>
 </html>

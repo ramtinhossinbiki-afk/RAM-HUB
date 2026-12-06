@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RAM C | تست تایپ فارسی – سرعت و دقت</title>
+    <title>RAM C | تایمر هوشمند</title>
     <style>
         * {
             margin: 0;
@@ -18,19 +18,21 @@
             color: #2d3e50;
         }
 
+        /* کارت اصلی با تم لیمویی-سفید */
         .card {
             background: #ffffff;
             border-radius: 1.75rem;
             box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
             border: 1px solid #fff0d6;
             overflow: hidden;
+            transition: all 0.2s;
         }
 
         .btn {
             background: #fffcf5;
             border: 1px solid #ffe2b5;
-            padding: 0.6rem 1.2rem;
-            border-radius: 2rem;
+            padding: 0.6rem 1.3rem;
+            border-radius: 2.5rem;
             font-weight: 500;
             font-size: 0.85rem;
             cursor: pointer;
@@ -42,7 +44,7 @@
             background: #f9e0a0;
             border: none;
             color: #784a0e;
-            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
+            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
         }
 
         .btn-primary:hover {
@@ -50,636 +52,540 @@
             transform: translateY(-1px);
         }
 
+        .timer-container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .timer-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            border: 1px solid #fff0df;
+        }
+
+        /* تب‌های اصلی */
+        .main-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: #fefaf2;
+            padding: 0.3rem;
+            border-radius: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ffe2bc;
+        }
+
+        .main-tab {
+            flex: 1;
+            padding: 0.6rem 0.2rem;
+            border: none;
+            background: transparent;
+            border-radius: 1.8rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b56f20;
+        }
+
+        .main-tab.active {
+            background: #fce6b4;
+            color: #7a480c;
+            border-color: #f5cd8a;
+        }
+
+        .timer-panel { display: none; }
+        .timer-panel.active { display: block; }
+
+        /* حالت‌های پومودورو */
+        .mode-tabs {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .mode-tab {
+            padding: 0.4rem 1rem;
+            border: 1px solid #ffe2bc;
+            border-radius: 2rem;
+            background: #fefaf2;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .mode-tab.active {
+            background: #fce6b4;
+            color: #7a480c;
+        }
+
+        /* نمایشگر دایره‌ای */
+        .timer-display {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 1.2rem;
+            position: relative;
+        }
+
+        .timer-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fefcf7;
+            border: 4px solid #ffe2b5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .timer-progress {
+            position: absolute;
+            inset: 0;
+        }
+
+        .timer-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-progress circle {
+            fill: none;
+            stroke: #e5a12e;
+            stroke-width: 7;
+            stroke-linecap: round;
+            stroke-dasharray: 754;
+            stroke-dashoffset: 754;
+            transition: stroke-dashoffset 0.2s linear;
+        }
+
+        .timer-time {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #c8821f;
+            z-index: 1;
+        }
+
+        .timer-time.with-ms {
+            font-size: 2rem;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            color: #b97f2e;
+            margin-top: 0.4rem;
+        }
+
+        /* ورودی زمان */
+        .time-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+            direction: ltr;
+        }
+
+        .time-input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-input {
+            width: 65px;
+            padding: 0.6rem;
+            border: 1.5px solid #ffe2bc;
+            border-radius: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            background: #fffcf5;
+            color: #2d3e50;
+        }
+
+        .time-input-label {
+            font-size: 0.7rem;
+            color: #b97f2e;
+        }
+
+        .quick-times {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .quick-time-btn {
+            background: #fefaf2;
+            border: 1px solid #ffe2bc;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: #b56f20;
+        }
+
+        .control-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #f9e0a0;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 0 0.3rem;
+            color: #784a0e;
+            font-size: 1.3rem;
+        }
+
+        .control-btn.secondary {
+            background: #fffcf5;
+            border: 1px solid #ffe2b5;
+            color: #b97f2e;
+        }
+
+        .laps-container {
+            max-height: 160px;
+            overflow-y: auto;
+            margin-top: 1rem;
+            border-top: 1px solid #fff0e0;
+            display: none;
+        }
+        .laps-container.has-laps { display: block; }
+        .lap-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            border-bottom: 1px solid #fff0e2;
+            color: #5a6e7c;
+        }
+
+        .dismiss-alarm-btn {
+            background: #fce6b4;
+            border: 1px solid #f5cd8a;
+            padding: 0.6rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: none;
+            width: 100%;
+            cursor: pointer;
+            color: #784a0e;
+        }
+        .dismiss-alarm-btn.visible { display: flex; justify-content: center; gap: 0.5rem; }
+
+        .settings-panel {
+            background: #fefcf7;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            display: none;
+            border: 1px solid #ffe2bc;
+        }
+        .settings-panel.active { display: block; }
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.6rem 0;
+            align-items: center;
+        }
+        .setting-input {
+            width: 65px;
+            padding: 0.3rem;
+            border: 1px solid #ffe2bc;
+            border-radius: 0.8rem;
+            background: white;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            background: #fefaf2;
+            border-radius: 1rem;
+            padding: 0.6rem;
+            margin-top: 1rem;
+            border: 1px solid #ffe2bc;
+        }
+        .session-dot {
+            width: 10px;
+            height: 10px;
+            background: #ffe2b5;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 2px;
+        }
+        .session-dot.completed { background: #e5a12e; }
         footer {
             text-align: center;
-            margin-top: 1.5rem;
+            margin-top: 1.2rem;
             font-size: 0.7rem;
             color: #bfae95;
             border-top: 1px solid #fff0e2;
-            padding-top: 1rem;
+            padding-top: 0.8rem;
         }
-
-        h1 {
-            font-weight: 700;
-            color: #c8821f;
-        }
-
-        /* ========== استایل‌های اختصاصی تست تایپ ========== */
-        .typing-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .mode-selection {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .mode-btn {
-            padding: 0.6rem 1.25rem;
-            border: 2px solid #ffe2bc;
-            border-radius: 0.75rem;
-            background: #ffffff;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            color: #b97f2e;
-        }
-        .mode-btn.active {
-            background: #f9e0a0;
-            color: #784a0e;
-            border-color: #f9e0a0;
-        }
-        .mode-btn.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-        .stat-box {
-            background: #fefcf7;
-            border: 2px solid #fff0df;
-            border-radius: 0.75rem;
-            padding: 0.75rem;
-            text-align: center;
-        }
-        .stat-value {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #2d3e50;
-            font-variant-numeric: tabular-nums;
-        }
-        .stat-label {
-            font-size: 0.7rem;
-            color: #7f8c8d;
-            margin-top: 0.25rem;
-        }
-        .stat-record-label {
-            font-size: 0.6rem;
-            color: #e5a12e;
-            font-weight: 700;
-            min-height: 1rem;
-        }
-        .stat-box.showing-record .stat-value {
-            color: #e5a12e;
-        }
-        .progress-container {
-            margin-bottom: 1.5rem;
-        }
-        .progress-bar {
-            height: 8px;
-            background: #fff0e2;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            background: #e5a12e;
-            width: 0%;
-            transition: width 0.3s;
-        }
-        .text-display-wrapper {
-            position: relative;
-        }
-        .text-display {
-            background: #fefcf7;
-            border: 3px solid #fff0df;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-            line-height: 2.2;
-            direction: rtl;
-            text-align: right;
-            max-height: 250px;
-            overflow-y: auto;
-            scroll-behavior: smooth;
-        }
-        .text-display .cg.correct {
-            color: #10b981;
-        }
-        .text-display .cg.incorrect {
-            color: #ef4444;
-            background: #fee2e2;
-            text-decoration: underline wavy;
-        }
-        .text-display .cg.current {
-            background: #f9e0a0;
-            color: #784a0e;
-            border-radius: 2px;
-            animation: blink 1s infinite;
-        }
-        .text-display .cg.pending {
-            color: #bfae95;
-        }
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.6} }
-        #typingInput {
-            width: 100%;
-            padding: 1rem 1.25rem;
-            font-size: 1.1rem;
-            background: #ffffff;
-            border: 3px solid #fff0df;
-            border-radius: 1rem;
-            color: #2d3e50;
-            direction: rtl;
-            text-align: right;
-        }
-        #typingInput:focus {
-            outline: none;
-            border-color: #e5a12e;
-        }
-        .action-row {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .action-btn {
-            padding: 0.75rem 1.5rem;
-            border: 2px solid #ffe2bc;
-            border-radius: 0.75rem;
-            background: #ffffff;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .action-btn.primary {
-            background: #f9e0a0;
-            border-color: #f9e0a0;
-            color: #784a0e;
-        }
-        .action-btn.success {
-            background: #10b981;
-            border-color: #10b981;
-            color: white;
-        }
-        .countdown-overlay, .pause-overlay, .start-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(255,254,247,0.85);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            border-radius: 1rem;
-            z-index: 10;
-        }
-        .countdown-overlay.show, .pause-overlay.show, .start-overlay:not(.hidden) {
-            display: flex;
-        }
-        .countdown-number {
-            font-size: 4rem;
-            font-weight: 800;
-            color: #e5a12e;
-            animation: pulse 1s infinite;
-        }
-        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
-        .start-overlay-btn {
-            padding: 0.75rem 2rem;
-            background: #f9e0a0;
-            border: none;
-            border-radius: 2rem;
-            font-weight: 700;
-            font-size: 1.1rem;
-            cursor: pointer;
-            color: #784a0e;
-        }
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 200;
-        }
-        .modal-overlay.show { display: flex; }
-        .modal {
-            background: #ffffff;
-            border: 3px solid #fff0d6;
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            max-width: 400px;
-            width: 90%;
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-        .modal-close {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 2px solid #ffe2bc;
-            background: #fffcf5;
-            cursor: pointer;
-        }
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(2,1fr);
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-        .result-item {
-            background: #fefcf7;
-            border: 2px solid #fff0df;
-            border-radius: 0.75rem;
-            padding: 0.75rem;
-            text-align: center;
-        }
-        .result-value.highlight {
-            color: #e5a12e;
-            font-size: 1.8rem;
-            font-weight: 800;
-        }
-        .share-text-box {
-            background: #fefcf7;
-            border: 2px solid #ffe2bc;
-            border-radius: 0.75rem;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            white-space: pre-line;
-        }
-        .toast {
-            position: fixed;
-            top: 80px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #2d3e50;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-            z-index: 300;
-        }
-        .toast.show { opacity: 1; }
-        @media (max-width: 640px) {
-            .stats-bar { gap: 0.4rem; }
-            .stat-box { padding: 0.4rem; }
-            .text-display { font-size: 1rem; padding: 1rem; }
-            .mode-btn { padding: 0.5rem 0.4rem; font-size: 0.75rem; }
+        h1 { font-weight: 700; color: #c8821f; letter-spacing: -0.3px; }
+        .btn-warning {
+            background: #fff3e6;
+            border-color: #ffd8a3;
+            color: #bd7a24;
         }
     </style>
+
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style id="ramhub-github-link-style">.ramhub-tools{display:flex;align-items:center;gap:10px}.ramhub-github-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ramhub-border,rgba(120,120,120,.2));border-radius:12px;color:var(--ramhub-text,#222);text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease}.ramhub-github-link:hover{transform:translateY(-2px);background:var(--ramhub-accent,#f2b84b);color:#181717}</style>
 </head>
-<body>
-<div class="card" style="padding: 1.8rem 1.5rem;">
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><a class="ramhub-github-link" href="https://ramtinhossinbiki-afk.github.io/RAM-T/" target="_blank" rel="noopener noreferrer" aria-label="صفحه این ابزار در RAM HUB" title="صفحه این ابزار"><svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg></a><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
+<div class="card" style="padding: 1.6rem 1.2rem;">
     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
         <div>
-            <h1>RAM T.CH</h1>
-            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN TYPE CHALLENGE · تست تایپ حرفه‌ای</span>
+            <h1>RAM T</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN TIMER · تایمر هوشمند</span>
         </div>
-        <div>
+        <div style="display: flex; gap: 0.5rem;">
             <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
-                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+                <button class="btn" style="background:#f5f0e8;"><svg class="ram-github-icon" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)"/></svg> گیت‌هاب</button>
             </a>
         </div>
     </div>
 
-    <div class="typing-container">
-        <div class="mode-selection">
-            <button class="mode-btn" data-time="30">۳۰ ثانیه</button>
-            <button class="mode-btn active" data-time="60">۱ دقیقه</button>
-            <button class="mode-btn" data-time="120">۲ دقیقه</button>
-            <button class="mode-btn" data-time="300">۵ دقیقه</button>
-        </div>
-        <div class="stats-bar">
-            <div class="stat-box" id="wpmStatBox"><div class="stat-record-label" id="wpmRecordLabel"></div><div class="stat-value" id="wpmStat">—</div><div class="stat-label">کلمه/دقیقه</div></div>
-            <div class="stat-box" id="accStatBox"><div class="stat-record-label" id="accRecordLabel"></div><div class="stat-value" id="accuracyStat">—</div><div class="stat-label">دقت</div></div>
-            <div class="stat-box"><div class="stat-record-label"></div><div class="stat-value" id="timeStat">۶۰</div><div class="stat-label">ثانیه</div></div>
-            <div class="stat-box"><div class="stat-record-label"></div><div class="stat-value" id="charsStat">—</div><div class="stat-label">کاراکتر</div></div>
-        </div>
-        <div class="progress-container"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div></div>
-        <div class="text-display-wrapper">
-            <div class="text-display" id="textDisplay"><span id="textContent"></span></div>
-            <div class="countdown-overlay" id="countdownOverlay"><div class="countdown-number" id="countdownNumber">۳</div></div>
-            <div class="pause-overlay" id="pauseOverlay"><div class="pause-text" style="font-size:1.5rem;">⏸️ توقف موقت</div><div class="pause-subtext">برای ادامه کلیک کنید</div></div>
-            <div class="start-overlay hidden" id="startOverlay"><button class="start-overlay-btn" id="startBtn">⌨️ شروع تایپ</button></div>
-        </div>
-        <input type="text" id="typingInput" placeholder="دکمه شروع را بزنید..." autocomplete="off" spellcheck="false" disabled>
-        <div class="action-row" id="actionRow">
-            <button class="action-btn primary" id="restartBtn" data-show="idle finished active">شروع مجدد</button>
-            <button class="action-btn" id="pauseBtn" data-show="active">⏸️ توقف</button>
-            <button class="action-btn" id="newTextBtn" data-show="finished">متن جدید</button>
-            <button class="action-btn" id="statsBtn" data-show="finished">📊 رکوردها</button>
+    <div class="timer-container">
+        <div class="timer-card">
+            <div class="main-tabs">
+                <button class="main-tab active" data-panel="countdown">تایمر</button>
+                <button class="main-tab" data-panel="stopwatch">کرنومتر</button>
+                <button class="main-tab" data-panel="pomodoro">پومودورو</button>
+            </div>
+
+            <!-- ================== تایمر معکوس ================= -->
+            <div id="countdownPanel" class="timer-panel active">
+                <div class="time-input-container">
+                    <div class="time-input-group">
+                        <input type="text" id="cdHours" class="time-input" value="0" inputmode="numeric">
+                        <span class="time-input-label">ساعت</span>
+                    </div>
+                    <span style="font-size:1.5rem;">:</span>
+                    <div class="time-input-group">
+                        <input type="text" id="cdMins" class="time-input" value="5" inputmode="numeric">
+                        <span class="time-input-label">دقیقه</span>
+                    </div>
+                    <span style="font-size:1.5rem;">:</span>
+                    <div class="time-input-group">
+                        <input type="text" id="cdSecs" class="time-input" value="0" inputmode="numeric">
+                        <span class="time-input-label">ثانیه</span>
+                    </div>
+                </div>
+                <div class="quick-times">
+                    <button class="quick-time-btn" data-sec="60">۱ دقیقه</button>
+                    <button class="quick-time-btn" data-sec="300">۵ دقیقه</button>
+                    <button class="quick-time-btn" data-sec="600">۱۰ دقیقه</button>
+                    <button class="quick-time-btn" data-sec="1800">۳۰ دقیقه</button>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div class="timer-progress"><svg viewBox="0 0 260 260"><circle id="cdProgress" cx="130" cy="130" r="120"></circle></svg></div>
+                        <div id="cdTime" class="timer-time">05:00</div>
+                        <div id="cdLabel" class="timer-label">آماده</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 0.8rem;">
+                    <button id="cdReset" class="control-btn secondary">⟳</button>
+                    <button id="cdPlay" class="control-btn">▶</button>
+                    <button id="cdFull" class="control-btn secondary">⛶</button>
+                </div>
+                <button id="cdDismiss" class="dismiss-alarm-btn">🔔 خاموش کردن زنگ</button>
+            </div>
+
+            <!-- ================== کرنومتر ================= -->
+            <div id="stopwatchPanel" class="timer-panel">
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div id="swTime" class="timer-time with-ms">00:00.00</div>
+                        <div id="swLabel" class="timer-label">کرنومتر</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 1rem;">
+                    <button id="swLap" class="control-btn secondary">⏱️</button>
+                    <button id="swPlay" class="control-btn">▶</button>
+                    <button id="swReset" class="control-btn secondary">⟳</button>
+                </div>
+                <div id="lapsList" class="laps-container"></div>
+            </div>
+
+            <!-- ================== پومودورو ================= -->
+            <div id="pomodoroPanel" class="timer-panel">
+                <div class="mode-tabs">
+                    <button class="mode-tab active" data-mode="work">کار</button>
+                    <button class="mode-tab" data-mode="shortBreak">استراحت کوتاه</button>
+                    <button class="mode-tab" data-mode="longBreak">استراحت بلند</button>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div class="timer-progress"><svg viewBox="0 0 260 260"><circle id="pomoProgress" cx="130" cy="130" r="120"></circle></svg></div>
+                        <div id="pomoTime" class="timer-time">25:00</div>
+                        <div id="pomoLabel" class="timer-label">آماده شروع</div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 0.8rem;">
+                    <button id="pomoReset" class="control-btn secondary">⟳</button>
+                    <button id="pomoPlay" class="control-btn">▶</button>
+                    <button id="pomoSkip" class="control-btn secondary">⏩</button>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 0.4rem; margin: 0.6rem 0;" id="sessionDots"></div>
+                <button id="pomoDismiss" class="dismiss-alarm-btn">🔕 خاموش</button>
+                <button id="pomoSettingsBtn" class="btn" style="width:100%; margin-top:0.5rem;">⚙️ تنظیمات پومودورو</button>
+                <div id="pomoSettingsPanel" class="settings-panel">
+                    <div class="setting-row"><span>مدت کار (دقیقه)</span><input type="number" id="workTime" value="25" min="1" max="60" class="setting-input"></div>
+                    <div class="setting-row"><span>استراحت کوتاه</span><input type="number" id="shortBreak" value="5" min="1" max="30" class="setting-input"></div>
+                    <div class="setting-row"><span>استراحت بلند</span><input type="number" id="longBreak" value="15" min="1" max="45" class="setting-input"></div>
+                </div>
+                <div class="stats-row">
+                    <div><span id="todaySessions">0</span><br><small>جلسات امروز</small></div>
+                    <div><span id="totalFocusMins">0</span><br><small>دقیقه تمرکز</small></div>
+                </div>
+            </div>
         </div>
     </div>
-    <footer>🔒 بهترین رکورد شما در مرورگر ذخیره می‌شود · تمرین کنید و سرعت تایپ خود را افزایش دهید</footer>
+    <footer>🔒 کاملاً محلی · هشدار صوتی و نوتیفیکیشن · قفل صفحه (Wake Lock) · ذخیره آمار در مرورگر</footer>
 </div>
 
-<div class="modal-overlay" id="resultsModal"><div class="modal"><div class="modal-header"><span class="modal-title">نتیجه تست</span><button class="modal-close" id="closeResults">✕</button></div><div class="results-grid"><div class="result-item"><div class="result-value highlight" id="resultWpm">۰</div><div class="result-label">کلمه/دقیقه</div></div><div class="result-item"><div class="result-value" id="resultAccuracy">۱۰۰٪</div><div class="result-label">دقت</div></div><div class="result-item"><div class="result-value" id="resultChars">۰</div><div class="result-label">کاراکتر صحیح</div></div><div class="result-item"><div class="result-value" id="resultErrors">۰</div><div class="result-label">خطا</div></div></div><div style="display:flex; gap:0.75rem;"><button class="action-btn primary" id="tryAgainBtn">تلاش مجدد</button><button class="action-btn success" id="shareResultBtn">اشتراک</button></div></div></div>
-<div class="modal-overlay" id="shareModal"><div class="modal"><div class="modal-header"><span class="modal-title">اشتراک نتیجه</span><button class="modal-close" id="closeShare">✕</button></div><div class="share-text-box" id="shareTextBox"></div><div class="share-buttons" style="display:flex; gap:0.5rem;"><button class="action-btn" id="copyShareBtn">کپی متن</button><button class="action-btn" id="telegramShareBtn" style="background:#0088cc; color:white;">تلگرام</button></div></div></div>
-<div class="modal-overlay" id="statsModal"><div class="modal"><div class="modal-header"><span class="modal-title">رکوردهای شما</span><button class="modal-close" id="closeStats">✕</button></div><div id="statsContent" class="results-grid"></div><button class="action-btn" id="clearStatsBtn" style="background:#ef4444; color:white; border-color:#ef4444;">پاک کردن همه رکوردها</button></div></div>
-<div class="toast" id="toast"></div>
-
 <script>
-(function(){
-    const IS_EN = false; // always Persian for this version
-    // گسترده‌ترین لیست کلمات فارسی (بیش از ۵۰۰ کلمه)
-    const persianWords = [
-        'من', 'تو', 'او', 'ما', 'شما', 'آنها', 'این', 'آن', 'خود', 'هم', 'کسی', 'هیچکس', 'همه', 'هرکس',
-        'آسمان', 'زمین', 'خورشید', 'ماه', 'ستاره', 'ابر', 'باران', 'برف', 'باد', 'هوا', 'طوفان', 'رعد', 'برق',
-        'مه', 'تگرگ', 'رنگین‌کمان', 'غروب', 'طلوع', 'افق', 'فصل', 'بهار', 'تابستان', 'پاییز', 'زمستان',
-        'دریا', 'رودخانه', 'کوه', 'دشت', 'جنگل', 'بیابان', 'چشمه', 'آبشار', 'دره', 'تپه', 'ساحل', 'جزیره',
-        'درخت', 'گل', 'برگ', 'ریشه', 'شاخه', 'بوته', 'چمن', 'علف', 'باغ', 'گلخانه', 'گربه', 'سگ', 'اسب', 'پرنده',
-        'ماهی', 'پروانه', 'مورچه', 'زنبور', 'خرگوش', 'آهو', 'شیر', 'ببر', 'عقاب', 'کبوتر', 'گنجشک', 'طوطی',
-        'لاک‌پشت', 'دلفین', 'نهنگ', 'پدر', 'مادر', 'برادر', 'خواهر', 'دوست', 'همسایه', 'معلم', 'خانواده',
-        'فرزند', 'نوزاد', 'بچه', 'جوان', 'بزرگسال', 'پیر', 'مرد', 'زن', 'همسر', 'عمو', 'خاله', 'دایی', 'عمه',
-        'دست', 'پا', 'سر', 'چشم', 'گوش', 'دهان', 'قلب', 'مغز', 'بدن', 'روح', 'انگشت', 'بازو', 'شانه', 'زانو',
-        'پیشانی', 'لب', 'دندان', 'زبان', 'گلو', 'سینه', 'کمر', 'گردن', 'آب', 'نان', 'برنج', 'گوشت', 'مرغ',
-        'سبزی', 'میوه', 'سیب', 'پرتقال', 'انگور', 'هندوانه', 'گردو', 'بادام', 'پسته', 'عسل', 'شکر', 'نمک',
-        'فلفل', 'روغن', 'کره', 'پنیر', 'ماست', 'چای', 'قهوه', 'شیر', 'آبمیوه', 'دوغ', 'بستنی', 'کیک', 'شکلات',
-        'غذا', 'صبحانه', 'ناهار', 'شام', 'خانه', 'اتاق', 'آشپزخانه', 'حمام', 'پنجره', 'دیوار', 'سقف', 'کف',
-        'پله', 'بالکن', 'میز', 'صندلی', 'تخت', 'مبل', 'فرش', 'پرده', 'آینه', 'چراغ', 'ساعت', 'تلویزیون',
-        'یخچال', 'اجاق', 'قابلمه', 'بشقاب', 'لیوان', 'قاشق', 'چنگال', 'چاقو', 'کتاب', 'قلم', 'کاغذ', 'دفتر',
-        'پیراهن', 'شلوار', 'کفش', 'جوراب', 'کلاه', 'روسری', 'کت', 'پالتو', 'دستکش', 'عینک', 'کیف', 'چتر',
-        'ماشین', 'هواپیما', 'قطار', 'کشتی', 'دوچرخه', 'موتور', 'اتوبوس', 'تاکسی', 'مترو', 'پرواز', 'جاده',
-        'خیابان', 'چهارراه', 'پل', 'تونل', 'فرودگاه', 'ایستگاه', 'پارکینگ', 'ترافیک', 'بنزین', 'شهر', 'روستا',
-        'کشور', 'جهان', 'مدرسه', 'دانشگاه', 'بیمارستان', 'داروخانه', 'فروشگاه', 'بازار', 'رستوران', 'کتابخانه',
-        'موزه', 'پارک', 'مسجد', 'سینما', 'ورزشگاه', 'هتل', 'اداره', 'کارخانه', 'شادی', 'غم', 'عشق', 'امید',
-        'ترس', 'خنده', 'گریه', 'خشم', 'تعجب', 'آرامش', 'هیجان', 'نگرانی', 'خستگی', 'شجاعت', 'صبر', 'حسرت',
-        'افتخار', 'شرم', 'حسادت', 'مهربانی', 'خوب', 'بد', 'زیبا', 'بزرگ', 'کوچک', 'سریع', 'آهسته', 'گرم', 'سرد',
-        'تازه', 'سفید', 'سیاه', 'قرمز', 'آبی', 'سبز', 'زرد', 'نارنجی', 'بنفش', 'صورتی', 'طلایی', 'جدید', 'قدیم',
-        'نرم', 'سخت', 'آسان', 'مشکل', 'ساده', 'پیچیده', 'سنگین', 'سبک', 'بلند', 'کوتاه', 'پهن', 'باریک', 'عمیق',
-        'روشن', 'تاریک', 'تمیز', 'کثیف', 'خشک', 'شیرین', 'تلخ', 'ترش', 'شور', 'تند', 'ملایم', 'نزدیک', 'دور',
-        'راست', 'چپ', 'رفتن', 'آمدن', 'دیدن', 'شنیدن', 'خوردن', 'نوشیدن', 'خوابیدن', 'بیدار', 'نشستن', 'ایستادن',
-        'گفتن', 'نوشتن', 'خواندن', 'فهمیدن', 'دانستن', 'آموختن', 'ساختن', 'شکستن', 'بریدن', 'دوختن', 'پختن',
-        'شستن', 'خشک‌کردن', 'پوشیدن', 'برداشتن', 'گذاشتن', 'انداختن', 'کشیدن', 'فشار', 'بستن', 'خریدن', 'فروختن',
-        'دادن', 'گرفتن', 'بردن', 'آوردن', 'فرستادن', 'رسیدن', 'برگشتن', 'پرسیدن', 'جستجو', 'پیدا', 'گم', 'تلاش',
-        'کوشش', 'موفق', 'شکست', 'پیروزی', 'صبح', 'ظهر', 'عصر', 'شب', 'نیمه‌شب', 'سحر', 'روز', 'هفته', 'ماه', 'سال',
-        'ساعت', 'دقیقه', 'ثانیه', 'لحظه', 'امروز', 'دیروز', 'فردا', 'همیشه', 'هرگز', 'گاهی', 'اکنون', 'قبلا', 'بعدا',
-        'زود', 'دیر', 'تاریخ', 'قرن', 'دهه', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده',
-        'صد', 'هزار', 'میلیون', 'زیاد', 'کم', 'بیشتر', 'کمتر', 'خیلی', 'اندکی', 'تمام', 'نیمه', 'بخش', 'قسمت',
-        'نصف', 'دوبرابر', 'اول', 'آخر', 'وسط', 'کامپیوتر', 'موبایل', 'اینترنت', 'برنامه', 'نرم‌افزار', 'سخت‌افزار',
-        'وب‌سایت', 'ایمیل', 'رمز', 'پیام', 'تماس', 'دوربین', 'صفحه', 'کلید', 'موس', 'پرینتر', 'شبکه', 'سرور',
-        'فایل', 'پوشه', 'دانلود', 'آپلود', 'جستجو', 'هوش‌مصنوعی', 'رایانش', 'داده', 'اپلیکیشن', 'دانش', 'علم',
-        'کار', 'شغل', 'درس', 'امتحان', 'نمره', 'مدرک', 'تجربه', 'مهارت', 'پروژه', 'جلسه', 'گزارش', 'حقوق', 'مدیر',
-        'کارمند', 'همکار', 'مشتری', 'قرارداد', 'بودجه', 'باید', 'شاید', 'حتما', 'البته', 'بله', 'خیر', 'لطفا',
-        'ممنون', 'متشکر', 'ببخشید', 'اینجا', 'آنجا', 'کجا', 'چرا', 'چگونه', 'چه', 'کی', 'کدام', 'چند', 'بالا',
-        'پایین', 'جلو', 'عقب', 'داخل', 'خارج', 'کنار', 'روبرو', 'پشت', 'زیر', 'زندگی', 'مرگ', 'آزادی', 'صلح', 'جنگ',
-        'عدالت', 'قانون', 'حقوق', 'وظیفه', 'مسئولیت', 'فرهنگ', 'هنر', 'موسیقی', 'نقاشی', 'ادبیات', 'تاریخ', 'جغرافیا',
-        'ریاضی', 'فیزیک', 'سلامت', 'ورزش', 'تغذیه', 'بهداشت', 'درمان', 'دارو', 'پزشک', 'بیماری', 'تندرستی', 'انرژی',
-        'اقتصاد', 'تجارت', 'صنعت', 'کشاورزی', 'تولید', 'صادرات', 'واردات', 'سرمایه', 'سود', 'زیان'
-    ];
-    const words = persianWords;
+    (function(){
+        // ---------- کمک‌کننده‌های فارسی/انگلیسی ----------
+        const toEng = (str) => String(str).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+        const toPer = (num) => String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        
+        // ویک لاک
+        let activeWakeLock = null;
+        async function requestWake() { try { if('wakeLock' in navigator) activeWakeLock = await navigator.wakeLock.request('screen'); } catch(e){} }
+        function releaseWake() { if(activeWakeLock) { activeWakeLock.release(); activeWakeLock = null; } }
 
-    let state = {
-        currentText: '', currentIndex: 0, timeLimit: 60, timeRemaining: 60, isRunning: false,
-        isFinished: false, isCountingDown: false, isPaused: false, correctChars: 0, incorrectChars: 0,
-        totalTyped: 0, startTime: null, timerInterval: null, countdownInterval: null, bestScores: {},
-        lastResult: null, shareText: '', uiState: 'idle' // idle, active, finished
-    };
+        // صدا و هشدار
+        let alarmInterval = null;
+        function playBeep() { try { let ctx = new (window.AudioContext||window.webkitAudioContext)(); let osc = ctx.createOscillator(); let gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value=880; gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.6); osc.start(); osc.stop(ctx.currentTime+0.5); } catch(e){} }
+        function startAlarm(){ playBeep(); alarmInterval=setInterval(playBeep,1500); }
+        function stopAlarm(){ if(alarmInterval){clearInterval(alarmInterval); alarmInterval=null;} }
+        let flashInterval=null; let origTitle=document.title;
+        function startFlash(msg){ stopFlash(); let c=0; flashInterval=setInterval(()=>{ document.title=(c++%2===0)?msg:origTitle; },800); }
+        function stopFlash(){ if(flashInterval){clearInterval(flashInterval); flashInterval=null; document.title=origTitle;} }
+        function notify(title,body){ if('Notification' in window && Notification.permission==='granted') new Notification(title,{body}); else if(Notification.permission==='default') Notification.requestPermission(); }
+        function vibrate(){ if(navigator.vibrate) navigator.vibrate(200); }
+        function finishEffect(circleEl, dismissBtn, msgTitle){ startAlarm(); startFlash(msgTitle); vibrate(); circleEl?.classList.add('finished'); if(dismissBtn) dismissBtn.classList.add('visible'); releaseWake(); }
+        function dismissAll(circleEl, dismissBtn){ stopAlarm(); stopFlash(); circleEl?.classList.remove('finished'); if(dismissBtn) dismissBtn.classList.remove('visible'); }
 
-    const elements = {
-        textDisplay: document.getElementById('textDisplay'), textContent: document.getElementById('textContent'),
-        typingInput: document.getElementById('typingInput'), wpmStat: document.getElementById('wpmStat'),
-        accuracyStat: document.getElementById('accuracyStat'), timeStat: document.getElementById('timeStat'),
-        charsStat: document.getElementById('charsStat'), progressFill: document.getElementById('progressFill'),
-        countdownOverlay: document.getElementById('countdownOverlay'), countdownNumber: document.getElementById('countdownNumber'),
-        resultsModal: document.getElementById('resultsModal'), statsModal: document.getElementById('statsModal'),
-        shareModal: document.getElementById('shareModal'), toast: document.getElementById('toast'),
-        startOverlay: document.getElementById('startOverlay'), pauseOverlay: document.getElementById('pauseOverlay'),
-        restartBtn: document.getElementById('restartBtn'), pauseBtn: document.getElementById('pauseBtn'),
-        newTextBtn: document.getElementById('newTextBtn'), statsBtn: document.getElementById('statsBtn')
-    };
-    const modeBtns = document.querySelectorAll('.mode-btn');
-
-    function toPersian(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
-    function showToast(msg) { elements.toast.textContent = msg; elements.toast.classList.add('show'); setTimeout(()=>elements.toast.classList.remove('show'),2000); }
-    function updateUIState(uiState) {
-        state.uiState = uiState;
-        const idle = uiState === 'idle', active = uiState === 'active', finished = uiState === 'finished';
-        if(idle){ elements.startOverlay.classList.remove('hidden'); elements.textDisplay.classList.add('no-scroll'); elements.textContent.classList.add('blurred'); elements.typingInput.disabled=true; elements.typingInput.placeholder='دکمه شروع را بزنید...'; }
-        if(active){ elements.startOverlay.classList.add('hidden'); elements.textDisplay.classList.remove('no-scroll'); elements.textContent.classList.remove('blurred'); elements.typingInput.disabled=false; elements.typingInput.placeholder='اینجا تایپ کنید...'; document.querySelectorAll('.stat-record-label').forEach(l=>l.textContent=''); document.querySelectorAll('.stat-box').forEach(b=>b.classList.remove('showing-record')); }
-        if(finished){ elements.startOverlay.classList.add('hidden'); elements.typingInput.disabled=true; }
-        document.querySelectorAll('#actionRow .action-btn[data-show]').forEach(btn=>{
-            const shows = btn.dataset.show.split(' ');
-            btn.style.display = shows.includes(uiState) ? 'flex' : 'none';
-        });
-    }
-
-    function loadBestScores() { try { state.bestScores = JSON.parse(localStorage.getItem('typing_best_scores')) || {}; } catch(e){ state.bestScores={}; } }
-    function saveBestScores() { localStorage.setItem('typing_best_scores', JSON.stringify(state.bestScores)); }
-    function showRecordStats() {
-        const key = `${state.timeLimit}s`;
-        const rec = state.bestScores[key];
-        if(rec){
-            elements.wpmStat.textContent = toPersian(rec.wpm);
-            elements.accuracyStat.textContent = toPersian(rec.accuracy) + '٪';
-            elements.timeStat.textContent = toPersian(state.timeLimit);
-            document.getElementById('wpmRecordLabel').textContent = 'رکورد';
-            document.getElementById('accRecordLabel').textContent = 'رکورد';
-            document.getElementById('wpmStatBox').classList.add('showing-record');
-            document.getElementById('accStatBox').classList.add('showing-record');
-        } else {
-            elements.wpmStat.textContent = '—'; elements.accuracyStat.textContent = '—';
-            elements.timeStat.textContent = toPersian(state.timeLimit);
-            document.getElementById('wpmRecordLabel').textContent = '';
-            document.getElementById('accRecordLabel').textContent = '';
-            document.getElementById('wpmStatBox').classList.remove('showing-record');
-            document.getElementById('accStatBox').classList.remove('showing-record');
+        // ================ تایمر معکوس ================
+        let cdRemaining=300, cdTotal=300, cdInterval=null, cdRunning=false;
+        const cdHour=document.getElementById('cdHours'), cdMin=document.getElementById('cdMins'), cdSec=document.getElementById('cdSecs');
+        const cdTimeDiv=document.getElementById('cdTime'), cdLabel=document.getElementById('cdLabel'), cdProgress=document.getElementById('cdProgress');
+        const cdPlay=document.getElementById('cdPlay'), cdReset=document.getElementById('cdReset'), cdDismiss=document.getElementById('cdDismiss'), cdFull=document.getElementById('cdFull');
+        const timerCard = document.querySelector('.timer-card');
+        function updateCDDisplay(){
+            let m=Math.floor(cdRemaining/60), s=cdRemaining%60;
+            cdTimeDiv.innerText=toPer(`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`);
+            let circum=2*Math.PI*120; let progress=(cdTotal-cdRemaining)/cdTotal;
+            cdProgress.style.strokeDasharray=circum;
+            cdProgress.style.strokeDashoffset=circum*(1-progress);
         }
-        elements.charsStat.textContent = '—';
-        document.querySelectorAll('#timeStatBox, #charsStatBox').forEach(b=>b.classList.remove('showing-record'));
-        elements.progressFill.style.width = '0%';
-    }
+        function getInputSec(){ let h=parseInt(toEng(cdHour.value)||0), m=parseInt(toEng(cdMin.value)||0), s=parseInt(toEng(cdSec.value)||0); return h*3600+m*60+s; }
+        function setInputFromSec(sec){ cdHour.value=toPer(Math.floor(sec/3600)); cdMin.value=toPer(Math.floor((sec%3600)/60)); cdSec.value=toPer(sec%60); }
+        function cdTick(){ if(cdRemaining>0){ cdRemaining--; updateCDDisplay(); } else { clearInterval(cdInterval); cdRunning=false; cdPlay.innerHTML='▶'; finishEffect(document.querySelector('#countdownPanel .timer-circle'), cdDismiss, '⏰ تایمر تمام شد!'); notify('تایمر به پایان رسید','زمان شما تمام شد.'); cdLabel.innerText='تمام شد!'; } }
+        cdPlay.onclick=()=>{
+            if(cdRunning){ clearInterval(cdInterval); cdRunning=false; cdPlay.innerHTML='▶'; releaseWake(); cdLabel.innerText='متوقف'; }
+            else{ if(cdRemaining===0){ cdTotal=getInputSec(); cdRemaining=cdTotal; updateCDDisplay(); }
+                if(cdRemaining>0){ requestWake(); cdInterval=setInterval(cdTick,1000); cdRunning=true; cdPlay.innerHTML='⏸'; cdLabel.innerText='در حال شمارش...';
+                    dismissAll(document.querySelector('#countdownPanel .timer-circle'), cdDismiss);
+                }
+            }
+        };
+        cdReset.onclick=()=>{ clearInterval(cdInterval); cdRunning=false; cdPlay.innerHTML='▶'; cdTotal=getInputSec(); cdRemaining=cdTotal; updateCDDisplay(); cdLabel.innerText='آماده'; dismissAll(document.querySelector('#countdownPanel .timer-circle'), cdDismiss); releaseWake(); };
+        cdDismiss.onclick=()=>{ dismissAll(document.querySelector('#countdownPanel .timer-circle'), cdDismiss); };
+        [cdHour,cdMin,cdSec].forEach(inp=>{ inp.onchange=()=>{ if(!cdRunning){ cdTotal=getInputSec(); cdRemaining=cdTotal; updateCDDisplay(); } } });
+        document.querySelectorAll('.quick-time-btn').forEach(btn=>{ btn.onclick=()=>{ let sec=parseInt(btn.dataset.sec); setInputFromSec(sec); if(!cdRunning){ cdTotal=sec; cdRemaining=sec; updateCDDisplay(); } }; });
+        function toggleFullscreen(){ if(!document.fullscreenElement){ timerCard.requestFullscreen(); } else { document.exitFullscreen(); } }
+        cdFull.onclick=toggleFullscreen;
+        document.addEventListener('fullscreenchange',()=>timerCard.classList.toggle('is-fullscreen',!!document.fullscreenElement));
 
-    function selectRandomText() {
-        let minLen = Math.max(500, Math.ceil((state.timeLimit/60)*250));
-        let shuffled = [...words].sort(()=>Math.random()-0.5);
-        let selected = [], total=0;
-        for(let i=0; i<shuffled.length && total<minLen; i++){
-            selected.push(shuffled[i]);
-            total += shuffled[i].length + 1;
-        }
-        state.currentText = selected.join(' ').trim();
-        renderText();
-    }
+        // ================ کرنومتر ================
+        let swRunning=false, swElapsed=0, swStart=0, swInterval=null, laps=[];
+        const swTime=document.getElementById('swTime'), swLabel=document.getElementById('swLabel'), swPlay=document.getElementById('swPlay'), swReset=document.getElementById('swReset'), swLap=document.getElementById('swLap'), lapsDiv=document.getElementById('lapsList');
+        function formatMS(ms){ let m=Math.floor(ms/60000), s=Math.floor((ms%60000)/1000), cs=Math.floor((ms%1000)/10); return toPer(`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}.${cs.toString().padStart(2,'0')}`); }
+        function updateSW(){ swTime.innerText=formatMS(swElapsed); }
+        function swTick(){ swElapsed=Date.now()-swStart; updateSW(); }
+        function renderLaps(){ if(laps.length===0){ lapsDiv.classList.remove('has-laps'); lapsDiv.innerHTML=''; return; } lapsDiv.classList.add('has-laps'); lapsDiv.innerHTML=laps.map((lap,i)=>`<div class="lap-item"><span>لپ ${toPer(i+1)}</span><span>${formatMS(lap)}</span><span>${i>0?'+'+formatMS(lap-laps[i-1]):''}</span></div>`).join(''); }
+        swPlay.onclick=()=>{ if(swRunning){ clearInterval(swInterval); swRunning=false; swPlay.innerHTML='▶'; swLabel.innerText='متوقف'; } else { swStart=Date.now()-swElapsed; swInterval=setInterval(swTick,10); swRunning=true; swPlay.innerHTML='⏸'; swLabel.innerText='در حال اجرا'; } };
+        swReset.onclick=()=>{ clearInterval(swInterval); swRunning=false; swElapsed=0; laps=[]; updateSW(); swPlay.innerHTML='▶'; swLabel.innerText='کرنومتر'; renderLaps(); };
+        swLap.onclick=()=>{ if(swRunning){ laps.push(swElapsed); renderLaps(); } };
 
-    function normalizeChar(ch) {
-        const map = {'ي':'ی','ك':'ک','أ':'ا','إ':'ا','آ':'ا','ؤ':'و','ئ':'ی','ة':'ه','٠':'۰','١':'۱','٢':'۲','٣':'۳','٤':'۴','٥':'۵','٦':'۶','٧':'۷','٨':'۸','٩':'۹'};
-        ch = ch.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u200B-\u200D\u200C\uFEFF]/g,'');
-        return map[ch] || ch;
-    }
+        // ================ پومودورو ================
+        let pomoRunning=false, pomoMode='work', pomoRemaining=25*60, pomoTotal=25*60, pomoInterval=null, completedSessions=0;
+        const pomoTime=document.getElementById('pomoTime'), pomoLabel=document.getElementById('pomoLabel'), pomoProgress=document.getElementById('pomoProgress');
+        const pomoPlay=document.getElementById('pomoPlay'), pomoReset=document.getElementById('pomoReset'), pomoSkip=document.getElementById('pomoSkip'), pomoDismiss=document.getElementById('pomoDismiss');
+        const workInput=document.getElementById('workTime'), shortInput=document.getElementById('shortBreak'), longInput=document.getElementById('longBreak');
+        const sessionDotsDiv=document.getElementById('sessionDots'), todaySpan=document.getElementById('todaySessions'), focusSpan=document.getElementById('totalFocusMins');
+        const settingsPanel=document.getElementById('pomoSettingsPanel'), settingsBtn=document.getElementById('pomoSettingsBtn');
+        settingsBtn.onclick=()=>settingsPanel.classList.toggle('active');
+        function getDurationByMode(mode){ if(mode==='work') return parseInt(workInput.value)*60; if(mode==='shortBreak') return parseInt(shortInput.value)*60; return parseInt(longInput.value)*60; }
+        function updatePomoUI(){ let m=Math.floor(pomoRemaining/60), s=pomoRemaining%60; pomoTime.innerText=toPer(`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`); let circum=2*Math.PI*120, progress=(pomoTotal-pomoRemaining)/pomoTotal; pomoProgress.style.strokeDasharray=circum; pomoProgress.style.strokeDashoffset=circum*(1-progress); }
+        function updatePomoLabel(){ let texts={work:pomoRunning?'در حال تمرکز...':'آماده کار',shortBreak:pomoRunning?'استراحت کوتاه':'استراحت',longBreak:pomoRunning?'استراحت بلند':'استراحت'}; pomoLabel.innerText=texts[pomoMode]; }
+        function saveStats(addMin=0){ let today=new Date().toDateString(); let stats=JSON.parse(localStorage.getItem('pomo_stats')||'{}'); if(stats.date!==today){ stats={date:today,sessions:0,minutes:0}; } if(addMin) stats.minutes+=addMin; stats.sessions=completedSessions; localStorage.setItem('pomo_stats',JSON.stringify(stats)); todaySpan.innerText=toPer(stats.sessions); focusSpan.innerText=toPer(stats.minutes); }
+        function loadStats(){ let stats=JSON.parse(localStorage.getItem('pomo_stats')||'{}'); if(stats.date===new Date().toDateString()){ completedSessions=stats.sessions||0; todaySpan.innerText=toPer(completedSessions); focusSpan.innerText=toPer(stats.minutes||0); } else { todaySpan.innerText='0'; focusSpan.innerText='0'; } updateSessionDots(); }
+        function updateSessionDots(){ let count=completedSessions%4; sessionDotsDiv.innerHTML=''; for(let i=0;i<4;i++){ let dot=document.createElement('span'); dot.className='session-dot'; if(i<count) dot.classList.add('completed'); sessionDotsDiv.appendChild(dot); } }
+        function switchPomoMode(mode){ pomoMode=mode; pomoTotal=getDurationByMode(mode); pomoRemaining=pomoTotal; updatePomoUI(); updatePomoLabel(); document.querySelectorAll('.mode-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.mode===mode)); }
+        function pomoTick(){ if(pomoRemaining>0){ pomoRemaining--; updatePomoUI(); } else { clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; let circle=document.querySelector('#pomodoroPanel .timer-circle'); if(pomoMode==='work'){ finishEffect(circle,pomoDismiss,'⏰ وقت استراحت!'); notify('پومودورو','زمان کار تمام شد، استراحت کن'); completedSessions++; saveStats(parseInt(workInput.value)); updateSessionDots(); switchPomoMode( (completedSessions%4===0)?'longBreak':'shortBreak'); } else { finishEffect(circle,pomoDismiss,'⏰ برگرد به کار'); notify('استراحت تمام شد','زمان تمرکز دوباره'); switchPomoMode('work'); } } }
+        pomoPlay.onclick=()=>{ let circle=document.querySelector('#pomodoroPanel .timer-circle'); if(pomoRunning){ clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; releaseWake(); updatePomoLabel(); } else { dismissAll(circle,pomoDismiss); requestWake(); pomoInterval=setInterval(pomoTick,1000); pomoRunning=true; pomoPlay.innerHTML='⏸'; updatePomoLabel(); } };
+        pomoReset.onclick=()=>{ clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; pomoRemaining=pomoTotal; updatePomoUI(); updatePomoLabel(); dismissAll(document.querySelector('#pomodoroPanel .timer-circle'),pomoDismiss); releaseWake(); };
+        pomoSkip.onclick=()=>{ clearInterval(pomoInterval); pomoRunning=false; pomoPlay.innerHTML='▶'; if(pomoMode==='work'){ let nextMode=(completedSessions%4===3)?'longBreak':'shortBreak'; switchPomoMode(nextMode); } else { switchPomoMode('work'); } dismissAll(document.querySelector('#pomodoroPanel .timer-circle'),pomoDismiss); };
+        pomoDismiss.onclick=()=>{ dismissAll(document.querySelector('#pomodoroPanel .timer-circle'),pomoDismiss); };
+        [workInput,shortInput,longInput].forEach(inp=>{ inp.onchange=()=>{ localStorage.setItem('pomo_settings',JSON.stringify({work:workInput.value,short:shortInput.value,long:longInput.value})); if(!pomoRunning){ pomoTotal=getDurationByMode(pomoMode); pomoRemaining=pomoTotal; updatePomoUI(); } }; });
+        (function loadPomoSettings(){ let s=JSON.parse(localStorage.getItem('pomo_settings')||'{}'); if(s.work) workInput.value=s.work; if(s.short) shortInput.value=s.short; if(s.long) longInput.value=s.long; pomoTotal=getDurationByMode(pomoMode); pomoRemaining=pomoTotal; updatePomoUI(); loadStats(); })();
+        document.querySelectorAll('.mode-tab').forEach(tab=>{ tab.onclick=()=>{ if(!pomoRunning) switchPomoMode(tab.dataset.mode); }; });
 
-    function renderText() {
-        let chars = state.currentText.split('');
-        let html = '';
-        for(let i=0; i<chars.length; i++){
-            let cls = 'cg ';
-            if(i < state.currentIndex) cls += 'correct';
-            else if(i === state.currentIndex) cls += 'current';
-            else cls += 'pending';
-            html += `<span class="${cls}">${chars[i]}</span>`;
-        }
-        elements.textContent.innerHTML = html;
-    }
+        // تب‌های اصلی
+        const mainTabs=document.querySelectorAll('.main-tab');
+        const panels={countdown:document.getElementById('countdownPanel'), stopwatch:document.getElementById('stopwatchPanel'), pomodoro:document.getElementById('pomodoroPanel')};
+        mainTabs.forEach(tab=>{ tab.onclick=()=>{ mainTabs.forEach(t=>t.classList.remove('active')); tab.classList.add('active'); Object.values(panels).forEach(p=>p.classList.remove('active')); panels[tab.dataset.panel].classList.add('active'); }; });
+        
+        updateCDDisplay();
+        switchPomoMode('work');
+    })();
+</script>
 
-    function updateStats() {
-        if(state.uiState !== 'active') return;
-        let elapsed = (state.timeLimit - state.timeRemaining) / 60;
-        let wpm = elapsed === 0 ? 0 : Math.round((state.correctChars/5) / elapsed);
-        let acc = (state.correctChars+state.incorrectChars)===0 ? 100 : Math.round((state.correctChars/(state.correctChars+state.incorrectChars))*100);
-        elements.wpmStat.textContent = toPersian(wpm);
-        elements.accuracyStat.textContent = toPersian(acc) + '٪';
-        elements.timeStat.textContent = toPersian(state.timeRemaining);
-        elements.charsStat.textContent = toPersian(state.correctChars);
-        let progress = (state.totalTyped / state.currentText.length) * 100;
-        elements.progressFill.style.width = progress + '%';
-    }
-
-    function handleInput(e) {
-        if(!state.isRunning) return;
-        let inputVal = elements.typingInput.value;
-        let textChars = state.currentText.split('');
-        let inputChars = inputVal.split('');
-        state.correctChars = 0; state.incorrectChars = 0;
-        for(let i=0; i<inputChars.length && i<textChars.length; i++){
-            if(normalizeChar(inputChars[i]) === normalizeChar(textChars[i])) state.correctChars++;
-            else state.incorrectChars++;
-        }
-        state.totalTyped = inputChars.length;
-        state.currentIndex = inputChars.length;
-        renderText();
-        updateStats();
-        if(inputChars.length >= textChars.length) finishTest();
-        // auto scroll
-        let currentSpan = elements.textContent.children[state.currentIndex];
-        if(currentSpan) currentSpan.scrollIntoView({behavior:'smooth', block:'center'});
-    }
-
-    function calculateWPM() { let elapsed = (state.timeLimit - state.timeRemaining)/60; return elapsed===0 ? 0 : Math.round((state.correctChars/5)/elapsed); }
-    function calculateAccuracy() { let total = state.correctChars+state.incorrectChars; return total===0 ? 100 : Math.round((state.correctChars/total)*100); }
-
-    function finishTest() {
-        if(state.timerInterval) clearInterval(state.timerInterval);
-        state.isRunning = false; state.isFinished = true;
-        let wpm = calculateWPM(), acc = calculateAccuracy();
-        let key = `${state.timeLimit}s`;
-        let isNew = !state.bestScores[key] || wpm > state.bestScores[key].wpm;
-        if(isNew && wpm>0){ state.bestScores[key] = {wpm, accuracy:acc, date:new Date().toISOString()}; saveBestScores(); }
-        state.lastResult = {wpm, acc, timeLimit:state.timeLimit, correctChars:state.correctChars, incorrectChars:state.incorrectChars};
-        document.getElementById('resultWpm').textContent = toPersian(wpm);
-        document.getElementById('resultAccuracy').textContent = toPersian(acc) + '٪';
-        document.getElementById('resultChars').textContent = toPersian(state.correctChars);
-        document.getElementById('resultErrors').textContent = toPersian(state.incorrectChars);
-        elements.resultsModal.classList.add('show');
-        updateUIState('finished');
-        setSettingsDisabled(false);
-    }
-
-    function startTest() {
-        if(state.isRunning) return;
-        state.isRunning = true; state.isFinished = false; state.startTime = Date.now();
-        state.timeRemaining = state.timeLimit; state.correctChars = 0; state.incorrectChars = 0; state.totalTyped = 0; state.currentIndex = 0;
-        elements.typingInput.value = ''; renderText(); updateStats();
-        updateUIState('active');
-        setSettingsDisabled(true);
-        if(state.timerInterval) clearInterval(state.timerInterval);
-        state.timerInterval = setInterval(()=>{
-            if(!state.isRunning) return;
-            state.timeRemaining--;
-            updateStats();
-            if(state.timeRemaining <= 0) finishTest();
-        },1000);
-        elements.typingInput.focus();
-    }
-
-    function stopTest() { if(state.timerInterval) clearInterval(state.timerInterval); state.isRunning=false; setSettingsDisabled(false); elements.typingInput.blur(); }
-    function restart() { stopTest(); cancelCountdown(); state.isPaused=false; elements.pauseOverlay.classList.remove('show'); state.isFinished=false; state.currentIndex=0; state.correctChars=0; state.incorrectChars=0; state.totalTyped=0; state.timeRemaining=state.timeLimit; elements.typingInput.value=''; renderText(); updateStats(); updateUIState('idle'); showRecordStats(); }
-    function cancelCountdown() { if(state.countdownInterval) clearInterval(state.countdownInterval); state.isCountingDown=false; elements.countdownOverlay.classList.remove('show'); }
-    function startCountdown() {
-        if(state.isCountingDown) return;
-        state.isCountingDown = true;
-        elements.startOverlay.classList.add('hidden');
-        elements.countdownOverlay.classList.add('show');
-        elements.typingInput.disabled = true;
-        let count = 3;
-        elements.countdownNumber.textContent = toPersian(count);
-        state.countdownInterval = setInterval(()=>{
-            count--;
-            if(count>0) elements.countdownNumber.textContent = toPersian(count);
-            else { clearInterval(state.countdownInterval); state.countdownInterval=null; elements.countdownOverlay.classList.remove('show'); elements.typingInput.disabled=false; startTest(); state.isCountingDown=false; }
-        },800);
-    }
-    function pauseTest() { if(state.isRunning && !state.isPaused){ state.isPaused=true; if(state.timerInterval) clearInterval(state.timerInterval); elements.pauseOverlay.classList.add('show'); elements.typingInput.disabled=true; setSettingsDisabled(false); } }
-    function resumeTest() { if(state.isPaused){ state.isPaused=false; elements.pauseOverlay.classList.remove('show'); elements.typingInput.disabled=false; setSettingsDisabled(true); state.timerInterval = setInterval(()=>{ if(!state.isRunning) return; state.timeRemaining--; updateStats(); if(state.timeRemaining<=0) finishTest(); },1000); elements.typingInput.focus(); } }
-    function setSettingsDisabled(dis) { modeBtns.forEach(b=>b.classList.toggle('disabled', dis)); }
-    function showStatsModal() {
-        let content = document.getElementById('statsContent');
-        content.innerHTML = '';
-        ['30s','60s','120s','300s'].forEach(key=>{
-            let rec = state.bestScores[key];
-            let div = document.createElement('div'); div.className = 'result-item';
-            if(rec) div.innerHTML = `<div class="result-value highlight">${toPersian(rec.wpm)}</div><div class="result-label">${key.replace('s',' ثانیه')}</div><div style="font-size:0.7rem;">دقت: ${toPersian(rec.accuracy)}%</div>`;
-            else div.innerHTML = `<div class="result-value" style="color:#bfae95;">-</div><div class="result-label">${key.replace('s',' ثانیه')}</div>`;
-            content.appendChild(div);
-        });
-        elements.statsModal.classList.add('show');
-    }
-    function shareResults() {
-        if(!state.lastResult) return;
-        let {wpm, acc, timeLimit} = state.lastResult;
-        let timeLabel = {30:'۳۰ ثانیه',60:'۱ دقیقه',120:'۲ دقیقه',300:'۵ دقیقه'}[timeLimit] || timeLimit+'s';
-        let text = `تست تایپ فارسی ⌨️\n⚡ سرعت: ${toPersian(wpm)} کلمه/دقیقه\n🎯 دقت: ${toPersian(acc)}٪\n⏱️ زمان: ${timeLabel}\n\n🔗 tools.negareno.com/typing-test`;
-        state.shareText = text;
-        document.getElementById('shareTextBox').textContent = text;
-        elements.shareModal.classList.add('show');
-    }
-    function copyToClipboard(t) { navigator.clipboard.writeText(t).then(()=>showToast('کپی شد!')).catch(()=>showToast('خطا در کپی')); }
-
-    // event binding
-    modeBtns.forEach(btn=>{
-        btn.addEventListener('click',()=>{
-            if(state.isPaused){ resumeTest(); return; }
-            if(state.isRunning || state.isCountingDown) return;
-            modeBtns.forEach(b=>b.classList.remove('active'));
-            btn.classList.add('active');
-            state.timeLimit = parseInt(btn.dataset.time);
-            state.timeRemaining = state.timeLimit;
-            restart();
-        });
-    });
-    elements.typingInput.addEventListener('input', handleInput);
-    document.getElementById('startBtn').addEventListener('click', (e)=>{ e.stopPropagation(); startCountdown(); });
-    elements.startOverlay.addEventListener('click', startCountdown);
-    elements.restartBtn.addEventListener('click', restart);
-    elements.newTextBtn.addEventListener('click', ()=>{ selectRandomText(); restart(); });
-    elements.statsBtn.addEventListener('click', showStatsModal);
-    elements.pauseBtn.addEventListener('click', ()=>{ if(state.isPaused) resumeTest(); else pauseTest(); });
-    document.getElementById('closeResults').addEventListener('click', ()=>elements.resultsModal.classList.remove('show'));
-    document.getElementById('closeStats').addEventListener('click', ()=>elements.statsModal.classList.remove('show'));
-    document.getElementById('closeShare').addEventListener('click', ()=>elements.shareModal.classList.remove('show'));
-    document.getElementById('tryAgainBtn').addEventListener('click', ()=>{ elements.resultsModal.classList.remove('show'); restart(); });
-    document.getElementById('shareResultBtn').addEventListener('click', shareResults);
-    document.getElementById('copyShareBtn').addEventListener('click', ()=>{ if(state.shareText) copyToClipboard(state.shareText); elements.shareModal.classList.remove('show'); });
-    document.getElementById('telegramShareBtn').addEventListener('click', ()=>{ if(state.shareText) window.open(`https://t.me/share/url?url=${encodeURIComponent('https://tools.negareno.com/typing-test')}&text=${encodeURIComponent(state.shareText)}`,'_blank'); elements.shareModal.classList.remove('show'); });
-    document.getElementById('clearStatsBtn').addEventListener('click', ()=>{ if(confirm('پاک کردن همه رکوردها؟')){ state.bestScores={}; saveBestScores(); showStatsModal(); showRecordStats(); } });
-    elements.pauseOverlay.addEventListener('click', resumeTest);
-    document.addEventListener('keydown', (e)=>{
-        if(e.key==='Escape' && (elements.resultsModal.classList.contains('show')||elements.statsModal.classList.contains('show')||elements.shareModal.classList.contains('show'))){ elements.resultsModal.classList.remove('show'); elements.statsModal.classList.remove('show'); elements.shareModal.classList.remove('show'); return; }
-        if(e.key==='Escape' && state.isRunning){ stopTest(); state.isFinished=false; state.currentIndex=0; state.correctChars=0; state.incorrectChars=0; state.timeRemaining=state.timeLimit; elements.typingInput.value=''; selectRandomText(); renderText(); updateUIState('idle'); showRecordStats(); }
-    });
-    document.addEventListener('visibilitychange', ()=>{ if(document.hidden && state.isRunning && !state.isPaused) pauseTest(); });
-    window.addEventListener('blur', ()=>{ if(state.isRunning && !state.isPaused) pauseTest(); });
-
-    loadBestScores();
-    selectRandomText();
-    renderText();
-    updateUIState('idle');
-    showRecordStats();
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
 })();
 </script>
 </body>

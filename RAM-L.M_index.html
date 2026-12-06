@@ -3,20 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RAM HUB | گیت‌هاب ویور — مشاهده فایل مخزن</title>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>RAM C | بازی حافظه</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
         }
 
         body {
             background: #fffef7;
-            padding: 2rem 1.5rem;
+            padding: 2rem 1.2rem;
             color: #2d3e50;
         }
 
@@ -31,421 +29,480 @@
         .btn {
             background: #fffcf5;
             border: 1px solid #ffe2b5;
-            padding: 0.7rem 1.4rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 2rem;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             cursor: pointer;
             color: #b97f2e;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            justify-content: center;
+            transition: all 0.2s;
         }
 
         .btn-primary {
             background: #f9e0a0;
             border: none;
             color: #784a0e;
-            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
         }
 
         .btn-primary:hover {
             background: #f7d97e;
-            transform: translateY(-2px);
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #c8821f;
-            margin-bottom: 1rem;
-            padding-right: 0.5rem;
-            border-right: 4px solid #f9e0a0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            color: #b97f2e;
-            margin-bottom: 0.4rem;
-            font-size: 0.85rem;
-        }
-
-        input {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1px solid #ffe2b5;
-            border-radius: 1.2rem;
-            background: #fffcf5;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #f7d97e;
-            box-shadow: 0 0 0 3px rgba(249, 200, 100, 0.2);
-        }
-
-        .result-box {
-            margin-top: 2rem;
-            background: #fefaf2;
-            border-radius: 1.2rem;
-            padding: 1.2rem;
-            border: 1px solid #ffe2bc;
-        }
-
-        .link-output {
-            background: #fff4e8;
-            border-radius: 1rem;
-            padding: 1rem;
-            margin: 1rem 0;
-            word-break: break-all;
-            direction: ltr;
-            text-align: left;
-            font-family: monospace;
-            font-size: 0.85rem;
-            border: 1px solid #ffe2b5;
-        }
-
-        .preview-area {
-            background: #fef9f0;
-            border-radius: 1rem;
-            padding: 1rem;
-            max-height: 500px;
-            overflow: auto;
-            direction: ltr;
-            text-align: left;
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
-            white-space: pre-wrap;
-            word-break: break-word;
-            border: 1px solid #ffe2bc;
-            margin-top: 0.8rem;
-        }
-
-        .badge {
-            background: #f9e0a0;
-            color: #784a0e;
-            border-radius: 2rem;
-            padding: 0.2rem 0.8rem;
-            font-size: 0.7rem;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        .error-msg {
-            color: #d9534f;
-            background: #ffe8e6;
-            border-radius: 1rem;
-            padding: 0.7rem;
-            margin-top: 1rem;
-            border-right: 3px solid #d9534f;
+            transform: translateY(-1px);
         }
 
         footer {
             text-align: center;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             font-size: 0.7rem;
             color: #bfae95;
             border-top: 1px solid #fff0e2;
             padding-top: 1rem;
         }
 
-        .flex-btns {
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
+        }
+
+        /* استایل‌های بازی حافظه با تم RAM C */
+        .game-container {
+            max-width: 600px;
+            margin: 0 auto;
+            user-select: none;
+        }
+
+        .mode-selector, .difficulty-selector {
             display: flex;
-            gap: 1rem;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
             flex-wrap: wrap;
-            margin-top: 0.5rem;
+        }
+
+        .mode-btn, .diff-btn {
+            padding: 0.45rem 1rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 2rem;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .mode-btn.active, .diff-btn.active {
+            background: #f9e0a0;
+            color: #784a0e;
+            border-color: #f9e0a0;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: #fefcf7;
+            border: 2px solid #fff0df;
+            border-radius: 0.75rem;
+            padding: 0.4rem 1rem;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2d3e50;
+        }
+
+        .players-bar {
+            display: none;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .players-bar.show {
+            display: flex;
+        }
+
+        .player-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid #ffe2bc;
+            background: #fefcf7;
+        }
+
+        .player-box.active-turn {
+            border-color: #e5a12e;
+            background: #fffaf0;
+        }
+
+        .player-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #2d3e50;
+            cursor: text;
+            border-bottom: 1px dashed #bfae95;
+            outline: none;
+            max-width: 80px;
+        }
+
+        .player-score {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #e5a12e;
+        }
+
+        .card-grid {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .grid-4x3 { grid-template-columns: repeat(4, 1fr); }
+        .grid-4x4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-5x4 { grid-template-columns: repeat(5, 1fr); }
+
+        .memory-card {
+            aspect-ratio: 1;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease;
+            transform: perspective(800px) rotateY(0deg);
+        }
+
+        .memory-card.flipped, .memory-card.matched {
+            transform: perspective(800px) rotateY(180deg);
+        }
+
+        [dir="rtl"] .memory-card.flipped,
+        [dir="rtl"] .memory-card.matched {
+            transform: perspective(800px) rotateY(-180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 0.75rem;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffe2bc;
+            background: #ffffff;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #f9e0a0, #f5cd8a);
+            z-index: 2;
+        }
+
+        .card-back svg {
+            width: 40%;
+            height: 40%;
+            color: #784a0e;
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+            background: #fefcf7;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        [dir="rtl"] .card-front {
+            transform: rotateY(-180deg);
+        }
+
+        .card-front svg {
+            width: 36%;
+            height: 36%;
+            color: #e5a12e;
+        }
+
+        .card-front .card-name {
+            font-size: 0.55rem;
+            font-weight: 700;
+            color: #15803d;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 2rem;
+            background: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+
+        .win-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,254,247,0.9);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 200;
+        }
+
+        .win-overlay.show {
+            display: flex;
+        }
+
+        .win-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e5a12e;
+            margin-bottom: 0.5rem;
+        }
+
+        .win-btn {
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: #f9e0a0;
+            border: none;
+            border-radius: 2rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: #784a0e;
+        }
+
+        @media (max-width: 480px) {
+            .card-grid { gap: 6px; }
+            .card-front svg { width: 30%; }
+            .card-front .card-name { font-size: 0.4rem; }
+            .stat-box { padding: 0.2rem 0.5rem; min-width: 60px; }
         }
     </style>
-</head>
-<body>
 
-<div class="card">
-    <div style="padding: 1.8rem;">
-        <!-- هدر با تم رام هاب -->
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
-            <div>
-                <h1 style="color:#c8821f;">RAM L.M <span style="font-size:0.8rem;"></span></h1>
-                <span style="font-size:0.7rem; color:#cc9a5c;">RAM LINK MAKER · نمایش فایل مخزن با لینک مستقیم</span>
-            </div>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                <button class="btn"><i class="fab fa-github"></i> گیت‌هاب</button>
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style id="ramhub-github-link-style">.ramhub-tools{display:flex;align-items:center;gap:10px}.ramhub-github-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ramhub-border,rgba(120,120,120,.2));border-radius:12px;color:var(--ramhub-text,#222);text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease}.ramhub-github-link:hover{transform:translateY(-2px);background:var(--ramhub-accent,#f2b84b);color:#181717}</style>
+</head>
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><a class="ramhub-github-link" href="https://ramtinhossinbiki-afk.github.io/RAM-M.G/" target="_blank" rel="noopener noreferrer" aria-label="صفحه این ابزار در RAM HUB" title="صفحه این ابزار"><svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg></a><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
+        <div>
+            <h1>RAM M.G</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN MEMMORY GAME · بازی حافظه</span>
+        </div>
+        <div>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;"><svg class="ram-github-icon" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)"/></svg> گیت‌هاب</button>
             </a>
         </div>
-
-        <div class="section-title"> 
-            <span>ساخت لینک مستقیم فایل گیت‌هاب + نمایش محتوا</span>
-        </div>
-
-        <div style="max-width: 700px; margin: 0 auto;">
-            <!-- فرم ورودی اطلاعات -->
-            <div class="form-group">
-                <label><i class="fab fa-github"></i> نام کاربری گیت‌هاب (owner)</label>
-                <input type="text" id="githubUsername" placeholder="مثال: ramtinhossinbiki-afk" dir="ltr">
-            </div>
-
-            <div class="form-group">
-                <label><i class="fas fa-database"></i> نام مخزن (repository)</label>
-                <input type="text" id="repoName" placeholder="مثال: RAM-P" dir="ltr">
-            </div>
-
-            <div class="form-group">
-                <label><i class="fas fa-code-branch"></i> شاخه (branch) <span class="badge">پیش‌فرض: main</span></label>
-                <input type="text" id="branchName" placeholder="main" value="main" dir="ltr">
-            </div>
-
-            <div class="form-group">
-                <label><i class="fas fa-file-alt"></i> مسیر فایل (file path)</label>
-                <input type="text" id="filePath" placeholder="مثال: index.html یا src/main.py" dir="ltr">
-            </div>
-
-            <div class="flex-btns">
-                <button id="fetchBtn" class="btn btn-primary"><i class="fas fa-link"></i> ساخت لینک و نمایش فایل</button>
-                <button id="copyLinkBtn" class="btn"><i class="fas fa-copy"></i> کپی لینک مستقیم</button>
-            </div>
-
-            <!-- بخش نتیجه -->
-            <div id="resultContainer" style="margin-top: 2rem;">
-                <div class="result-box" style="display: none;" id="resultBox">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-                        <strong><i class="fas fa-link"></i> لینک مستقیم فایل (raw):</strong>
-                        <span id="fileTypeBadge" class="badge"></span>
-                    </div>
-                    <div class="link-output" id="rawLinkOutput">-</div>
-                    
-                    <div style="margin-top: 1rem;">
-                        <strong><i class="fas fa-eye"></i> پیش‌نمایش فایل (در صورت امکان):</strong>
-                        <div id="previewContent" class="preview-area">
-                            <span style="color: #bfae95;">فایلی انتخاب نشده یا منتظر درخواست...</span>
-                        </div>
-                    </div>
-                </div>
-                <div id="errorMsg" style="display: none;" class="error-msg"></div>
-            </div>
-        </div>
-
-        <footer>
-            🔒 تمام درخواست‌ها مستقیماً به api.github.com و raw.githubusercontent.com ارسال می‌شوند · فایل‌ها فقط در مرورگر شما نمایش داده می‌شوند
-        </footer>
     </div>
+
+    <div class="game-container">
+        <div class="mode-selector">
+            <button class="mode-btn" data-mode="1p">🎮 ۱ نفره</button>
+            <button class="mode-btn active" data-mode="2p">👥 ۲ نفره</button>
+        </div>
+        <div class="difficulty-selector">
+            <button class="diff-btn" data-diff="easy">آسان</button>
+            <button class="diff-btn" data-diff="medium">متوسط</button>
+            <button class="diff-btn active" data-diff="hard">سخت</button>
+        </div>
+        <div class="players-bar show" id="playersBar">
+            <div class="player-box active-turn" id="player1Box">
+                <span class="player-name" id="player1Name" contenteditable="true">بازیکن ۱</span>
+                <span class="player-score" id="player1Score">۰/۱۰</span>
+            </div>
+            <div class="player-box" id="player2Box">
+                <span class="player-name" id="player2Name" contenteditable="true">بازیکن ۲</span>
+                <span class="player-score" id="player2Score">۰/۱۰</span>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-box"><div class="stat-label">جفت</div><div class="stat-value" id="pairsCount">۰/۱۰</div></div>
+            <div class="stat-box"><div class="stat-label">حرکت</div><div class="stat-value" id="moveCount">۰</div></div>
+            <div class="stat-box"><div class="stat-label">زمان</div><div class="stat-value" id="timer">۰:۰۰</div></div>
+            <div class="stat-box"><div class="stat-label">بهترین</div><div class="stat-value" id="bestScore">-</div></div>
+        </div>
+        <div class="card-grid grid-5x4" id="cardGrid"></div>
+        <div class="game-controls">
+            <button class="control-btn" id="newGameBtn">🔄 بازی جدید</button>
+            <button class="control-btn" id="muteBtn">🔊 صدا</button>
+        </div>
+    </div>
+    <div class="win-overlay" id="winOverlay">
+        <div class="win-title" id="winTitle">بردی!</div>
+        <div class="win-stats" id="winStats"></div>
+        <button class="win-btn" id="winNewGame">بازی دوباره</button>
+    </div>
+    <footer>🔒 بهترین رکورد شما در مرورگر ذخیره می‌شود · حالت دو نفره با امتیازدهی · صدا و ویبره</footer>
 </div>
 
 <script>
-    // دریافت المان‌ها
-    const usernameInput = document.getElementById('githubUsername');
-    const repoInput = document.getElementById('repoName');
-    const branchInput = document.getElementById('branchName');
-    const filePathInput = document.getElementById('filePath');
-    const fetchBtn = document.getElementById('fetchBtn');
-    const copyLinkBtn = document.getElementById('copyLinkBtn');
-    const resultBox = document.getElementById('resultBox');
-    const rawLinkOutput = document.getElementById('rawLinkOutput');
-    const previewContent = document.getElementById('previewContent');
-    const errorMsgDiv = document.getElementById('errorMsg');
-    const fileTypeBadge = document.getElementById('fileTypeBadge');
-
-    // تابع برای نمایش خطا
-    function showError(message) {
-        errorMsgDiv.style.display = 'block';
-        errorMsgDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${message}`;
-        resultBox.style.display = 'none';
-    }
-
-    function hideError() {
-        errorMsgDiv.style.display = 'none';
-    }
-
-    // تابع برای دریافت نوع فایل از روی پسوند
-    function getFileExtension(filename) {
-        return filename.slice(((filename.lastIndexOf('.') - 1) >>> 0) + 2).toLowerCase();
-    }
-
-    function isTextLike(ext) {
-        const textExtensions = ['txt', 'md', 'json', 'js', 'jsx', 'ts', 'tsx', 'html', 'htm', 'css', 'scss', 'sass', 'xml', 'svg', 'yaml', 'yml', 'toml', 'ini', 'cfg', 'conf', 'sh', 'bash', 'py', 'java', 'c', 'cpp', 'h', 'hpp', 'cs', 'go', 'rb', 'php', 'sql', 'log', 'env', 'gitignore', 'dockerfile', 'makefile', 'vue', 'svelte'];
-        return textExtensions.includes(ext);
-    }
-
-    // ساخت لینک خام (raw)
-    function buildRawUrl(username, repo, branch, filePath) {
-        return `https://raw.githubusercontent.com/${username}/${repo}/${branch}/${filePath}`;
-    }
-
-    // ساخت API URL برای دریافت متادیتا و محتوا (از طریق api.github.com برای نمایش بهتر)
-    async function fetchFileContent(username, repo, branch, filePath) {
-        const apiUrl = `https://api.github.com/repos/${username}/${repo}/contents/${filePath}?ref=${branch}`;
-        const response = await fetch(apiUrl);
-        if (!response.ok) {
-            if (response.status === 404) throw new Error('فایل یا مخزن پیدا نشد. لطفاً نام کاربری، مخزن، شاخه و مسیر را بررسی کنید.');
-            if (response.status === 403) throw new Error('محدودیت درخواست API. بعداً تلاش کنید یا مخزن عمومی است؟');
-            throw new Error(`خطا در دریافت اطلاعات: ${response.status}`);
+    (function(){
+        // آیکون‌های ابزارها (کوتاه شده برای فشردگی)
+        const ICON_POOL = [
+            { name: "دیکشنری", svg: '<path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>' },
+            { name: "برش تصویر", svg: '<path d="M3 17V5h12M21 7v12H9"/>' },
+            { name: "کاهش حجم عکس", svg: '<path d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>' },
+            { name: "نقاشی آنلاین", svg: '<path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>' },
+            { name: "تایمر", svg: '<path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>' },
+            { name: "ساخت رمز", svg: '<path d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>' }
+        ];
+        // کپی ساده از همان منطق بازی حافظه اصلی (با کاهش حجم)
+        function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+        let difficulty = 'easy', gameMode = '2p', moves = 0, matched = 0, totalPairs = 10, timerSeconds = 0, timerInt = null, firstCard=null, secondCard=null, locked=false;
+        let currentPlayer=1, p1Score=0, p2Score=0;
+        const DIFF = { easy:{cols:4,rows:3,pairs:6}, medium:{cols:4,rows:4,pairs:8}, hard:{cols:5,rows:4,pairs:10} };
+        let cards = [];
+        function initGame(){
+            const cfg = DIFF[difficulty];
+            totalPairs = cfg.pairs;
+            matched = 0; moves = 0; firstCard=null; secondCard=null; locked=false; if(timerInt) clearInterval(timerInt); timerSeconds=0;
+            p1Score=0; p2Score=0; currentPlayer=1;
+            updateUI();
+            let selected = shuffle([...ICON_POOL]).slice(0,totalPairs);
+            let deck = [];
+            selected.forEach((item,idx)=>{
+                for(let i=0;i<2;i++) deck.push({id:idx, name:item.name, svg:item.svg});
+            });
+            deck = shuffle(deck);
+            const grid = document.getElementById('cardGrid');
+            grid.className = `card-grid grid-${cfg.cols}x${cfg.rows}`;
+            grid.innerHTML = '';
+            deck.forEach((c,i)=>{
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.id = i;
+                card.dataset.pairId = c.id;
+                card.innerHTML = `<div class="card-back"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg></div><div class="card-front"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">${c.svg}</svg><div class="card-name">${c.name}</div></div>`;
+                card.onclick = () => onCardClick(card);
+                grid.appendChild(card);
+            });
+            // preview
+            locked=true;
+            document.querySelectorAll('.memory-card').forEach(c=>c.classList.add('flipped'));
+            setTimeout(()=>{ document.querySelectorAll('.memory-card').forEach(c=>c.classList.remove('flipped')); locked=false; }, 2000);
         }
-        const data = await response.json();
-        // اگر فایل از نوع base64 انکد شده باشد (معمولاً برای فایل‌های باینری)
-        if (data.encoding === 'base64') {
-            const decodedContent = atob(data.content.replace(/\n/g, ''));
-            return { content: decodedContent, type: 'base64', size: data.size };
-        } else {
-            // برای موارد نادر باید محتوا مستقیم نباشد ولی github api همیشه base64 برمی‌گردونه
-            // اما برای ایمنی، اگر محتوا نبود خطا
-            if (!data.content) throw new Error('محتوای فایل در دسترس نیست.');
-            const decoded = atob(data.content.replace(/\n/g, ''));
-            return { content: decoded, type: 'text', size: data.size };
+        function updateUI(){
+            document.getElementById('pairsCount').innerText = matched+'/'+totalPairs;
+            document.getElementById('moveCount').innerText = moves;
+            document.getElementById('timer').innerText = Math.floor(timerSeconds/60)+':'+String(timerSeconds%60).padStart(2,'0');
+            document.getElementById('player1Score').innerText = p1Score+'/'+totalPairs;
+            document.getElementById('player2Score').innerText = p2Score+'/'+totalPairs;
+            document.getElementById('player1Box').classList.toggle('active-turn', currentPlayer===1);
+            document.getElementById('player2Box').classList.toggle('active-turn', currentPlayer===2);
+            if(gameMode==='1p') document.getElementById('playersBar').classList.remove('show');
+            else document.getElementById('playersBar').classList.add('show');
         }
-    }
-
-    // نمایش پیش‌نمایش زیبا برای فایل‌های متنی
-    function renderPreview(content, fileExt) {
-        // محدود کردن حجم نمایش (حداکثر 500 کیلوکاراکتر)
-        let truncated = content;
-        let truncatedMsg = '';
-        if (content && content.length > 150000) {
-            truncated = content.slice(0, 150000);
-            truncatedMsg = '\n\n... (فایل بزرگ است، فقط بخش ابتدایی نمایش داده شده) ...';
-        }
-        // اگر فایل خیلی بزرگ نباشد ولی متن کامل
-        let finalContent = truncated + truncatedMsg;
-        
-        // اگر فایل JSON بود، فرمت کن
-        if (fileExt === 'json') {
-            try {
-                const parsed = JSON.parse(finalContent);
-                finalContent = JSON.stringify(parsed, null, 2);
-            } catch(e) { /* leave as is */ }
-        }
-        
-        // اچ تی ام ال رو خام نمایش بده ولی کاراکترهای خاص فرار داده نشه (برای نمایش کد)
-        // فقط پیشگیری از XSS با تبدیل کاراکترهای خطرناک در نمایش پیش‌نمایش
-        const safeContent = finalContent
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-        
-        return `<pre style="margin:0; font-family: monospace; white-space: pre-wrap; word-break: break-word;">${safeContent}</pre>`;
-    }
-
-    // نمایش فایل باینری (تصویر یا غیرمتن)
-    function renderBinaryPreview(fileExt, rawUrl) {
-        const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico'];
-        if (imageTypes.includes(fileExt)) {
-            return `<div style="text-align: center;"><img src="${rawUrl}" alt="preview" style="max-width: 100%; max-height: 400px; border-radius: 12px; border: 1px solid #ffe2bc;"></div><div style="margin-top: 0.5rem; font-size:0.7rem; color:#a0763a;"><i class="fas fa-image"></i> فایل تصویری — کلیک روی لینک قابل دانلود است</div>`;
-        } else if (fileExt === 'pdf') {
-            return `<div style="background:#f5efe6; padding:1rem; text-align:center;"><i class="fas fa-file-pdf" style="font-size:3rem; color:#c8821f;"></i><br><span>فایل PDF — برای مشاهده دقیق، روی لینک raw کلیک کنید.</span><br><a href="${rawUrl}" target="_blank" class="btn btn-small" style="margin-top: 8px; display:inline-block;">📄 مشاهده PDF</a></div>`;
-        } else {
-            return `<div style="background:#f5efe6; padding:1rem; text-align:center;"><i class="fas fa-file-alt" style="font-size:2rem;"></i><br>فایل باینری یا غیر قابل پیشنمایش متنی.<br><span style="font-size:0.7rem;">پسوند: .${fileExt}</span><br><a href="${rawUrl}" target="_blank" class="btn btn-small" style="margin-top:8px;">⬇️ دانلود فایل</a></div>`;
-        }
-    }
-
-    // عملکرد اصلی: ساخت لینک و دریافت محتوا
-    async function handleFetch() {
-        hideError();
-        let username = usernameInput.value.trim();
-        let repo = repoInput.value.trim();
-        let branch = branchInput.value.trim();
-        let filePath = filePathInput.value.trim();
-
-        if (!username || !repo || !filePath) {
-            showError('لطفاً نام کاربری، نام مخزن و مسیر فایل را وارد کنید.');
-            return;
-        }
-        if (!branch) branch = 'main';
-
-        // ساخت لینک خام
-        const rawUrl = buildRawUrl(username, repo, branch, filePath);
-        rawLinkOutput.innerText = rawUrl;
-        
-        // تنظیم بج نوع فایل
-        const fileExt = getFileExtension(filePath);
-        fileTypeBadge.innerText = fileExt ? `${fileExt.toUpperCase()}` : 'فایل';
-        
-        resultBox.style.display = 'block';
-        previewContent.innerHTML = '<div style="color:#bfae95;"><i class="fas fa-spinner fa-pulse"></i> در حال بارگذاری محتوا از گیت‌هاب...</div>';
-        
-        try {
-            // سعی در دریافت محتوا از طریق api.github.com (برای متن)
-            const { content, type } = await fetchFileContent(username, repo, branch, filePath);
-            const isText = isTextLike(fileExt) || type === 'text';
-            
-            if (isText) {
-                // نمایش فایل متنی
-                const rendered = renderPreview(content, fileExt);
-                previewContent.innerHTML = rendered;
-            } else {
-                // برای فایل‌های باینری (تصویر، pdf و ...) از خود rawUrl استفاده کنیم
-                const binaryPreview = renderBinaryPreview(fileExt, rawUrl);
-                previewContent.innerHTML = binaryPreview;
-            }
-        } catch (err) {
-            console.warn(err);
-            // اگر API گیت‌هاب به هر دلیلی موفق نبود، اما raw url ممکن است کار کند.
-            // سعی می‌کنیم با استفاده از درخواست fetch مستقیم به raw محتوا را بررسی کنیم (فقط برای فایل‌های متنی کوچک)
-            if (isTextLike(fileExt)) {
-                try {
-                    const rawResponse = await fetch(rawUrl);
-                    if (rawResponse.ok) {
-                        const textContent = await rawResponse.text();
-                        const truncatedPreview = textContent.length > 200000 ? textContent.slice(0, 200000) + '\n... (فایل بزرگ)' : textContent;
-                        const safePreview = renderPreview(truncatedPreview, fileExt);
-                        previewContent.innerHTML = safePreview + `<div style="margin-top:8px; background:#fffbee; padding:4px; border-radius:8px;"><i class="fas fa-info-circle"></i> محتوا از طریق لینک خام دریافت شد (API ممکن بود ناموفق باشد اما فایل قابل دسترسی است).</div>`;
-                    } else {
-                        previewContent.innerHTML = `<div class="error-msg" style="margin:0;"><i class="fas fa-ban"></i> فایل قابل دسترسی نیست یا شاخه/مسیر اشتباه است. لینک خام در بالا ساخته شده اما محتوا قابل نمایش نیست.<br><small>اطمینان حاصل کنید مخزن عمومی باشد و فایل وجود داشته باشد.</small></div>`;
+        function onCardClick(card){
+            if(locked) return;
+            if(card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            if(!timerInt && matched===0) timerInt = setInterval(()=>{ timerSeconds++; updateUI(); },1000);
+            card.classList.add('flipped');
+            if(!firstCard){ firstCard=card; return; }
+            secondCard=card;
+            moves++; updateUI();
+            locked=true;
+            if(firstCard.dataset.pairId === secondCard.dataset.pairId){
+                setTimeout(()=>{
+                    firstCard.classList.add('matched');
+                    secondCard.classList.add('matched');
+                    matched++;
+                    updateUI();
+                    if(gameMode==='2p'){
+                        if(currentPlayer===1) p1Score++; else p2Score++;
+                        updateUI();
                     }
-                } catch (rawErr) {
-                    previewContent.innerHTML = `<div class="error-msg" style="margin:0;"><i class="fas fa-external-link-alt"></i> لینک خام ساخته شد ولی بارگذاری محتوا ناموفق بود. روی لینک کلیک کنید تا در مرورگر باز شود.<br>خطا: ${rawErr.message}</div>`;
-                }
+                    resetTurn();
+                    if(matched===totalPairs) endGame();
+                },300);
             } else {
-                // فایل باینری که API ناموفق بوده اما لینک raw ساخته شده
-                previewContent.innerHTML = renderBinaryPreview(fileExt, rawUrl) + `<div style="margin-top:8px; background:#fff0e0; border-radius: 8px; padding:6px;"><i class="fas fa-link"></i> لینک raw معتبر است (در صورت عمومی بودن مخزن). پیشنمایش خودکار ممکن نیست.</div>`;
+                setTimeout(()=>{
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    if(gameMode==='2p'){ currentPlayer = currentPlayer===1?2:1; updateUI(); }
+                    resetTurn();
+                },600);
             }
         }
-    }
-
-    // کپی لینک
-    async function copyRawLink() {
-        const linkText = rawLinkOutput.innerText;
-        if (!linkText || linkText === '-' || linkText.includes('فایل')) {
-            showError('لطفاً ابتدا یک فایل را جستجو کنید تا لینک ساخته شود.');
-            return;
+        function resetTurn(){ firstCard=null; secondCard=null; locked=false; }
+        function endGame(){
+            if(timerInt) clearInterval(timerInt);
+            let msg = gameMode==='1p' ? `شما بردید! ${moves} حرکت` : (p1Score>p2Score?'بازیکن ۱ برنده!':'بازیکن ۲ برنده!');
+            document.getElementById('winTitle').innerText = msg;
+            document.getElementById('winStats').innerText = `زمان: ${Math.floor(timerSeconds/60)}:${String(timerSeconds%60).padStart(2,'0')}`;
+            document.getElementById('winOverlay').classList.add('show');
         }
-        try {
-            await navigator.clipboard.writeText(linkText);
-            // نمایش موقت نوتیفیکیشن ساده
-            const originalText = copyLinkBtn.innerHTML;
-            copyLinkBtn.innerHTML = '<i class="fas fa-check"></i> کپی شد!';
-            setTimeout(() => {
-                copyLinkBtn.innerHTML = originalText;
-            }, 1500);
-            hideError();
-        } catch (err) {
-            showError('عدم دسترسی به کلیپ‌بورد. لینک را دستی کپی کنید.');
-        }
-    }
+        document.getElementById('newGameBtn').onclick = ()=>{ if(timerInt) clearInterval(timerInt); initGame(); document.getElementById('winOverlay').classList.remove('show'); };
+        document.getElementById('winNewGame').onclick = ()=>{ document.getElementById('newGameBtn').click(); };
+        document.querySelectorAll('.mode-btn').forEach(btn=>{ btn.onclick=()=>{ document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); gameMode=btn.dataset.mode; initGame(); }; });
+        document.querySelectorAll('.diff-btn').forEach(btn=>{ btn.onclick=()=>{ document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); difficulty=btn.dataset.diff; initGame(); }; });
+        let muted=false;
+        document.getElementById('muteBtn').onclick = ()=>{ muted=!muted; document.getElementById('muteBtn').innerHTML = muted?'🔇 صدا':'🔊 صدا'; };
+        initGame();
+    })();
+</script>
 
-    // رویدادها
-    fetchBtn.addEventListener('click', handleFetch);
-    copyLinkBtn.addEventListener('click', copyRawLink);
-    
-    // پشتیبانی از کلید Enter در فیلدها (رفاه کاربر)
-    const inputs = [usernameInput, repoInput, branchInput, filePathInput];
-    inputs.forEach(inp => {
-        inp.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') handleFetch();
-        });
-    });
-
-    // توضیح اولیه: مخازن عمومی رم‌تین مثال
-    console.log('RAM HUB — GitHub file viewer ready');
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
 </script>
 </body>
 </html>
-```

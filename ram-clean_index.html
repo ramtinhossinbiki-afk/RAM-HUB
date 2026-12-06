@@ -1,669 +1,2944 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
+<html lang="en" dir="ltr"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>RAM C | RAMTIN CLEAN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAM CO — Trading &amp; Export Company</title>
+
+    <!-- ===== Google Fonts ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+
+    <!-- ===== Font Awesome 6 (Free) ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <style>
-        * {
+        /* ============================================================
+                   CSS — RAM CO
+                   Premium · Luxury · Minimal · Golden (#C9A227)
+                   ============================================================ */
+
+        /* ---------- Reset & Base ---------- */
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
+        }
+
+        :root {
+            --gold: #C9A227;
+            --gold-light: #e0b832;
+            --gold-dark: #a8891f;
+            --charcoal: #181818;
+            --charcoal-light: #2a2a2a;
+            --cream: #faf8f4;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Playfair Display', 'Inter', serif;
+            --header-h: 76px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            background: #fffef7;
-            padding: 2rem 1.5rem;
-            color: #2d3e50;
+            font-family: var(--font-primary);
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
         }
 
-        /* سفید و لیمویی ملایم */
-        .card {
-            background: #ffffff;
-            border-radius: 1.75rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
-            border: 1px solid #fff0d6;
+        /* ---------- RTL Overrides ---------- */
+        html[dir="rtl"] body {
+            direction: rtl;
+            text-align: right;
+        }
+        html[dir="rtl"] .nav-links {
+            flex-direction: row-reverse;
+        }
+        html[dir="rtl"] .lang-toggle .lang-label {
+            margin-left: 0;
+            margin-right: 8px;
+        }
+        html[dir="rtl"] .hero-buttons .btn {
+            margin: 0 0 0 12px;
+        }
+        html[dir="rtl"] .hero-buttons .btn:last-child {
+            margin-left: 0;
+        }
+        html[dir="rtl"] .stat-item i {
+            margin-right: 0;
+            margin-left: 12px;
+        }
+        html[dir="rtl"] .contact-item i {
+            margin-right: 0;
+            margin-left: 14px;
+        }
+        html[dir="rtl"] .featured-badge {
+            left: auto;
+            right: 20px;
+        }
+        html[dir="rtl"] .footer-links a {
+            margin: 0 0 0 24px;
+        }
+        html[dir="rtl"] .footer-links a:last-child {
+            margin-left: 0;
+        }
+        html[dir="rtl"] .back-top {
+            right: auto;
+            left: 30px;
+        }
+        html[dir="rtl"] .whatsapp-float {
+            right: auto;
+            left: 30px;
+        }
+        html[dir="rtl"] .hero-subtitle::after {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
         }
 
+        /* ---------- Container ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- Glassmorphism Card ---------- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.50);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ---------- Buttons ---------- */
         .btn {
-            background: #fffcf5;
-            border: 1px solid #ffe2b5;
-            padding: 0.7rem 1.6rem;
-            border-radius: 2.5rem;
-            font-weight: 500;
-            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            border: none;
             cursor: pointer;
-            color: #b97f2e;
-            transition: all 0.2s;
+            transition: all var(--transition);
+            text-decoration: none;
+            font-family: var(--font-primary);
         }
 
         .btn-primary {
-            background: #f9e0a0;
-            border: none;
-            color: #784a0e;
-            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(201, 162, 39, 0.30);
         }
-
         .btn-primary:hover {
-            background: #f7d97e;
-            transform: translateY(-1px);
-        }
-
-        .btn-warning {
-            background: #fff3e6;
-            border-color: #ffd8a3;
-            color: #bd7a24;
-        }
-
-        .btn-warning:hover {
-            background: #ffebd6;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(201, 162, 39, 0.40);
         }
 
         .btn-outline {
-            background: white;
-            border-color: #ffe0b3;
+            background: transparent;
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+        }
+        .btn-outline:hover {
+            background: var(--charcoal);
+            color: var(--white);
+            transform: translateY(-3px);
         }
 
-        .stats-panel {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
+        .btn-gold-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+        .btn-gold-outline:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
         }
 
-        .stat-card {
-            flex: 1;
-            min-width: 110px;
-            background: #ffffff;
-            border-radius: 1.25rem;
-            padding: 0.9rem 0.5rem;
-            text-align: center;
-            border: 1px solid #fff0df;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        }
-
-        .stat-number {
-            font-size: 1.8rem;
+        /* ---------- Section Titles ---------- */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.6rem;
             font-weight: 700;
-            color: #e5a12e;
-            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: var(--charcoal);
+        }
+        .section-title span {
+            color: var(--gold);
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: #555;
+            max-width: 580px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+        }
+        html[dir="rtl"] .section-subtitle {
+            max-width: 580px;
+            margin: 0 auto 48px;
         }
 
-        .stat-label {
-            font-size: 0.7rem;
-            color: #7f8c8d;
-            font-weight: 500;
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-header .section-subtitle {
+            margin-top: 6px;
         }
 
-        .log-area {
-            background: #fefcf7;
-            border-radius: 1rem;
-            padding: 1rem;
-            max-height: 220px;
-            overflow-y: auto;
-            font-family: monospace;
-            font-size: 0.75rem;
-            margin-bottom: 1.8rem;
-            border: 1px solid #fff0e0;
-            color: #5a6e7c;
+        /* ---------- Gold accent line ---------- */
+        .gold-line {
+            display: inline-block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 4px;
+            margin-top: 6px;
         }
 
-        .quick-scan-buttons {
+        /* ============================================================
+                   HEADER
+                   ============================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-h);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.12);
+            transition: all var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
             display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-
-        .results-tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin: 0.5rem 0 1rem;
-        }
-
-        .tab-btn {
-            background: #fefaf2;
-            border-radius: 40px;
-            padding: 0.45rem 1.2rem;
-            font-size: 0.8rem;
-            cursor: pointer;
-            border: 1px solid #ffe2bc;
-            color: #b56f20;
-            font-weight: 500;
-        }
-
-        .tab-btn.active {
-            background: #fce6b4;
-            border-color: #f5cd8a;
-            color: #7a480c;
-        }
-
-        .file-list {
-            background: #ffffff;
-            border-radius: 1.25rem;
-            padding: 0.5rem;
-            max-height: 450px;
-            overflow-y: auto;
-            border: 1px solid #fff0e2;
-        }
-
-        .file-item {
-            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 0.6rem 0.8rem;
-            border-bottom: 1px solid #fff1e4;
-            font-size: 0.8rem;
-            gap: 10px;
-            flex-wrap: wrap;
+            height: var(--header-h);
         }
 
-        .file-preview {
-            width: 36px;
-            height: 36px;
-            object-fit: cover;
-            border-radius: 8px;
-            background: #fef5e8;
-            border: 1px solid #ffe2bf;
-        }
-
-        .file-info {
-            flex: 2;
+        .logo-wrap {
             display: flex;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            text-decoration: none;
+            flex-shrink: 0;
         }
-
-        .file-path {
-            font-family: monospace;
-            direction: ltr;
-            text-align: left;
-            word-break: break-all;
-            font-size: 0.75rem;
+        .logo-wrap img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
         }
-
-        .file-size {
-            background: #fef7ee;
-            padding: 0.2rem 0.6rem;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: #bb7a2c;
-        }
-
-        .delete-btn {
-            background: #fff3ea;
-            border: 1px solid #ffdbb5;
-            color: #c67f2c;
-            border-radius: 2rem;
-            padding: 0.2rem 0.9rem;
-            cursor: pointer;
-            font-size: 0.7rem;
-        }
-
-        .delete-btn:hover {
-            background: #ffebdb;
-        }
-
-        .badge-risk {
-            background: #ffe6d5;
-            color: #cc6b2c;
-            border-radius: 40px;
-            padding: 0.2rem 0.6rem;
-            font-size: 0.65rem;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            font-size: 0.7rem;
-            color: #bfae95;
-            border-top: 1px solid #fff0e2;
-            padding-top: 1rem;
-        }
-
-        h1 {
+        .logo-wrap .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
             font-weight: 700;
-            color: #c8821f;
+            color: var(--charcoal);
+            letter-spacing: 0.5px;
+        }
+        .logo-wrap .logo-text span {
+            color: var(--gold);
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: color var(--transition);
+            position: relative;
+            letter-spacing: 0.2px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 6px 14px 6px 12px;
+            border-radius: 50px;
+            background: rgba(201, 162, 39, 0.08);
+            border: 1px solid rgba(201, 162, 39, 0.15);
+            transition: all var(--transition);
+            user-select: none;
+        }
+        .lang-toggle:hover {
+            background: rgba(201, 162, 39, 0.14);
+        }
+        .lang-toggle .lang-flag {
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+        .lang-toggle .lang-label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--charcoal);
+            margin-left: 6px;
+        }
+        .lang-toggle .lang-arrow {
+            font-size: 0.7rem;
+            color: #888;
+            margin-left: 2px;
+            transition: transform var(--transition);
+        }
+        .lang-toggle.open .lang-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown */
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 190px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(201, 162, 39, 0.12);
+            box-shadow: var(--shadow-lg);
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all var(--transition);
+            z-index: 999;
+        }
+        .lang-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .lang-dropdown button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: background var(--transition);
+            text-align: left;
+        }
+        .lang-dropdown button:hover {
+            background: rgba(201, 162, 39, 0.08);
+        }
+        .lang-dropdown button .flag {
+            font-size: 1.2rem;
+        }
+        .lang-dropdown button .lang-name {
+            font-weight: 500;
+        }
+        .lang-dropdown button.active-lang {
+            background: rgba(201, 162, 39, 0.12);
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Mobile Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: transparent;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--charcoal);
+            border-radius: 4px;
+            transition: all var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================================
+                   HERO
+                   ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 24px 80px;
+            background: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .hero-bg-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(201, 162, 39, 0.04);
+            animation: floatShape 18s infinite alternate ease-in-out;
+        }
+        .hero-bg-shapes .shape:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: -150px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        .hero-bg-shapes .shape:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -120px;
+            left: -80px;
+            animation-delay: -6s;
+            background: rgba(201, 162, 39, 0.03);
+        }
+        .hero-bg-shapes .shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 30%;
+            left: 10%;
+            animation-delay: -12s;
+            background: rgba(201, 162, 39, 0.05);
+        }
+
+        @keyframes floatShape {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(30px, -40px) scale(1.08);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 820px;
+        }
+
+        .hero-logo {
+            width: 140px;
+            height: auto;
+            margin-bottom: 28px;
+            display: inline-block;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.06));
+            animation: fadeUp 1s ease-out both;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 6px;
+            animation: fadeUp 1s ease-out 0.1s both;
+        }
+        .hero-title span {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: #666;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeUp 1s ease-out 0.2s both;
+            position: relative;
+            display: inline-block;
+        }
+        .hero-subtitle::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+
+        .hero-headline {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+            animation: fadeUp 1s ease-out 0.3s both;
             letter-spacing: -0.3px;
         }
 
-        .group-card {
-            background: #fffef9;
-            margin-bottom: 1rem;
-            border-radius: 1.2rem;
-            padding: 0.7rem;
-            border: 1px solid #fff0df;
+        .hero-desc {
+            font-size: 1.08rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            line-height: 1.9;
+            animation: fadeUp 1s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            animation: fadeUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+                   ABOUT
+                   ============================================================ */
+        .about {
+            padding: 90px 0 80px;
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: #444;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 30px;
+            margin-top: 24px;
+        }
+        .about-values li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: var(--charcoal);
+            font-size: 0.98rem;
+        }
+        .about-values li i {
+            color: var(--gold);
+            font-size: 1.1rem;
+            width: 22px;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .about-image .img-placeholder {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #f0ede7, #e8e4dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #999;
+            border: 1px solid rgba(201, 162, 39, 0.10);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        .about-image .img-placeholder i {
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.25;
+        }
+
+        /* ============================================================
+                   WHY CHOOSE US
+                   ============================================================ */
+        .why {
+            padding: 90px 0 80px;
+            background: var(--cream);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .why-card {
+            padding: 34px 28px 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.60);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .why-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201, 162, 39, 0.20);
+        }
+
+        .why-card .icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(201, 162, 39, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 1.6rem;
+            color: var(--gold);
+            transition: all var(--transition);
+        }
+        .why-card:hover .icon-wrap {
+            background: var(--gold);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .why-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--charcoal);
+        }
+        .why-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+                   FEATURED PRODUCT
+                   ============================================================ */
+        .featured {
+            padding: 90px 0 80px;
+            background: var(--white);
+        }
+
+        .featured-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.60);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.50);
+            padding: 40px 44px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .featured-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .featured-image .product-placeholder {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 1/1;
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #f5f0e8, #ece6dc);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #aaa;
+            border: 1px solid rgba(201, 162, 39, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .featured-image .product-placeholder i {
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: 0.20;
+            margin-bottom: 8px;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .featured-info h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 4px;
+        }
+        .featured-info .origin {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .featured-info .origin i {
+            color: var(--gold);
+        }
+
+        .featured-info .packaging {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .featured-info .packaging span {
+            padding: 4px 18px;
+            border-radius: 50px;
+            background: rgba(201, 162, 39, 0.08);
+            border: 1px solid rgba(201, 162, 39, 0.12);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .featured-info .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .featured-info .tags span {
+            padding: 4px 16px;
+            border-radius: 50px;
+            background: var(--charcoal);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+                   SERVICES
+                   ============================================================ */
+        .services {
+            padding: 90px 0 80px;
+            background: var(--cream);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            padding: 34px 28px 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.50);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(201, 162, 39, 0.15);
+        }
+        .service-card .icon {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .service-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--charcoal);
+        }
+        .service-card p {
+            font-size: 0.92rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+                   MARKETS
+                   ============================================================ */
+        .markets {
+            padding: 90px 0 80px;
+            background: var(--white);
+        }
+
+        .markets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .market-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 26px;
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.50);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .market-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(201, 162, 39, 0.15);
+        }
+        .market-card .flag {
+            font-size: 2.4rem;
+            line-height: 1;
+        }
+        .market-card .country {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--charcoal);
+        }
+
+        /* ============================================================
+                   STATISTICS
+                   ============================================================ */
+        .stats {
+            padding: 70px 0 60px;
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+        .stat-item .label {
+            font-size: 0.98rem;
+            color: #ccc;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+        .stat-item i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            opacity: 0.6;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* ============================================================
+                   CONTACT
+                   ============================================================ */
+        .contact {
+            padding: 90px 0 80px;
+            background: var(--cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .contact-info p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+            color: var(--charcoal);
+        }
+        .contact-item i {
+            width: 22px;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        .contact-item a {
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .contact-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(201, 162, 39, 0.08);
+            color: var(--charcoal);
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            text-decoration: none;
+            border: 1px solid rgba(201, 162, 39, 0.06);
+        }
+        .contact-social a:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 180px;
+            border-radius: var(--radius-sm);
+            background: #e8e4dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.95rem;
+            margin-top: 20px;
+            border: 1px solid rgba(201, 162, 39, 0.06);
+            overflow: hidden;
+        }
+        .map-placeholder i {
+            font-size: 2rem;
+            color: var(--gold);
+            opacity: 0.25;
+            margin-right: 10px;
+        }
+
+        /* Contact Form */
+        .contact-form-wrap {
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            padding: 40px 36px;
+            border: 1px solid rgba(255, 255, 255, 0.50);
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-form-wrap h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 4px;
+            letter-spacing: 0.3px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #ddd;
+            background: rgba(255, 255, 255, 0.70);
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            transition: border var(--transition), box-shadow var(--transition);
+            color: var(--charcoal);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.10);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* ============================================================
+                   FOOTER
+                   ============================================================ */
+        .footer {
+            background: var(--charcoal);
+            color: #ccc;
+            padding: 50px 0 30px;
+            border-top: 2px solid rgba(201, 162, 39, 0.10);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand .logo-wrap {
+            margin-bottom: 12px;
+        }
+        .footer-brand .logo-wrap .logo-text {
+            color: var(--white);
+        }
+        .footer-brand .logo-wrap .logo-text span {
+            color: var(--gold);
+        }
+        .footer-brand p {
+            color: #999;
+            font-size: 0.95rem;
+            max-width: 280px;
+            line-height: 1.8;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+        .footer-links a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 4px 0;
+            transition: color var(--transition);
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social .social-icons {
+            display: flex;
+            gap: 14px;
+        }
+        .footer-social .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            color: #aaa;
+            font-size: 1rem;
+            transition: all var(--transition);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .footer-social .social-icons a:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+        }
+        .footer-bottom span {
+            color: var(--gold);
+        }
+
+        /* ============================================================
+                   BACK TO TOP + WHATSAPP
+                   ============================================================ */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(201, 162, 39, 0.30);
+            transition: all var(--transition);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-top:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 32px rgba(201, 162, 39, 0.40);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 96px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #25D366;
+            color: var(--white);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.30);
+            transition: all var(--transition);
+            z-index: 999;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.40);
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.4rem;
+            }
+            .about-grid {
+                gap: 40px;
+            }
+            .featured-wrap {
+                padding: 30px 28px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                gap: 20px;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .why-grid,
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .markets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .about-values {
+                grid-template-columns: 1fr 1fr;
+            }
+            .featured-wrap {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .featured-info .packaging {
+                justify-content: center;
+            }
+            .featured-info .tags {
+                justify-content: center;
+            }
+            .featured-badge {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            html[dir="rtl"] .featured-badge {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-inner {
+                position: relative;
+            }
+            .nav-links {
+                position: absolute;
+                top: calc(var(--header-h) + 4px);
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                padding: 24px 24px 30px;
+                border-radius: 0 0 var(--radius) var(--radius);
+                box-shadow: var(--shadow-lg);
+                gap: 16px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all var(--transition);
+                border-top: 1px solid rgba(201, 162, 39, 0.06);
+                z-index: 999;
+            }
+            .nav-links.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            .nav-links a {
+                font-size: 1rem;
+                padding: 6px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links a::after {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .lang-toggle {
+                padding: 4px 12px 4px 10px;
+            }
+            .lang-toggle .lang-label {
+                font-size: 0.75rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .hero-headline {
+                font-size: 1.2rem;
+            }
+            .hero-desc {
+                font-size: 0.98rem;
+            }
+            .hero-logo {
+                width: 100px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .why-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .markets-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .stat-item .number {
+                font-size: 2.4rem;
+            }
+            .contact-form-wrap {
+                padding: 28px 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                text-align: center;
+            }
+            .footer-brand p {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+            .footer-social .social-icons {
+                justify-content: center;
+            }
+            .footer-links a {
+                text-align: center;
+            }
+            .footer-brand .logo-wrap {
+                justify-content: center;
+            }
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+            .featured-wrap {
+                padding: 20px 16px;
+            }
+            .featured-info h3 {
+                font-size: 1.6rem;
+            }
+            .whatsapp-float {
+                right: 20px;
+                bottom: 90px;
+                width: 46px;
+                height: 46px;
+                font-size: 1.4rem;
+            }
+            .back-top {
+                right: 20px;
+                bottom: 20px;
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+            html[dir="rtl"] .whatsapp-float {
+                right: auto;
+                left: 20px;
+            }
+            html[dir="rtl"] .back-top {
+                right: auto;
+                left: 20px;
+            }
+            .hero-buttons .btn {
+                padding: 12px 24px;
+                font-size: 0.85rem;
+            }
+            .lang-dropdown {
+                right: 0;
+                left: auto;
+                min-width: 160px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .hero-subtitle {
+                font-size: 0.85rem;
+                letter-spacing: 1.5px;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .markets-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .featured-info .packaging span {
+                font-size: 0.75rem;
+                padding: 2px 12px;
+            }
+            .stat-item .number {
+                font-size: 2rem;
+            }
+            .contact-item {
+                font-size: 0.9rem;
+            }
         }
     </style>
+<style id="pet-style-tag">
+    .petControlPanel {
+        background-color: #F4F4F4;
+        position: absolute;
+        border-radius: 30px;
+        z-index: 2147483699;
+        width: 230px;
+        flex-direction: row;
+        padding: 15px;
+        flex-wrap: wrap;
+        display: flex;
+    }
+
+    .petControlBtn {
+        background-color: #FF6499;
+        width: 45%;
+        height: 36px;
+        border-radius: 36px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        line-height: 36px;
+        text-align: center;
+        font-family: Tahoma;
+        cursor: pointer;
+        margin: 2.5%;
+    }
+
+    .petControlToggleBG {
+        background-color: #D9D9D9;
+        width: 100%;
+        height: 36px;
+        border-radius: 36px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        line-height: 36px;
+        text-align: center;
+        font-family: Tahoma;
+        cursor: pointer;
+        margin: 2.5%;
+        flex-direction: row;
+        display: flex;
+    }
+
+    .petControlToggleSelected {
+        background-color: #FF6499;
+        width: 50%;
+        height: 36px;
+        border-radius: 36px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        line-height: 36px;
+        text-align: center;
+        font-family: Tahoma;
+        cursor: pointer;
+    }
+
+    .petControlToggleUnselected {
+        background-color: #D9D9D9;
+        width: 50%;
+        height: 36px;
+        border-radius: 36px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #666666;
+        line-height: 36px;
+        text-align: center;
+        font-family: Tahoma;
+        cursor: pointer;
+    }
+
+    .petDismissBtn {
+        width: 100%;
+        height: 16px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #666666;
+        text-align: center;
+        font-family: Tahoma;
+        cursor: pointer;
+        margin: 15px 0px;
+    }
+
+    .hideControlBtn {
+        width: 100%;
+        height: 12px;
+        font-size: 12px;
+        color: #666666;
+        text-align: right;
+        font-family: Tahoma;
+        cursor: pointer;
+        margin: 0 2.5%;
+        margin-bottom: 2.5%;
+    }
+
+    .petControlBtn:hover {
+        background-color: #eb3472;
+    }
+
+    .handCursor {
+        cursor: url("https://storage.googleapis.com/office-pets/petHand.png"), auto;
+    }
+
+    .handCursor:active {
+        cursor: url("https://storage.googleapis.com/office-pets/petHandBig.png"), auto;
+    }
+
+    .poopDiv {
+        cursor: url("https://storage.googleapis.com/office-pets/wasteBag.png") 30 15, auto;
+    }
+
+    .petViewportDismiss {
+        position: fixed !important;
+        top: 8px !important;
+        left: 8px !important;
+        margin: 0 !important;
+        z-index: 2147483700 !important;
+        padding: 6px 12px 6px 8px;
+        font-size: 12px;
+        font-weight: bold;
+        font-family: Tahoma, sans-serif;
+        color: #333;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 8px;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        user-select: none;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        display: none;
+        line-height: 1;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-direction: row;
+    }
+
+    .petViewportDismiss:hover {
+        background: #fff;
+        color: #000;
+    }
+
+    .petViewportDismissHead {
+        width: 22px !important;
+        height: 22px !important;
+        max-width: 22px !important;
+        max-height: 22px !important;
+        min-width: 22px !important;
+        min-height: 22px !important;
+        object-fit: contain !important;
+        object-position: center !important;
+        flex-shrink: 0 !important;
+        flex-grow: 0 !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        border-radius: 4px;
+        align-self: center !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        vertical-align: middle !important;
+    }
+
+    .petViewportDismissLabel {
+        display: flex;
+        align-items: center;
+        line-height: 1.2;
+    }
+
+    .petEatingFood {
+        position: absolute !important;
+        left: 50% !important;
+        top: 152px !important;
+        width: 96px !important;
+        height: 96px !important;
+        margin-left: -98px !important;
+        box-sizing: border-box !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        background-position: center bottom !important;
+        pointer-events: none !important;
+        z-index: 3000000000 !important;
+        transform: none !important;
+        display: none;
+    }
+    </style>
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body>
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
 
-<div class="card" style="padding: 1.8rem;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
-        <div>
-            <h1>RAM C</h1>
-            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN CLEAN · پاکساز هوشمند</span>
-        </div>
-        <div style="display: flex; gap: 0.5rem;">
-            <button id="clearTempGuideBtn" class="btn"> راهنمای پاکسازی کش</button>
-            <!-- دکمه گیت‌هاب اضافه شد -->
-            <a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header class="header scrolled" id="header" role="banner">
+        <div class="container header-inner">
+            <!-- Logo -->
+            <a href="#" class="logo-wrap" aria-label="RAM CO Home">
+                <img src="https://raw.githubusercontent.com/ramtinhossinbiki-afk/RAM-CO/refs/heads/main/Untitld-removebg-preview.png" alt="RAM CO Logo">
+                <span class="logo-text">RAM <span>CO</span></span>
             </a>
+
+            <!-- Navigation -->
+            <nav class="nav-links" id="navLinks" role="navigation" aria-label="Main Navigation">
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#why" data-i18n="nav.why">Why Us</a>
+                <a href="#products" data-i18n="nav.products">Products</a>
+                <a href="#services" data-i18n="nav.services">Services</a>
+                <a href="#markets" data-i18n="nav.markets">Markets</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+
+                <!-- Language Toggle -->
+                <div class="lang-toggle" id="langToggle" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <span class="lang-flag" id="currentFlag">🇺🇸</span>
+                    <span class="lang-label" id="currentLangLabel">English</span>
+                    <span class="lang-arrow"><i class="fas fa-chevron-down"></i></span>
+
+                    <div class="lang-dropdown" id="langDropdown" role="menu">
+                        <button data-lang="en" role="menuitem" class="active-lang">
+                            <span class="flag">🇺🇸</span>
+                            <span class="lang-name">English</span>
+                        </button>
+                        <button data-lang="fa" role="menuitem">
+                            <span class="flag">🇮🇷</span>
+                            <span class="lang-name">فارسی</span>
+                        </button>
+                        <button data-lang="ar" role="menuitem">
+                            <span class="flag">🇸🇦</span>
+                            <span class="lang-name">العربية</span>
+                        </button>
+                        <button data-lang="ku" role="menuitem">
+                            <span class="flag">🏴</span>
+                            <span class="lang-name">کوردی</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hamburger -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-    </div>
+    </header>
 
-    <div class="quick-scan-buttons">
-        <button id="scanDesktopBtn" class="btn btn-primary"> اسکن دسکتاپ</button>
-        <button id="scanDownloadsBtn" class="btn btn-primary"> اسکن دانلودها</button>
-        <button id="scanCustomBtn" class="btn"> انتخاب پوشه دلخواه</button>
-    </div>
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
 
-    <div class="stats-panel">
-        <div class="stat-card"><div class="stat-number" id="totalFilesCount">0</div><div class="stat-label">فایل اسکن شده</div></div>
-        <div class="stat-card"><div class="stat-number" id="duplicateGroupsCount">0</div><div class="stat-label">گروه تکراری</div></div>
-        <div class="stat-card"><div class="stat-number" id="emptyFoldersCount">0</div><div class="stat-label">پوشه خالی</div></div>
-        <div class="stat-card"><div class="stat-number" id="suspiciousCount">0</div><div class="stat-label">فایل مشکوک (ویروس؟)</div></div>
-        <div class="stat-card"><div class="stat-number" id="largeFilesCount">0</div><div class="stat-label">حجم بالا >100MB</div></div>
-    </div>
+        <div class="hero-content">
+            <img src="https://raw.githubusercontent.com/ramtinhossinbiki-afk/RAM-CO/refs/heads/main/Untitld-removebg-preview.png" alt="RAM CO Logo" class="hero-logo">
 
-    <div class="log-area" id="logPanel">
-        📌 آماده اسکن. یکی از گزینه‌های بالا را انتخاب کنید.<br>
-        🔐 مرورگر برای دسترسی به پوشه درخواست مجوز می‌کند (لطفاً اجازه دهید).
-    </div>
+            <h1 class="hero-title">RAM <span>CO</span></h1>
+            <div class="hero-subtitle" data-i18n="hero.subtitle">Trading &amp; Export Company</div>
 
-    <div class="results-tabs" id="tabsContainer">
-        <button data-tab="duplicates" class="tab-btn active">تکراری واقعی</button>
-        <button data-tab="large" class="tab-btn">فایل‌های حجیم</button>
-        <button data-tab="suspicious" class="tab-btn">فایل‌های خطرناک</button>
-        <button data-tab="emptyFolders" class="tab-btn">پوشه‌های خالی</button>
-        <button data-tab="allFiles" class="tab-btn">همه فایل‌ها + تصاویر</button>
-    </div>
+            <h2 class="hero-headline" data-i18n="hero.headline">Connecting Iranian Quality to Global Markets</h2>
+            <p class="hero-desc" data-i18n="hero.desc">RAM CO is an international trading company connecting trusted Iranian manufacturers with buyers worldwide.</p>
 
-    <div id="resultsContainer" class="file-list">
-        <div style="text-align:center; padding:2rem; color:#c2aa85;">منتظر شروع اسکن...</div>
-    </div>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" data-i18n="hero.btnQuote">Request a Quote</a>
+                <a href="#products" class="btn btn-outline" data-i18n="hero.btnExplore">Explore Products</a>
+            </div>
+        </div>
+    </section>
 
-    <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 1.2rem;">
-        <button id="deleteAllEmptyFoldersBtn" class="btn btn-warning"> حذف همه پوشه‌های خالی</button>
-        <button id="refreshStatsBtn" class="btn"> بروزرسانی آمار</button>
-    </div>
-    <footer>
-        🔒 کاملاً محلی · فایل‌ها هرگز به سرور ارسال نمی‌شوند · تکراری‌ها با SHA-256 · نمایش پیش‌نمایش تصاویر
+    <!-- ============================================================
+    ABOUT
+    ============================================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                <div class="about-text">
+                    <span class="gold-line"></span>
+                    <h2 class="section-title" style="text-align:left;" data-i18n="about.title">About RAM CO</h2>
+                    <p data-i18n="about.p1">RAM CO is a premier international trading company based in Iran, dedicated to connecting the finest Iranian manufacturers with global buyers. With deep roots in the region's rich agricultural and industrial heritage, we bring quality and reliability to every transaction.</p>
+                    <p data-i18n="about.p2">Our mission is to build long-term partnerships based on trust, transparency, and mutual growth. We believe in the power of authentic relationships and the value of delivering excellence at every step of the supply chain.</p>
+
+                    <ul class="about-values">
+                        <li><i class="fas fa-check-circle"></i> <span data-i18n="about.v1">Mission-Driven</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-i18n="about.v2">Visionary</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-i18n="about.v3">Trust &amp; Transparency</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-i18n="about.v4">Long-Term Partnerships</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-i18n="about.v5">Premium Quality</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-i18n="about.v6">Global Export Experience</span></li>
+                    </ul>
+                </div>
+
+                <div class="about-image">
+                    <div class="img-placeholder">
+                        <i class="fas fa-globe-asia"></i>
+                        <span style="position:absolute;bottom:20px;font-size:0.8rem;color:#bbb;letter-spacing:1px;">IRAN · GLOBAL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    WHY CHOOSE US
+    ============================================================ -->
+    <section class="why" id="why">
+        <div class="container">
+            <div class="section-header">
+                <span class="gold-line"></span>
+                <h2 class="section-title" data-i18n="why.title">Why Choose RAM CO</h2>
+                <p class="section-subtitle" data-i18n="why.subtitle">We combine local expertise with global standards to deliver unmatched value to our partners.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon-wrap"><i class="fas fa-handshake"></i></div>
+                    <h4 data-i18n="why.c1.title">Trusted Suppliers</h4>
+                    <p data-i18n="why.c1.desc">We work only with vetted, reliable manufacturers who share our commitment to quality.</p>
+                </div>
+                <div class="why-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon-wrap"><i class="fas fa-star"></i></div>
+                    <h4 data-i18n="why.c2.title">Premium Quality</h4>
+                    <p data-i18n="why.c2.desc">Every product is carefully selected and inspected to meet the highest international standards.</p>
+                </div>
+                <div class="why-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon-wrap"><i class="fas fa-tags"></i></div>
+                    <h4 data-i18n="why.c3.title">Competitive Pricing</h4>
+                    <p data-i18n="why.c3.desc">Direct partnerships allow us to offer exceptional value without compromising quality.</p>
+                </div>
+                <div class="why-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon-wrap"><i class="fas fa-bolt"></i></div>
+                    <h4 data-i18n="why.c4.title">Fast Response</h4>
+                    <p data-i18n="why.c4.desc">Our team is agile and responsive, ensuring your inquiries are handled promptly.</p>
+                </div>
+                <div class="why-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon-wrap"><i class="fas fa-ship"></i></div>
+                    <h4 data-i18n="why.c5.title">Worldwide Shipping</h4>
+                    <p data-i18n="why.c5.desc">We manage logistics from origin to destination, delivering to markets across the globe.</p>
+                </div>
+                <div class="why-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon-wrap"><i class="fas fa-people-arrows"></i></div>
+                    <h4 data-i18n="why.c6.title">Long-Term Partnership</h4>
+                    <p data-i18n="why.c6.desc">We invest in relationships, growing alongside our clients and suppliers for mutual success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FEATURED PRODUCT
+    ============================================================ -->
+    <section class="featured" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="gold-line"></span>
+                <h2 class="section-title" data-i18n="products.title">Featured Product</h2>
+                <p class="section-subtitle" data-i18n="products.subtitle">A taste of the quality we bring to the world.</p>
+            </div>
+
+            <div class="featured-wrap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                <div class="featured-image">
+                    <div class="product-placeholder">
+                        <i class="fas fa-apple-alt"></i>
+                        <span style="font-weight:500;color:#888;">Fresh Iranian Kiwi</span>
+                        <span class="featured-badge" data-i18n="products.badge">Export Grade</span>
+                    </div>
+                </div>
+
+                <div class="featured-info">
+                    <h3 data-i18n="products.name">Fresh Iranian Kiwi</h3>
+                    <div class="origin"><i class="fas fa-map-pin"></i> <span data-i18n="products.origin">Origin: Mazandaran, Iran</span></div>
+
+                    <div class="packaging">
+                        <span>3kg</span>
+                        <span>5kg</span>
+                        <span>10kg</span>
+                    </div>
+
+                    <div class="tags">
+                        <span data-i18n="products.tag1">Export Grade</span>
+                        <span data-i18n="products.tag2">Premium Quality</span>
+                    </div>
+
+                    <p style="color:#555;line-height:1.8;margin-bottom:16px;" data-i18n="products.desc">Grown in the lush orchards of Mazandaran, our kiwis are hand-picked at peak ripeness, packed with care, and shipped to preserve their natural sweetness and vibrant green color.</p>
+
+                    <a href="#contact" class="btn btn-primary" data-i18n="products.cta">Request a Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SERVICES
+    ============================================================ -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="gold-line"></span>
+                <h2 class="section-title" data-i18n="services.title">Our Services</h2>
+                <p class="section-subtitle" data-i18n="services.subtitle">End-to-end solutions for international trade, tailored to your needs.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon"><i class="fas fa-search"></i></div>
+                    <h4 data-i18n="services.s1.title">Product Sourcing</h4>
+                    <p data-i18n="services.s1.desc">We find the right products from trusted Iranian suppliers that match your specifications.</p>
+                </div>
+                <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon"><i class="fas fa-file-signature"></i></div>
+                    <h4 data-i18n="services.s2.title">Export Management</h4>
+                    <p data-i18n="services.s2.desc">Full-cycle export handling, from documentation to delivery, ensuring smooth transactions.</p>
+                </div>
+                <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4 data-i18n="services.s3.title">Supplier Verification</h4>
+                    <p data-i18n="services.s3.desc">We rigorously vet manufacturers to guarantee reliability, quality, and ethical practices.</p>
+                </div>
+                <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon"><i class="fas fa-globe"></i></div>
+                    <h4 data-i18n="services.s4.title">International Trade</h4>
+                    <p data-i18n="services.s4.desc">Expert guidance on cross-border trade, compliance, and market entry strategies.</p>
+                </div>
+                <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon"><i class="fas fa-truck"></i></div>
+                    <h4 data-i18n="services.s5.title">Logistics Coordination</h4>
+                    <p data-i18n="services.s5.desc">End-to-end logistics management, from warehousing to final-mile delivery worldwide.</p>
+                </div>
+                <div class="service-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <div class="icon"><i class="fas fa-file-alt"></i></div>
+                    <h4 data-i18n="services.s6.title">Documentation Support</h4>
+                    <p data-i18n="services.s6.desc">We handle all paperwork, including customs, certificates, and trade compliance documents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MARKETS
+    ============================================================ -->
+    <section class="markets" id="markets">
+        <div class="container">
+            <div class="section-header">
+                <span class="gold-line"></span>
+                <h2 class="section-title" data-i18n="markets.title">Target Markets</h2>
+                <p class="section-subtitle" data-i18n="markets.subtitle">We connect Iranian excellence with buyers across the Middle East and beyond.</p>
+            </div>
+
+            <div class="markets-grid">
+                <div class="market-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <span class="flag">🇮🇶</span>
+                    <span class="country" data-i18n="markets.iq">Iraq</span>
+                </div>
+                <div class="market-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <span class="flag">🇴🇲</span>
+                    <span class="country" data-i18n="markets.om">Oman</span>
+                </div>
+                <div class="market-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <span class="flag">🇦🇪</span>
+                    <span class="country" data-i18n="markets.ae">UAE</span>
+                </div>
+                <div class="market-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <span class="flag">🇶🇦</span>
+                    <span class="country" data-i18n="markets.qa">Qatar</span>
+                </div>
+                <div class="market-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <span class="flag">🇰🇼</span>
+                    <span class="country" data-i18n="markets.kw">Kuwait</span>
+                </div>
+                <div class="market-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <span class="flag">🇹🇷</span>
+                    <span class="country" data-i18n="markets.tr">Türkiye</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    STATISTICS
+    ============================================================ -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <i class="fas fa-handshake"></i>
+                    <div class="number" data-count="50">50</div>
+                    <div class="label" data-i18n="stats.suppliers">Trusted Suppliers</div>
+                </div>
+                <div class="stat-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <i class="fas fa-ship"></i>
+                    <div class="number" data-count="100">100</div>
+                    <div class="label" data-i18n="stats.shipments">Successful Shipments</div>
+                </div>
+                <div class="stat-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <i class="fas fa-boxes"></i>
+                    <div class="number" data-count="10">10</div>
+                    <div class="label" data-i18n="stats.products">Export Products</div>
+                </div>
+                <div class="stat-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                    <i class="fas fa-headset"></i>
+                    <div class="number" data-count="247">247</div>
+                    <div class="label" data-i18n="stats.support">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CONTACT
+    ============================================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="gold-line"></span>
+                <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
+                <p class="section-subtitle" data-i18n="contact.subtitle">Let's start a conversation. We're here to answer your questions and explore opportunities.</p>
+            </div>
+
+            <div class="contact-grid" style="opacity: 1; transform: translateY(0px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3 data-i18n="contact.infoTitle">Reach Us</h3>
+                    <p data-i18n="contact.infoDesc">Our team is ready to assist you with any inquiry. Connect with us through any of the channels below.</p>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:sales@ramco.trade">sales@ramco.trade</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <a href="tel:+989112906500">+989112906500</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/989300545003" target="_blank">+989300545003</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <a href="https://instagram.com/ramco.trade" target="_blank">@ramco.trade</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin-in"></i>
+                        <a href="https://linkedin.com/company/ramco-trade" target="_blank">ramco-trade</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook-f"></i>
+                        <a href="https://facebook.com/ramco.trade" target="_blank">ramco.trade</a>
+                    </div>
+                    <div class="contact-item" style="align-items:flex-start;">
+                        <i class="fas fa-map-marker-alt" style="margin-top:4px;"></i>
+                        <span>
+                            <span data-i18n="contact.address1">Tonkabon</span><br>
+                            <span data-i18n="contact.address2">Mazandaran</span><br>
+                            <span data-i18n="contact.address3">Iran</span>
+                        </span>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="https://instagram.com/ramco.trade" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com/company/ramco-trade" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://facebook.com/ramco.trade" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/989123456789" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <span data-i18n="contact.map">Tonkabon, Mazandaran, Iran</span>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrap">
+                    <h3 data-i18n="contact.formTitle">Send a Message</h3>
+                    <form id="contactForm" novalidate="">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formName" data-i18n="contact.formName">Full Name</label>
+                                <input type="text" id="formName" placeholder="John Doe" required="">
+                            </div>
+                            <div class="form-group">
+                                <label for="formCompany" data-i18n="contact.formCompany">Company</label>
+                                <input type="text" id="formCompany" placeholder="Your Company">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formCountry" data-i18n="contact.formCountry">Country</label>
+                                <input type="text" id="formCountry" placeholder="Iran">
+                            </div>
+                            <div class="form-group">
+                                <label for="formEmail" data-i18n="contact.formEmail">Email</label>
+                                <input type="email" id="formEmail" placeholder="you@example.com" required="">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="formPhone" data-i18n="contact.formPhone">Phone</label>
+                            <input type="tel" id="formPhone" placeholder="+98 912 345 6789">
+                        </div>
+                        <div class="form-group">
+                            <label for="formMessage" data-i18n="contact.formMessage">Message</label>
+                            <textarea id="formMessage" placeholder="Tell us about your requirements…" required=""></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="contact.formSubmit">Request a Quote</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer" id="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-wrap" style="justify-content:flex-start;">
+                        <img src="https://raw.githubusercontent.com/ramtinhossinbiki-afk/RAM-CO/refs/heads/main/Untitld-removebg-preview.png" alt="RAM CO Logo" style="height:36px;">
+                        <span class="logo-text">RAM <span>CO</span></span>
+                    </div>
+                    <p data-i18n="footer.tagline">Trading &amp; Export Company — Connecting Iranian quality to the world.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                    <a href="#about" data-i18n="nav.about">About</a>
+                    <a href="#why" data-i18n="nav.why">Why Us</a>
+                    <a href="#products" data-i18n="nav.products">Products</a>
+                    <a href="#services" data-i18n="nav.services">Services</a>
+                    <a href="#markets" data-i18n="nav.markets">Markets</a>
+                    <a href="#contact" data-i18n="nav.contact">Contact</a>
+                </div>
+
+                <div class="footer-social">
+                    <h4 data-i18n="footer.connect">Connect</h4>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/ramco.trade" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com/company/ramco-trade" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://facebook.com/ramco.trade" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/989123456789" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © <span id="footerYear">2026</span> <span>RAM CO</span>. <span data-i18n="footer.rights">All rights reserved.</span>
+            </div>
+        </div>
     </footer>
-</div>
 
-<script>
-    // ---------- متغیرها ----------
-    let currentDirHandle = null;
-    let allFiles = [];           // {name, path, size, handle, hash, isImage}
-    let emptyFolders = [];
-    let duplicateGroups = [];
-    let largeFiles = [];
-    let suspiciousFiles = [];
+    <!-- ============================================================
+    BACK TO TOP
+    ============================================================ -->
+    <button class="back-top visible" id="backTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
-    const logPanel = document.getElementById('logPanel');
-    const totalSpan = document.getElementById('totalFilesCount');
-    const dupSpan = document.getElementById('duplicateGroupsCount');
-    const emptySpan = document.getElementById('emptyFoldersCount');
-    const suspSpan = document.getElementById('suspiciousCount');
-    const largeSpan = document.getElementById('largeFilesCount');
-    let activeTab = 'duplicates';
-    let objectURLs = []; // برای آزادسازی حافظه
+    <!-- ============================================================
+    FLOATING WHATSAPP
+    ============================================================ -->
+    <a href="https://wa.me/989123456789" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
-    function addLog(msg) {
-        const p = document.createElement('div');
-        p.textContent = msg;
-        logPanel.appendChild(p);
-        logPanel.scrollTop = logPanel.scrollHeight;
-    }
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
 
-    function formatSize(bytes) {
-        if (!bytes) return '0 B';
-        const sizes = ['B', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(1024));
-        return (bytes / Math.pow(1024, i)).toFixed(1) + ' ' + sizes[i];
-    }
+            // ============================================================
+            // 1. TRANSLATIONS
+            // ============================================================
+            const translations = {
+                en: {
+                    'nav.about': 'About',
+                    'nav.why': 'Why Us',
+                    'nav.products': 'Products',
+                    'nav.services': 'Services',
+                    'nav.markets': 'Markets',
+                    'nav.contact': 'Contact',
 
-    // تشخیص تصویر
-    function isImageFile(fileName) {
-        const ext = fileName.split('.').pop().toLowerCase();
-        return ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext);
-    }
+                    'hero.subtitle': 'Trading & Export Company',
+                    'hero.headline': 'Connecting Iranian Quality to Global Markets',
+                    'hero.desc': 'RAM CO is an international trading company connecting trusted Iranian manufacturers with buyers worldwide.',
+                    'hero.btnQuote': 'Request a Quote',
+                    'hero.btnExplore': 'Explore Products',
 
-    // اسکن بازگشتی
-    async function scanDirRecursive(dirHandle, relPath = '') {
-        let files = [];
-        let emptyDirs = [];
+                    'about.title': 'About RAM CO',
+                    'about.p1': 'RAM CO is a premier international trading company based in Iran, dedicated to connecting the finest Iranian manufacturers with global buyers. With deep roots in the region\'s rich agricultural and industrial heritage, we bring quality and reliability to every transaction.',
+                    'about.p2': 'Our mission is to build long-term partnerships based on trust, transparency, and mutual growth. We believe in the power of authentic relationships and the value of delivering excellence at every step of the supply chain.',
+                    'about.v1': 'Mission-Driven',
+                    'about.v2': 'Visionary',
+                    'about.v3': 'Trust & Transparency',
+                    'about.v4': 'Long-Term Partnerships',
+                    'about.v5': 'Premium Quality',
+                    'about.v6': 'Global Export Experience',
 
-        for await (const entry of dirHandle.values()) {
-            const fullPath = relPath ? `${relPath}/${entry.name}` : entry.name;
-            if (entry.kind === 'file') {
-                const file = await entry.getFile();
-                files.push({
-                    name: entry.name,
-                    path: fullPath,
-                    size: file.size,
-                    handle: entry,
-                    hash: null,
-                    isImage: isImageFile(entry.name)
+                    'why.title': 'Why Choose RAM CO',
+                    'why.subtitle': 'We combine local expertise with global standards to deliver unmatched value to our partners.',
+                    'why.c1.title': 'Trusted Suppliers',
+                    'why.c1.desc': 'We work only with vetted, reliable manufacturers who share our commitment to quality.',
+                    'why.c2.title': 'Premium Quality',
+                    'why.c2.desc': 'Every product is carefully selected and inspected to meet the highest international standards.',
+                    'why.c3.title': 'Competitive Pricing',
+                    'why.c3.desc': 'Direct partnerships allow us to offer exceptional value without compromising quality.',
+                    'why.c4.title': 'Fast Response',
+                    'why.c4.desc': 'Our team is agile and responsive, ensuring your inquiries are handled promptly.',
+                    'why.c5.title': 'Worldwide Shipping',
+                    'why.c5.desc': 'We manage logistics from origin to destination, delivering to markets across the globe.',
+                    'why.c6.title': 'Long-Term Partnership',
+                    'why.c6.desc': 'We invest in relationships, growing alongside our clients and suppliers for mutual success.',
+
+                    'products.title': 'Featured Product',
+                    'products.subtitle': 'A taste of the quality we bring to the world.',
+                    'products.badge': 'Export Grade',
+                    'products.name': 'Fresh Iranian Kiwi',
+                    'products.origin': 'Origin: Mazandaran, Iran',
+                    'products.tag1': 'Export Grade',
+                    'products.tag2': 'Premium Quality',
+                    'products.desc': 'Grown in the lush orchards of Mazandaran, our kiwis are hand-picked at peak ripeness, packed with care, and shipped to preserve their natural sweetness and vibrant green color.',
+                    'products.cta': 'Request a Quote',
+
+                    'services.title': 'Our Services',
+                    'services.subtitle': 'End-to-end solutions for international trade, tailored to your needs.',
+                    'services.s1.title': 'Product Sourcing',
+                    'services.s1.desc': 'We find the right products from trusted Iranian suppliers that match your specifications.',
+                    'services.s2.title': 'Export Management',
+                    'services.s2.desc': 'Full-cycle export handling, from documentation to delivery, ensuring smooth transactions.',
+                    'services.s3.title': 'Supplier Verification',
+                    'services.s3.desc': 'We rigorously vet manufacturers to guarantee reliability, quality, and ethical practices.',
+                    'services.s4.title': 'International Trade',
+                    'services.s4.desc': 'Expert guidance on cross-border trade, compliance, and market entry strategies.',
+                    'services.s5.title': 'Logistics Coordination',
+                    'services.s5.desc': 'End-to-end logistics management, from warehousing to final-mile delivery worldwide.',
+                    'services.s6.title': 'Documentation Support',
+                    'services.s6.desc': 'We handle all paperwork, including customs, certificates, and trade compliance documents.',
+
+                    'markets.title': 'Target Markets',
+                    'markets.subtitle': 'We connect Iranian excellence with buyers across the Middle East and beyond.',
+                    'markets.iq': 'Iraq',
+                    'markets.om': 'Oman',
+                    'markets.ae': 'UAE',
+                    'markets.qa': 'Qatar',
+                    'markets.kw': 'Kuwait',
+                    'markets.tr': 'Türkiye',
+
+                    'stats.suppliers': 'Trusted Suppliers',
+                    'stats.shipments': 'Successful Shipments',
+                    'stats.products': 'Export Products',
+                    'stats.support': 'Customer Support',
+
+                    'contact.title': 'Get In Touch',
+                    'contact.subtitle': 'Let\'s start a conversation. We\'re here to answer your questions and explore opportunities.',
+                    'contact.infoTitle': 'Reach Us',
+                    'contact.infoDesc': 'Our team is ready to assist you with any inquiry. Connect with us through any of the channels below.',
+                    'contact.address1': 'Tonkabon',
+                    'contact.address2': 'Mazandaran',
+                    'contact.address3': 'Iran',
+                    'contact.map': 'Tonkabon, Mazandaran, Iran',
+                    'contact.formTitle': 'Send a Message',
+                    'contact.formName': 'Full Name',
+                    'contact.formCompany': 'Company',
+                    'contact.formCountry': 'Country',
+                    'contact.formEmail': 'Email',
+                    'contact.formPhone': 'Phone',
+                    'contact.formMessage': 'Message',
+                    'contact.formSubmit': 'Request a Quote',
+
+                    'footer.tagline': 'Trading & Export Company — Connecting Iranian quality to the world.',
+                    'footer.quickLinks': 'Quick Links',
+                    'footer.connect': 'Connect',
+                    'footer.rights': 'All rights reserved.',
+                },
+                fa: {
+                    'nav.about': 'درباره ما',
+                    'nav.why': 'چرا ما',
+                    'nav.products': 'محصولات',
+                    'nav.services': 'خدمات',
+                    'nav.markets': 'بازارها',
+                    'nav.contact': 'تماس',
+
+                    'hero.subtitle': 'شرکت بازرگانی و صادرات',
+                    'hero.headline': 'ارتباط کیفیت ایرانی با بازارهای جهانی',
+                    'hero.desc': 'رام کو یک شرکت بازرگانی بین‌المللی است که تولیدکنندگان معتبر ایرانی را با خریداران سراسر جهان مرتبط می‌سازد.',
+                    'hero.btnQuote': 'درخواست قیمت',
+                    'hero.btnExplore': 'مشاهده محصولات',
+
+                    'about.title': 'درباره رام کو',
+                    'about.p1': 'رام کو یک شرکت بازرگانی بین‌المللی برتر در ایران است که به ارتباط بهترین تولیدکنندگان ایرانی با خریداران جهانی اختصاص دارد. با ریشه‌های عمیق در میراث غنی کشاورزی و صنعتی منطقه، ما کیفیت و قابلیت اطمینان را به هر معامله می‌آوریم.',
+                    'about.p2': 'رسالت ما ایجاد مشارکت‌های بلندمدت بر اساس اعتماد، شفافیت و رشد متقابل است. ما به قدرت روابط اصیل و ارزش ارائه تعالی در هر مرحله از زنجیره تأمین باور داریم.',
+                    'about.v1': 'رسالت‌محور',
+                    'about.v2': 'چشم‌انداز',
+                    'about.v3': 'اعتماد و شفافیت',
+                    'about.v4': 'مشارکت‌های بلندمدت',
+                    'about.v5': 'کیفیت برتر',
+                    'about.v6': 'تجربه صادرات جهانی',
+
+                    'why.title': 'چرا رام کو',
+                    'why.subtitle': 'ما تخصص محلی را با استانداردهای جهانی ترکیب می‌کنیم تا ارزشی بی‌نظیر به شرکای خود ارائه دهیم.',
+                    'why.c1.title': 'تأمین‌کنندگان معتمد',
+                    'why.c1.desc': 'ما فقط با تولیدکنندگان معتبر و قابل اعتمادی کار می‌کنیم که تعهد ما به کیفیت را دارند.',
+                    'why.c2.title': 'کیفیت برتر',
+                    'why.c2.desc': 'هر محصول به دقت انتخاب و بازرسی می‌شود تا بالاترین استانداردهای بین‌المللی را برآورده کند.',
+                    'why.c3.title': 'قیمت رقابتی',
+                    'why.c3.desc': 'مشارکت مستقیم به ما امکان می‌دهد ارزشی استثنایی بدون به خطر انداختن کیفیت ارائه دهیم.',
+                    'why.c4.title': 'پاسخ سریع',
+                    'why.c4.desc': 'تیم ما چابک و پاسخگو است و اطمینان می‌دهد که درخواست‌های شما به سرعت رسیدگی می‌شوند.',
+                    'why.c5.title': 'حمل و نقل جهانی',
+                    'why.c5.desc': 'ما لجستیک را از مبدأ تا مقصد مدیریت می‌کنیم و به بازارهای سراسر جهان تحویل می‌دهیم.',
+                    'why.c6.title': 'مشارکت بلندمدت',
+                    'why.c6.desc': 'ما در روابط سرمایه‌گذاری می‌کنیم و در کنار مشتریان و تأمین‌کنندگان خود برای موفقیت متقابل رشد می‌کنیم.',
+
+                    'products.title': 'محصول ویژه',
+                    'products.subtitle': 'طعمی از کیفیتی که به جهان می‌آوریم.',
+                    'products.badge': 'درجه صادراتی',
+                    'products.name': 'کیوی تازه ایرانی',
+                    'products.origin': 'خاستگاه: مازندران، ایران',
+                    'products.tag1': 'درجه صادراتی',
+                    'products.tag2': 'کیفیت عالی',
+                    'products.desc': 'کیوی‌های ما که در باغ‌های سرسبز مازندران پرورش یافته‌اند، در اوج رسیدگی به صورت دستی چیده می‌شوند، با دقت بسته‌بندی و حمل می‌شوند تا طعم طبیعی و رنگ سبز زنده خود را حفظ کنند.',
+                    'products.cta': 'درخواست قیمت',
+
+                    'services.title': 'خدمات ما',
+                    'services.subtitle': 'راه‌حل‌های جامع برای تجارت بین‌المللی، متناسب با نیازهای شما.',
+                    'services.s1.title': 'تأمین محصول',
+                    'services.s1.desc': 'ما محصولات مناسب را از تأمین‌کنندگان معتبر ایرانی مطابق با مشخصات شما پیدا می‌کنیم.',
+                    'services.s2.title': 'مدیریت صادرات',
+                    'services.s2.desc': 'مدیریت کامل صادرات، از اسناد تا تحویل، برای اطمینان از معاملات روان.',
+                    'services.s3.title': 'تأیید تأمین‌کننده',
+                    'services.s3.desc': 'ما تولیدکنندگان را به دقت بررسی می‌کنیم تا قابلیت اطمینان، کیفیت و شیوه‌های اخلاقی را تضمین کنیم.',
+                    'services.s4.title': 'تجارت بین‌الملل',
+                    'services.s4.desc': 'راهنمایی تخصصی در مورد تجارت فرامرزی، انطباق و استراتژی‌های ورود به بازار.',
+                    'services.s5.title': 'هماهنگی لجستیک',
+                    'services.s5.desc': 'مدیریت لجستیک از انبارداری تا تحویل نهایی در سراسر جهان.',
+                    'services.s6.title': 'پشتیبانی اسناد',
+                    'services.s6.desc': 'ما تمام اوراق، از جمله گمرک، گواهینامه‌ها و اسناد انطباق تجاری را انجام می‌دهیم.',
+
+                    'markets.title': 'بازارهای هدف',
+                    'markets.subtitle': 'ما تعالی ایرانی را با خریداران در سراسر خاورمیانه و فراتر از آن مرتبط می‌کنیم.',
+                    'markets.iq': 'عراق',
+                    'markets.om': 'عمان',
+                    'markets.ae': 'امارات',
+                    'markets.qa': 'قطر',
+                    'markets.kw': 'کویت',
+                    'markets.tr': 'ترکیه',
+
+                    'stats.suppliers': 'تأمین‌کنندگان معتمد',
+                    'stats.shipments': 'محموله‌های موفق',
+                    'stats.products': 'محصولات صادراتی',
+                    'stats.support': 'پشتیبانی مشتری',
+
+                    'contact.title': 'ارتباط با ما',
+                    'contact.subtitle': 'بیایید گفتگو را شروع کنیم. ما اینجا هستیم تا به سوالات شما پاسخ دهیم و فرصت‌ها را بررسی کنیم.',
+                    'contact.infoTitle': 'با ما تماس بگیرید',
+                    'contact.infoDesc': 'تیم ما آماده کمک به شما در هر درخواستی است. از طریق هر یک از کانال‌های زیر با ما ارتباط برقرار کنید.',
+                    'contact.address1': 'تنکابن',
+                    'contact.address2': 'مازندران',
+                    'contact.address3': 'ایران',
+                    'contact.map': 'تنکابن، مازندران، ایران',
+                    'contact.formTitle': 'ارسال پیام',
+                    'contact.formName': 'نام کامل',
+                    'contact.formCompany': 'شرکت',
+                    'contact.formCountry': 'کشور',
+                    'contact.formEmail': 'ایمیل',
+                    'contact.formPhone': 'تلفن',
+                    'contact.formMessage': 'پیام',
+                    'contact.formSubmit': 'درخواست قیمت',
+
+                    'footer.tagline': 'شرکت بازرگانی و صادرات — ارتباط کیفیت ایرانی با جهان.',
+                    'footer.quickLinks': 'دسترسی سریع',
+                    'footer.connect': 'ارتباط',
+                    'footer.rights': 'تمامی حقوق محفوظ است.',
+                },
+                ar: {
+                    'nav.about': 'من نحن',
+                    'nav.why': 'لماذا نحن',
+                    'nav.products': 'المنتجات',
+                    'nav.services': 'الخدمات',
+                    'nav.markets': 'الأسواق',
+                    'nav.contact': 'اتصل',
+
+                    'hero.subtitle': 'شركة تجارة وتصدير',
+                    'hero.headline': 'ربط الجودة الإيرانية بالأسواق العالمية',
+                    'hero.desc': 'رام كو هي شركة تجارة دولية تربط المصنعين الإيرانيين الموثوقين بالمشترين في جميع أنحاء العالم.',
+                    'hero.btnQuote': 'طلب عرض سعر',
+                    'hero.btnExplore': 'استكشف المنتجات',
+
+                    'about.title': 'عن رام كو',
+                    'about.p1': 'رام كو هي شركة تجارة دولية رائدة مقرها في إيران، مكرسة لربط أفضل المصنعين الإيرانيين بالمشترين العالميين. بجذور عميقة في التراث الزراعي والصناعي الغني للمنطقة، نقدم الجودة والموثوقية في كل معاملة.',
+                    'about.p2': 'مهمتنا هي بناء شراكات طويلة الأجل قائمة على الثقة والشفافية والنمو المشترك. نؤمن بقوة العلاقات الأصيلة وقيمة تقديم التميز في كل خطوة من سلسلة التوريد.',
+                    'about.v1': 'موجه بالرسالة',
+                    'about.v2': 'رؤيوي',
+                    'about.v3': 'الثقة والشفافية',
+                    'about.v4': 'شراكات طويلة الأجل',
+                    'about.v5': 'جودة متميزة',
+                    'about.v6': 'خبرة تصدير عالمية',
+
+                    'why.title': 'لماذا تختار رام كو',
+                    'why.subtitle': 'نجمع بين الخبرة المحلية والمعايير العالمية لتقديم قيمة لا مثيل لها لشركائنا.',
+                    'why.c1.title': 'موردون موثوقون',
+                    'why.c1.desc': 'نعمل فقط مع المصنعين الموثوقين الذين يشاركوننا الالتزام بالجودة.',
+                    'why.c2.title': 'جودة متميزة',
+                    'why.c2.desc': 'يتم اختيار كل منتج وفحصه بعناية لتلبية أعلى المعايير الدولية.',
+                    'why.c3.title': 'أسعار تنافسية',
+                    'why.c3.desc': 'تسمح لنا الشراكات المباشرة بتقديم قيمة استثنائية دون المساس بالجودة.',
+                    'why.c4.title': 'استجابة سريعة',
+                    'why.c4.desc': 'فريقنا رشيق ومستجيب، مما يضمن معالجة استفساراتك على الفور.',
+                    'why.c5.title': 'شحن عالمي',
+                    'why.c5.desc': 'ندير الخدمات اللوجستية من المنشأ إلى الوجهة، ونسلم إلى الأسواق في جميع أنحاء العالم.',
+                    'why.c6.title': 'شراكة طويلة الأجل',
+                    'why.c6.desc': 'نستثمر في العلاقات، وننمو جنباً إلى جنب مع عملائنا وموردينا لتحقيق النجاح المشترك.',
+
+                    'products.title': 'منتج مميز',
+                    'products.subtitle': 'لمسة من الجودة التي نقدمها للعالم.',
+                    'products.badge': 'درجة تصدير',
+                    'products.name': 'كيوي إيراني طازج',
+                    'products.origin': 'المنشأ: مازندران، إيران',
+                    'products.tag1': 'درجة تصدير',
+                    'products.tag2': 'جودة متميزة',
+                    'products.desc': 'تُقطف الكيوي الخاص بنا المزروع في بساتين مازندران الخصبة يدوياً في ذروة النضج، وتُعبأ بعناية، وتُشحن للحفاظ على حلاوتها الطبيعية ولونها الأخضر النابض بالحياة.',
+                    'products.cta': 'طلب عرض سعر',
+
+                    'services.title': 'خدماتنا',
+                    'services.subtitle': 'حلول شاملة للتجارة الدولية مصممة خصيصاً لتلبية احتياجاتك.',
+                    'services.s1.title': 'تحديد مصادر المنتجات',
+                    'services.s1.desc': 'نجد المنتجات المناسبة من الموردين الإيرانيين الموثوقين التي تتطابق مع مواصفاتك.',
+                    'services.s2.title': 'إدارة التصدير',
+                    'services.s2.desc': 'معالجة تصدير كاملة الدورة، من الوثائق إلى التسليم، لضمان معاملات سلسة.',
+                    'services.s3.title': 'التحقق من الموردين',
+                    'services.s3.desc': 'نقوم بفحص المصنعين بدقة لضمان الموثوقية والجودة والممارسات الأخلاقية.',
+                    'services.s4.title': 'التجارة الدولية',
+                    'services.s4.desc': 'إرشادات خبراء في التجارة عبر الحدود والامتثال واستراتيجيات دخول السوق.',
+                    'services.s5.title': 'تنسيق الخدمات اللوجستية',
+                    'services.s5.desc': 'إدارة لوجستية شاملة، من التخزين إلى التسليم النهائي في جميع أنحاء العالم.',
+                    'services.s6.title': 'دعم الوثائق',
+                    'services.s6.desc': 'نتولى جميع الأوراق، بما في ذلك الجمارك والشهادات ووثائق الامتثال التجاري.',
+
+                    'markets.title': 'الأسواق المستهدفة',
+                    'markets.subtitle': 'نربط التميز الإيراني بالمشترين في جميع أنحاء الشرق الأوسط وخارجه.',
+                    'markets.iq': 'العراق',
+                    'markets.om': 'عمان',
+                    'markets.ae': 'الإمارات',
+                    'markets.qa': 'قطر',
+                    'markets.kw': 'الكويت',
+                    'markets.tr': 'تركيا',
+
+                    'stats.suppliers': 'موردون موثوقون',
+                    'stats.shipments': 'شحنات ناجحة',
+                    'stats.products': 'منتجات التصدير',
+                    'stats.support': 'دعم العملاء',
+
+                    'contact.title': 'تواصل معنا',
+                    'contact.subtitle': 'لنبدأ محادثة. نحن هنا للإجابة على أسئلتك واستكشاف الفرص.',
+                    'contact.infoTitle': 'تواصل معنا',
+                    'contact.infoDesc': 'فريقنا مستعد لمساعدتك في أي استفسار. تواصل معنا من خلال أي من القنوات أدناه.',
+                    'contact.address1': 'تنكابن',
+                    'contact.address2': 'مازندران',
+                    'contact.address3': 'إيران',
+                    'contact.map': 'تنكابن، مازندران، إيران',
+                    'contact.formTitle': 'أرسل رسالة',
+                    'contact.formName': 'الاسم الكامل',
+                    'contact.formCompany': 'الشركة',
+                    'contact.formCountry': 'الدولة',
+                    'contact.formEmail': 'البريد الإلكتروني',
+                    'contact.formPhone': 'الهاتف',
+                    'contact.formMessage': 'الرسالة',
+                    'contact.formSubmit': 'طلب عرض سعر',
+
+                    'footer.tagline': 'شركة تجارة وتصدير — ربط الجودة الإيرانية بالعالم.',
+                    'footer.quickLinks': 'روابط سريعة',
+                    'footer.connect': 'تواصل',
+                    'footer.rights': 'جميع الحقوق محفوظة.',
+                },
+                ku: {
+                    'nav.about': 'دەربارە',
+                    'nav.why': 'بۆچی ئێمە',
+                    'nav.products': 'بەرهەمەکان',
+                    'nav.services': 'خزمەتگوزارییەکان',
+                    'nav.markets': 'بازاڕەکان',
+                    'nav.contact': 'پەیوەندی',
+
+                    'hero.subtitle': 'کۆمپانیای بازرگانی و هەناردە',
+                    'hero.headline': 'پەیوەندی کردنی کوالیتی ئێرانی بە بازاڕە جیهانییەکان',
+                    'hero.desc': 'رام کۆ کۆمپانیایەکی بازرگانی نێودەوڵەتییە کە بەرهەمهێنەرانی باوەڕپێکراوی ئێرانی بە کڕیارانی سەرانسەری جیهانەوە دەبەستێتەوە.',
+                    'hero.btnQuote': 'داواکاری نرخ',
+                    'hero.btnExplore': 'بەرهەمەکان ببینە',
+
+                    'about.title': 'دەربارەی رام کۆ',
+                    'about.p1': 'رام کۆ کۆمپانیایەکی پێشەنگی بازرگانی نێودەوڵەتییە لە ئێران، تایبەت بە پەیوەندی کردنی باشترین بەرهەمهێنەرانی ئێرانی بە کڕیارانی جیهانی. بە ڕەگ و ڕیشەی قوڵ لە کەلەپووری کشتوکاڵی و پیشەسازیی هەرێمەکە، ئێمە کوالیتی و متمانەپێکردن دەهێنین بۆ هەر مامەڵەیەک.',
+                    'about.p2': 'ئامانجی ئێمە دروستکردنی هاوبەشییە درێژخایەنەکانە کە لەسەر بنەمای متمانە، ڕوونی، و گەشەی هاوبەش دروستکراون. ئێمە باوەڕمان بە هێزی پەیوەندییە ڕاستەقینەکان و نرخی پێشکەشکردنی نایابی لە هەر هەنگاوێکی زنجیرەی دابینکردندا هەیە.',
+                    'about.v1': 'ئامانج-ئاراستەکراو',
+                    'about.v2': 'خاوەن دید',
+                    'about.v3': 'متمانە و ڕوونی',
+                    'about.v4': 'هاوبەشی درێژخایەن',
+                    'about.v5': 'کوالیتی پێشەنگ',
+                    'about.v6': 'ئەزموونی هەناردەی جیهانی',
+
+                    'why.title': 'بۆچی رام کۆ هەڵبژێرن',
+                    'why.subtitle': 'ئێمە پسپۆڕی ناوخۆیی لەگەڵ پێوەرە جیهانییەکان تێکەڵ دەکەین بۆ پێشکەشکردنی نرخی بێهاوتا بە هاوبەشەکانمان.',
+                    'why.c1.title': 'دابینکەرانی باوەڕپێکراو',
+                    'why.c1.desc': 'ئێمە تەنها لەگەڵ بەرهەمهێنەرانی پشکنراو و باوەڕپێکراو کار دەکەین کە پابەندییەکەی ئێمە بۆ کوالیتی هاوبەش دەکەن.',
+                    'why.c2.title': 'کوالیتی پێشەنگ',
+                    'why.c2.desc': 'هەر بەرهەمێک بە وردی هەڵدەبژێردرێت و پشکنینی بۆ دەکرێت بۆ پێشکەشکردنی بەرزترین پێوەرە نێودەوڵەتییەکان.',
+                    'why.c3.title': 'نرخی کێبەرکێ',
+                    'why.c3.desc': 'هاوبەشییە ڕاستەوخۆکان ڕێگەمان پێدەدەن نرخی تایبەت پێشکەش بکەین بەبێ کەمکردنەوەی کوالیتی.',
+                    'why.c4.title': 'وەڵامدانەوەی خێرا',
+                    'why.c4.desc': 'تیمەکەمان چالاک و وەڵامدەرەوەیە، دڵنیایی دەدات کە پرسەکانتان بە خێرایی چارەسەر دەکرێن.',
+                    'why.c5.title': 'گواستنەوەی جیهانی',
+                    'why.c5.desc': 'ئێمە لۆجیستیک لە سەرچاوەوە بۆ شوێنی گەیشتن بەڕێوە دەبەین، بۆ بازاڕەکانی سەرانسەری جیهان دەگەیەنین.',
+                    'why.c6.title': 'هاوبەشی درێژخایەن',
+                    'why.c6.desc': 'ئێمە وەبەرهێنان لە پەیوەندییەکاندا دەکەین، لەگەڵ کڕیار و دابینکەرەکانمان دەگەشین بۆ سەرکەوتنی هاوبەش.',
+
+                    'products.title': 'بەرهەمی تایبەت',
+                    'products.subtitle': 'تامێک لەو کوالیتیەی کە دەیبهین بۆ جیهان.',
+                    'products.badge': 'پلەی هەناردە',
+                    'products.name': 'کیوی ئێرانی تازە',
+                    'products.origin': 'سەرچاوە: مازەندەران، ئێران',
+                    'products.tag1': 'پلەی هەناردە',
+                    'products.tag2': 'کوالیتی پێشەنگ',
+                    'products.desc': 'کیوەکانی ئێمە کە لە باخەکانی مازەندەراندا گەشەیان پێدراوە، لە کاتی پێگەیشتنی زۆردا بە دەست هەڵدەگیرێن، بە وردی پاگەند دەکرێن، و دەگوازرێنەوە بۆ پاراستنی شیرینی سروشتی و ڕەنگی سەوزی زیندوویان.',
+                    'products.cta': 'داواکاری نرخ',
+
+                    'services.title': 'خزمەتگوزارییەکانمان',
+                    'services.subtitle': 'چارەسەری هەموو لایەن بۆ بازرگانی نێودەوڵەتی، گونجاو بۆ پێویستییەکانت.',
+                    'services.s1.title': 'دابینکردنی بەرهەم',
+                    'services.s1.desc': 'ئێمە بەرهەمە گونجاوەکان لە دابینکەرانی باوەڕپێکراوی ئێرانی دەدۆزینەوە کە لەگەڵ تایبەتمەندییەکانتدا بگونجێت.',
+                    'services.s2.title': 'بەڕێوەبردنی هەناردە',
+                    'services.s2.desc': 'بەڕێوەبردنی هەناردەی تەواو، لە بەڵگەنامەوە بۆ گەیاندن، دڵنیایی دەدات لە مامەڵەی بێ کێشە.',
+                    'services.s3.title': 'پشکنینی دابینکەر',
+                    'services.s3.desc': 'ئێمە بە توندی بەرهەمهێنەران پشکنین دەکەین بۆ دڵنیایی لە متمانەپێکردن، کوالیتی، و پەیڕەوی ئەخلاقی.',
+                    'services.s4.title': 'بازرگانی نێودەوڵەتی',
+                    'services.s4.desc': 'ڕێنمایی پسپۆڕانە لەسەر بازرگانی سنووربەر، گونجاندن، و ستراتیژییەکانی چوونە بازاڕ.',
+                    'services.s5.title': 'هەماھەنگی لۆجیستیک',
+                    'services.s5.desc': 'بەڕێوەبردنی لۆجیستیکی هەموو لایەن، لە کۆگاکردنەوە بۆ گەیاندنی کۆتایی لە سەرانسەری جیهان.',
+                    'services.s6.title': 'پشتیوانی بەڵگەنامە',
+                    'services.s6.desc': 'ئێمە هەموو کاغەزەکان بەڕێوە دەبەین، لەوانە گومرک، بڕوانامە، و بەڵگەنامەکانی گونجاندنی بازرگانی.',
+
+                    'markets.title': 'بازاڕە ئامانجدارەکان',
+                    'markets.subtitle': 'ئێمە نایابی ئێرانی بە کڕیارانی سەرانسەری ڕۆژهەڵاتی ناوەڕاست و دەرەوەی پەیوەند دەکەین.',
+                    'markets.iq': 'عێراق',
+                    'markets.om': 'عومان',
+                    'markets.ae': 'میرنشینەکان',
+                    'markets.qa': 'قەتەر',
+                    'markets.kw': 'کوێت',
+                    'markets.tr': 'تورکیا',
+
+                    'stats.suppliers': 'دابینکەری باوەڕپێکراو',
+                    'stats.shipments': 'گواستنەوەی سەرکەوتوو',
+                    'stats.products': 'بەرهەمە هەناردەکراوەکان',
+                    'stats.support': 'پشتیوانی کڕیار',
+
+                    'contact.title': 'پەیوەندی',
+                    'contact.subtitle': 'با گفتوگۆیەک دەستپێبکەین. ئێمە لێرەین بۆ وەڵامدانەوەی پرسیارەکانت و گەڕان بە دوای دەرفەتەکان.',
+                    'contact.infoTitle': 'پەیوەندی بکە',
+                    'contact.infoDesc': 'تیمەکەمان ئامادەیە یارمەتیت بدات لە هەر پرسێکدا. لە ڕێگەی هەر یەکێک لە کەناڵەکانی خوارەوە پەیوەندی بکە.',
+                    'contact.address1': 'تەنکابۆن',
+                    'contact.address2': 'مازەندەران',
+                    'contact.address3': 'ئێران',
+                    'contact.map': 'تەنکابۆن، مازەندەران، ئێران',
+                    'contact.formTitle': 'پەیامێک بنێرە',
+                    'contact.formName': 'ناوی تەواو',
+                    'contact.formCompany': 'کۆمپانیا',
+                    'contact.formCountry': 'وڵات',
+                    'contact.formEmail': 'ئیمەیڵ',
+                    'contact.formPhone': 'تەلەفۆن',
+                    'contact.formMessage': 'پەیام',
+                    'contact.formSubmit': 'داواکاری نرخ',
+
+                    'footer.tagline': 'کۆمپانیای بازرگانی و هەناردە — پەیوەندی کوالیتی ئێرانی بە جیهان.',
+                    'footer.quickLinks': 'بەستەرە خێراکان',
+                    'footer.connect': 'پەیوەندی',
+                    'footer.rights': 'هەموو مافەکان پارێزراون.',
+                }
+            };
+
+            // ============================================================
+            // 2. STATE
+            // ============================================================
+            let currentLang = localStorage.getItem('ramco-lang') || 'en';
+            const langNames = { en: 'English', fa: 'فارسی', ar: 'العربية', ku: 'کوردی' };
+            const langFlags = { en: '🇺🇸', fa: '🇮🇷', ar: '🇸🇦', ku: '🏴' };
+            const rtlLangs = ['fa', 'ar', 'ku'];
+
+            // ============================================================
+            // 3. DOM REFS
+            // ============================================================
+            const langToggle = document.getElementById('langToggle');
+            const langDropdown = document.getElementById('langDropdown');
+            const currentFlag = document.getElementById('currentFlag');
+            const currentLangLabel = document.getElementById('currentLangLabel');
+            const langButtons = langDropdown.querySelectorAll('button[data-lang]');
+            const htmlEl = document.documentElement;
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            const backTop = document.getElementById('backTop');
+            const header = document.getElementById('header');
+
+            // ============================================================
+            // 4. I18N ENGINE
+            // ============================================================
+            function setLang(lang) {
+                if (!translations[lang]) lang = 'en';
+                currentLang = lang;
+                localStorage.setItem('ramco-lang', lang);
+
+                // Update flag & label
+                currentFlag.textContent = langFlags[lang] || '🇺🇸';
+                currentLangLabel.textContent = langNames[lang] || 'English';
+
+                // Update active state in dropdown
+                langButtons.forEach(btn => {
+                    btn.classList.toggle('active-lang', btn.dataset.lang === lang);
                 });
-            } else if (entry.kind === 'directory') {
-                let hasContent = false;
-                for await (const _ of entry.values()) { hasContent = true; break; }
-                if (!hasContent) {
-                    emptyDirs.push({ path: fullPath, handle: entry });
+
+                // RTL / LTR
+                if (rtlLangs.includes(lang)) {
+                    htmlEl.setAttribute('dir', 'rtl');
+                    htmlEl.setAttribute('lang', lang);
                 } else {
-                    const sub = await scanDirRecursive(entry, fullPath);
-                    files.push(...sub.files);
-                    emptyDirs.push(...sub.emptyDirs);
+                    htmlEl.setAttribute('dir', 'ltr');
+                    htmlEl.setAttribute('lang', lang);
+                }
+
+                // Translate all elements with data-i18n
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    const text = translations[lang]?.[key];
+                    if (text !== undefined) {
+                        el.textContent = text;
+                    }
+                });
+
+                // Update placeholder texts
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    const text = translations[lang]?.[key];
+                    if (text !== undefined) {
+                        el.placeholder = text;
+                    }
+                });
+
+                // Close dropdown
+                closeDropdown();
+
+                // Re-trigger Intersection Observer for any re-layout
+                // (observer will handle it)
+            }
+
+            function closeDropdown() {
+                langDropdown.classList.remove('open');
+                langToggle.classList.remove('open');
+                langToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleDropdown() {
+                const isOpen = langDropdown.classList.contains('open');
+                if (isOpen) {
+                    closeDropdown();
+                } else {
+                    langDropdown.classList.add('open');
+                    langToggle.classList.add('open');
+                    langToggle.setAttribute('aria-expanded', 'true');
                 }
             }
-        }
-        return { files, emptyDirs };
-    }
 
-    // محاسبه هش
-    async function computeHash(handle) {
-        const file = await handle.getFile();
-        if (file.size === 0) return '0'.repeat(64);
-        const buffer = await file.arrayBuffer();
-        const hashBuf = await crypto.subtle.digest('SHA-256', buffer);
-        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
-    }
-
-    // پیدا کردن تکراری واقعی
-    async function findDuplicates(filesList) {
-        addLog('🔍 محاسبه هش برای تشخیص تکراری‌های واقعی...');
-        const sizeMap = new Map();
-        for (const f of filesList) {
-            if (!sizeMap.has(f.size)) sizeMap.set(f.size, []);
-            sizeMap.get(f.size).push(f);
-        }
-        const groups = [];
-        let cnt = 0;
-        for (const [size, group] of sizeMap.entries()) {
-            if (group.length < 2) continue;
-            const hashGroup = new Map();
-            for (const file of group) {
-                if (!file.hash) {
-                    file.hash = await computeHash(file.handle);
-                    cnt++;
-                    if (cnt % 15 === 0) addLog(`⚙️ هش شده: ${cnt} فایل`);
-                }
-                if (!hashGroup.has(file.hash)) hashGroup.set(file.hash, []);
-                hashGroup.get(file.hash).push(file);
-            }
-            for (const [h, arr] of hashGroup) {
-                if (arr.length > 1) groups.push(arr);
-            }
-        }
-        addLog(`✅ ${groups.length} گروه تکراری واقعی یافت شد`);
-        return groups;
-    }
-
-    // فایل‌های مشکوک (پسوندهای خطرناک + کلمات کلیدی)
-    function getSuspicious(files) {
-        const dangerous = ['.exe', '.scr', '.bat', '.cmd', '.vbs', '.ps1', '.jar', '.msi', '.com', '.dll', '.sh', '.app', '.hta', '.js', '.vbe'];
-        return files.filter(f => {
-            const ext = f.name.slice(f.name.lastIndexOf('.')).toLowerCase();
-            return dangerous.includes(ext) || f.name.includes('crack') || f.name.includes('keygen') || f.name.includes('patch');
-        });
-    }
-
-    function getLarge(files, limitMB = 100) {
-        const limit = limitMB * 1024 * 1024;
-        return files.filter(f => f.size > limit);
-    }
-
-    // ----- رندر تب با نمایش تصاویر -----
-    async function renderCurrentTab() {
-        const container = document.getElementById('resultsContainer');
-        if (!container) return;
-        // پاک کردن URLهای قبلی
-        objectURLs.forEach(url => URL.revokeObjectURL(url));
-        objectURLs = [];
-
-        if (activeTab === 'duplicates') {
-            if (!duplicateGroups.length) { container.innerHTML = '<div style="padding:1rem;">هیچ فایل تکراری واقعی یافت نشد</div>'; return; }
-            let html = '';
-            for (let g of duplicateGroups) {
-                html += `<div class="group-card"><div class="badge-risk" style="background:#fff0e0;">گروه تکراری (${formatSize(g[0].size)})</div>`;
-                for (let f of g) {
-                    html += `<div class="file-item">
-                                <div class="file-info">
-                                    ${f.isImage ? '<div style="width:36px;height:36px;background:#fef0e2;border-radius:8px;display:flex;align-items:center;justify-content:center;">🖼️</div>' : '<div style="width:36px;"></div>'}
-                                    <span class="file-path">📄 ${f.path}</span>
-                                    <span class="file-size">${formatSize(f.size)}</span>
-                                </div>
-                                <button class="delete-btn" data-path="${f.path}" data-idx="${getFileIndex(f)}">حذف</button>
-                             </div>`;
-                }
-                html += `</div>`;
-            }
-            container.innerHTML = html;
-            attachDeleteEvents();
-        } 
-        else if (activeTab === 'large') {
-            if (!largeFiles.length) { container.innerHTML = '<div style="padding:1rem;">فایل حجیم بالای 100MB یافت نشد</div>'; return; }
-            let html = `<div class="file-item" style="background:#fff9f0;"><span>فایل</span><span>حجم</span><span></span></div>`;
-            for (let f of largeFiles) {
-                html += `<div class="file-item">
-                            <div class="file-info">
-                                ${f.isImage ? '<div style="width:36px;">🖼️</div>' : '<div style="width:36px;"></div>'}
-                                <span class="file-path">🐘 ${f.path}</span>
-                                <span class="file-size">${formatSize(f.size)}</span>
-                            </div>
-                            <button class="delete-btn" data-idx="${getFileIndex(f)}">حذف</button>
-                         </div>`;
-            }
-            container.innerHTML = html;
-            attachDeleteEvents();
-        }
-        else if (activeTab === 'suspicious') {
-            if (!suspiciousFiles.length) { container.innerHTML = '<div style="padding:1rem;">فایل خطرناک (ویروسی) یافت نشد</div>'; return; }
-            let html = '';
-            for (let f of suspiciousFiles) {
-                html += `<div class="file-item">
-                            <div class="file-info">
-                                <span class="badge-risk">⚠️ خطرناک</span>
-                                <span class="file-path">${f.path}</span>
-                                <span class="file-size">${formatSize(f.size)}</span>
-                            </div>
-                            <button class="delete-btn" data-idx="${getFileIndex(f)}">حذف</button>
-                         </div>`;
-            }
-            container.innerHTML = html;
-            attachDeleteEvents();
-        }
-        else if (activeTab === 'emptyFolders') {
-            if (!emptyFolders.length) { container.innerHTML = '<div style="padding:1rem;">پوشه خالی وجود ندارد</div>'; return; }
-            let html = '';
-            emptyFolders.forEach((fol, idx) => {
-                html += `<div class="file-item">
-                            <span class="file-path">📁 ${fol.path}</span>
-                            <button class="delete-btn empty-folder-del" data-folder-idx="${idx}">حذف پوشه</button>
-                         </div>`;
+            // ============================================================
+            // 5. LANGUAGE UI
+            // ============================================================
+            langToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleDropdown();
             });
-            container.innerHTML = html;
-            document.querySelectorAll('.empty-folder-del').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    const idx = parseInt(btn.dataset.folderIdx);
-                    const folder = emptyFolders[idx];
-                    if (confirm(`پوشه خالی "${folder.path}" حذف شود؟`)) {
-                        try {
-                            await folder.handle.remove();
-                            addLog(`🗑️ پوشه خالی حذف: ${folder.path}`);
-                            emptyFolders.splice(idx,1);
-                            renderCurrentTab();
-                            updateStats();
-                        } catch(e) { addLog(`خطا: ${e.message}`); }
+
+            // Click outside to close
+            document.addEventListener('click', function(e) {
+                if (!langToggle.contains(e.target)) {
+                    closeDropdown();
+                }
+            });
+
+            // Keyboard support
+            langToggle.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleDropdown();
+                }
+            });
+
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const lang = this.dataset.lang;
+                    if (lang && lang !== currentLang) {
+                        setLang(lang);
+                    } else {
+                        closeDropdown();
                     }
                 });
             });
-        }
-        else if (activeTab === 'allFiles') {
-            if (!allFiles.length) { container.innerHTML = '<div style="padding:1rem;">فایلی یافت نشد</div>'; return; }
-            let html = `<div class="file-item" style="background:#fff9f2;"><span>پیش‌نمایش</span><span>مسیر</span><span>حجم</span><span></span></div>`;
-            for (let f of allFiles) {
-                let previewHtml = '';
-                if (f.isImage) {
-                    try {
-                        const fileBlob = await f.handle.getFile();
-                        const url = URL.createObjectURL(fileBlob);
-                        objectURLs.push(url);
-                        previewHtml = `<img src="${url}" class="file-preview" style="width:36px;height:36px;">`;
-                    } catch(e) { previewHtml = `<div style="width:36px;">🖼️</div>`; }
+
+            // ============================================================
+            // 6. MOBILE NAV
+            // ============================================================
+            hamburger.addEventListener('click', function() {
+                const isOpen = navLinks.classList.contains('open');
+                navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', !isOpen);
+            });
+
+            // Close mobile nav on link click
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // ============================================================
+            // 7. SCROLL EFFECTS
+            // ============================================================
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+                // Header shadow
+                if (scrollY > 20) {
+                    header.classList.add('scrolled');
                 } else {
-                    previewHtml = `<div style="width:36px; text-align:center;">📄</div>`;
+                    header.classList.remove('scrolled');
                 }
-                html += `<div class="file-item">
-                            <div class="file-info">
-                                ${previewHtml}
-                                <span class="file-path">${f.path}</span>
-                                <span class="file-size">${formatSize(f.size)}</span>
-                            </div>
-                            <button class="delete-btn" data-idx="${getFileIndex(f)}">حذف</button>
-                         </div>`;
+
+                // Back to top button
+                if (scrollY > 500) {
+                    backTop.classList.add('visible');
+                } else {
+                    backTop.classList.remove('visible');
+                }
+
+                lastScroll = scrollY;
+            });
+
+            backTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================================
+            // 8. INTERSECTION OBSERVER — FADE IN
+            // ============================================================
+            const fadeElements = document.querySelectorAll(
+                '.why-card, .service-card, .market-card, .stat-item, .about-grid, .featured-wrap, .contact-grid'
+            );
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                observer.observe(el);
+            });
+
+            // ============================================================
+            // 9. STATISTICS COUNTERS
+            // ============================================================
+            const statNumbers = document.querySelectorAll('.stat-item .number');
+            let countersStarted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersStarted) {
+                        countersStarted = true;
+                        statNumbers.forEach(el => {
+                            const target = parseInt(el.getAttribute('data-count'), 10);
+                            if (isNaN(target)) return;
+                            let current = 0;
+                            const increment = Math.ceil(target / 60);
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    el.textContent = target;
+                                    clearInterval(timer);
+                                } else {
+                                    el.textContent = current;
+                                }
+                            }, 20);
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            if (statNumbers.length) {
+                const statsSection = document.getElementById('stats');
+                if (statsSection) counterObserver.observe(statsSection);
             }
-            container.innerHTML = html;
-            attachDeleteEvents();
-        }
-    }
 
-    function getFileIndex(fileObj) {
-        return allFiles.findIndex(f => f.path === fileObj.path && f.size === fileObj.size);
-    }
+            // ============================================================
+            // 10. CONTACT FORM
+            // ============================================================
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
 
-    async function deleteFileByIndex(idx) {
-        if (idx < 0 || idx >= allFiles.length) return false;
-        const file = allFiles[idx];
-        try {
-            await file.handle.remove();
-            addLog(`✅ حذف شد: ${file.path}`);
-            allFiles.splice(idx, 1);
-            await reanalyzeAll();
-            updateStats();
-            renderCurrentTab();
-            return true;
-        } catch(e) {
-            addLog(`❌ خطا در حذف: ${e.message}`);
-            return false;
-        }
-    }
+                const name = document.getElementById('formName').value.trim();
+                const email = document.getElementById('formEmail').value.trim();
+                const message = document.getElementById('formMessage').value.trim();
 
-    function attachDeleteEvents() {
-        document.querySelectorAll('.delete-btn[data-idx]').forEach(btn => {
-            btn.removeEventListener('click', window._delHandler);
-            const handler = async () => {
-                const idx = parseInt(btn.dataset.idx);
-                if (!isNaN(idx)) await deleteFileByIndex(idx);
-            };
-            btn.addEventListener('click', handler);
-            window._delHandler = handler;
-        });
-    }
+                if (!name || !email || !message) {
+                    alert(currentLang === 'en' ? 'Please fill in all required fields.' :
+                        currentLang === 'fa' ? 'لطفاً تمام فیلدهای الزامی را پر کنید.' :
+                        currentLang === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة.' :
+                        'تکایە هەموو خانە پێویستەکان پڕبکەوە.');
+                    return;
+                }
 
-    async function reanalyzeAll() {
-        addLog('🔄 بازتحلیل داده‌ها...');
-        for (let f of allFiles) {
-            if (!f.hash && f.size > 0) f.hash = await computeHash(f.handle);
-        }
-        duplicateGroups = await findDuplicates(allFiles);
-        largeFiles = getLarge(allFiles);
-        suspiciousFiles = getSuspicious(allFiles);
-        if (currentDirHandle) {
-            const newScan = await scanDirRecursive(currentDirHandle, '');
-            emptyFolders = newScan.emptyDirs;
-        }
-    }
+                if (!email.includes('@') || !email.includes('.')) {
+                    alert(currentLang === 'en' ? 'Please enter a valid email address.' :
+                        currentLang === 'fa' ? 'لطفاً یک آدرس ایمیل معتبر وارد کنید.' :
+                        currentLang === 'ar' ? 'يرجى إدخال عنوان بريد إلكتروني صالح.' :
+                        'تکایە ناونیشانی ئیمەیڵێکی دروست بنووسە.');
+                    return;
+                }
 
-    function updateStats() {
-        totalSpan.innerText = allFiles.length;
-        dupSpan.innerText = duplicateGroups.length;
-        emptySpan.innerText = emptyFolders.length;
-        suspSpan.innerText = suspiciousFiles.length;
-        largeSpan.innerText = largeFiles.length;
-    }
+                // Simulate submission
+                const btn = contactForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+                btn.disabled = true;
 
-    // اسکن کامل با هندل
-    async function performScan(dirHandle) {
-        currentDirHandle = dirHandle;
-        addLog(`📁 اسکن پوشه: ${dirHandle.name}`);
-        const { files, emptyDirs } = await scanDirRecursive(dirHandle, '');
-        allFiles = files;
-        emptyFolders = emptyDirs;
-        addLog(`🔎 ${allFiles.length} فایل یافت شد. محاسبه هش...`);
-        for (let i=0; i<allFiles.length; i++) {
-            if (allFiles[i].size===0) allFiles[i].hash = '0'.repeat(64);
-            else {
-                if (i%40===0) addLog(`هش: ${i+1}/${allFiles.length}`);
-                allFiles[i].hash = await computeHash(allFiles[i].handle);
-            }
-        }
-        duplicateGroups = await findDuplicates(allFiles);
-        largeFiles = getLarge(allFiles);
-        suspiciousFiles = getSuspicious(allFiles);
-        updateStats();
-        renderCurrentTab();
-        addLog(`✅ اسکن تمام شد. ${duplicateGroups.length} گروه تکراری, ${emptyFolders.length} پوشه خالی.`);
-    }
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i> ' + (currentLang === 'en' ? 'Sent!' :
+                        currentLang === 'fa' ? 'ارسال شد!' :
+                        currentLang === 'ar' ? 'تم الإرسال!' :
+                        'نێردرا!');
+                    btn.style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
 
-    // دکمه‌های سریع
-    async function openFolderAndScan(startPathHint = '') {
-        try {
-            const opts = {};
-            if (startPathHint === 'desktop') opts.startIn = 'desktop';
-            else if (startPathHint === 'downloads') opts.startIn = 'downloads';
-            const dirHandle = await window.showDirectoryPicker(opts);
-            await performScan(dirHandle);
-        } catch (err) {
-            if (err.name !== 'AbortError') addLog(`خطا: ${err.message}`);
-            else addLog('انتخاب پوشه لغو شد.');
-        }
-    }
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                        contactForm.reset();
+                    }, 2500);
+                }, 1400);
+            });
 
-    document.getElementById('scanDesktopBtn').addEventListener('click', () => openFolderAndScan('desktop'));
-    document.getElementById('scanDownloadsBtn').addEventListener('click', () => openFolderAndScan('downloads'));
-    document.getElementById('scanCustomBtn').addEventListener('click', () => openFolderAndScan());
+            // ============================================================
+            // 11. SMOOTH ANCHOR SCROLLING (fallback)
+            // ============================================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const offsetTop = target.getBoundingClientRect().top + window.pageYOffset -
+                            parseInt(getComputedStyle(document.documentElement).getPropertyValue(
+                            '--header-h')) - 8;
+                        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                    }
+                });
+            });
 
-    document.getElementById('clearTempGuideBtn').addEventListener('click', () => {
-        alert('🧹 پاکسازی کش و فایل‌های موقت:\n\n1- در این ابزار می‌توانید پوشه Temp ویندوز را انتخاب کنید (C:\\Users\\YourUser\\AppData\\Local\\Temp)\n2- سپس در تب «همه فایل‌ها» فایل‌های اضافی را حذف کنید.\n3- برای پاکسازی کش مرورگر: Ctrl+Shift+Delete\n4- برای اجرای Disk Cleanup: Win+R -> cleanmgr');
-    });
+            // ============================================================
+            // 12. YEAR IN FOOTER
+            // ============================================================
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
 
-    document.getElementById('deleteAllEmptyFoldersBtn').addEventListener('click', async () => {
-        if (!emptyFolders.length) { alert('هیچ پوشه خالی نیست'); return; }
-        if(confirm(`${emptyFolders.length} پوشه خالی حذف شوند؟`)) {
-            for (let i=emptyFolders.length-1; i>=0; i--) {
-                try {
-                    await emptyFolders[i].handle.remove();
-                    addLog(`حذف پوشه خالی: ${emptyFolders[i].path}`);
-                    emptyFolders.splice(i,1);
-                } catch(e) { addLog(`خطا: ${e.message}`); }
-            }
-            renderCurrentTab();
-            updateStats();
-        }
-    });
+            // ============================================================
+            // 13. INIT
+            // ============================================================
+            setLang(currentLang);
 
-    document.getElementById('refreshStatsBtn').addEventListener('click', () => {
-        updateStats();
-        renderCurrentTab();
-    });
+            // Ensure any elements with data-i18n-placeholder get translated
+            // (we already call setLang which handles all data-i18n, but placeholders need special handling)
+            // We handle placeholders in setLang via data-i18n-placeholder attribute.
+            // Add those attributes in HTML where needed.
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                const text = translations[currentLang]?.[key];
+                if (text !== undefined) el.placeholder = text;
+            });
 
-    // تب ها
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeTab = btn.dataset.tab;
-            renderCurrentTab();
-        });
-    });
+            console.log('RAM CO — Trading & Export Company');
+            console.log('🌍 Languages: English · فارسی · العربية · کوردی');
+            console.log('✨ Built with care.');
+
+        })();
+    </script>
+
+
+
+<div id="happyDogOverlayBg" style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); display: none; justify-content: center; align-items: center; z-index: 999999; backdrop-filter: blur(2px);"><div id="happyDogOverlayBox" style="background: white; padding: 24px 32px; border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.3) 0px 8px 24px; font-size: 18px; max-width: 400px; text-align: center; color: rgb(51, 51, 51); font-family: sans-serif; transition: transform 0.3s, opacity 0.3s; transform: scale(0.95); opacity: 0;"></div></div>
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
 </script>
-</body>
-</html>
+</body><div style="position: absolute; left: 200px; top: 5301px; display: none; z-index: 2147483647; opacity: 1;"><div class="handCursor" style="height: 240px; width: 200px; background-image: url(&quot;chrome-extension://cdoblkdcnbcdlcfklmbmkapbekgfbijp/images/shadow_gray.png&quot;); background-size: 100% 100%; position: absolute; left: 0px; top: 0px; display: none; transform: scale(0.8);"><div style="display: block; position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; z-index: 2147483647; background-size: contain !important; background-repeat: no-repeat !important; background-position: center center !important;"></div><div style="position: absolute; top: 85px; left: 34px; height: 120px; width: 120px; background-size: 120px 120px; z-index: 2147483647; display: block;"></div><div style="position: absolute; top: 100px; left: 15px; height: 120px; width: 120px; background-size: 120px 120px; z-index: 2147483647; display: block;"></div><div class="petEatingFood" aria-hidden="true" style="background-image: url(&quot;chrome-extension://cdoblkdcnbcdlcfklmbmkapbekgfbijp/images/food-default.png&quot;);"></div><div style="height: 160px; width: 160px; position: absolute; top: 17px; left: -10px; background-size: 100% 100%; background-repeat: no-repeat; z-index: 2147483647; transform: translateX(0px) translateY(44px) rotate(30deg);"><div style="position: absolute; top: -16px; left: 20px; height: 120px; width: 120px; background-size: 120px 120px; background-repeat: no-repeat; z-index: 1; transform: rotate(15deg); display: block;"></div><div style="position: absolute; top: 16px; left: 20px; height: 120px; width: 120px; background-size: 120px 120px; background-repeat: no-repeat; z-index: 2; transform: rotate(15deg); display: block;"></div></div></div></div><div style="left: 200px; top: 5407.6px; display: none; position: absolute; height: 30px; width: 30px; border-radius: 15px; background-image: url(&quot;chrome-extension://cdoblkdcnbcdlcfklmbmkapbekgfbijp/images/ball.png&quot;); background-size: 30px 30px; z-index: 20000000; transform: scale(1); transform-origin: center center;"></div><div class="poopDiv" style="left: 450px; top: 5487.6px; display: none; position: absolute; height: 60px; width: 60px; background-image: url(&quot;chrome-extension://cdoblkdcnbcdlcfklmbmkapbekgfbijp/images/poop.png&quot;); background-size: 60px 60px; z-index: 2147483647; transform: scale(1); transform-origin: center center;"></div><div style="left: 410px; top: 5567.6px; width: 150px; text-align: center; display: none; position: absolute; z-index: 2147483647; font-weight: bold; color: rgb(177, 65, 255); font-size: 24px; padding: 4px 8px; border-radius: 10px; pointer-events: none; font-family: Tahoma; text-shadow: white -1px -1px 0px, white 1px -1px 0px, white -1px 1px 0px, white 1px 1px 0px, rgba(0, 0, 0, 0.5) 0px 0px 14px; transform: scale(1); transform-origin: left top;">Click to clean up after your pet</div><div class="petControlPanel" style="display: none; transform: scale(1); transform-origin: left top; top: 5337.6px;"><div class="hideControlBtn">Hide</div><div class="petControlBtn">Feed</div><div class="petControlBtn">Treat</div><div class="petControlBtn">Pet</div><div class="petControlBtn">Toy</div><div class="petControlToggleBG"><div class="petControlToggleSelected">Follow</div><div class="petControlToggleUnselected">Stay</div></div><div class="petControlToggleBG"><div class="petControlToggleSelected" style="width: 33.3333%;">L</div><div class="petControlToggleUnselected" style="width: 33.3333%;">M</div><div class="petControlToggleUnselected" style="width: 33.3333%;">S</div></div><div class="petDismissBtn">Go back home</div></div><div style="left: 0px; top: 0px; display: none; position: absolute; z-index: 2147483647; color: rgb(177, 65, 255); font-size: 24px; font-weight: bold; padding: 4px 8px; border-radius: 10px; pointer-events: none; font-family: Tahoma; text-shadow: white -1px -1px 0px, white 1px -1px 0px, white -1px 1px 0px, white 1px 1px 0px, rgba(0, 0, 0, 0.5) 0px 0px 14px;"></div><button type="button" class="petViewportDismiss" aria-label="Dismiss pet" style="display: none;"><img class="petViewportDismissHead" alt="" aria-hidden="true" style="width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; min-width: 22px !important; min-height: 22px !important; object-fit: contain !important; flex-shrink: 0 !important; box-sizing: border-box !important;"><span class="petViewportDismissLabel">Dismiss</span></button></html>

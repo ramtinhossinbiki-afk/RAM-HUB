@@ -316,8 +316,36 @@
             .price-box { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
         }
     </style>
+
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body>
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
 
 <div class="card-container">
     
@@ -453,5 +481,13 @@
     </footer>
 </div>
 
+
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
+</script>
 </body>
 </html>

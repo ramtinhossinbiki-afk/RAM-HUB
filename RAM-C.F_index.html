@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RAM C | RAMTIN CONVERT</title>
+    <title>RAM C | برش تصویر و ساخت عکس ۳×۴</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, 'Vazir', sans-serif;
+            font-family: 'Inter', 'Segoe UI', 'Vazir', system-ui, sans-serif;
         }
 
         body {
             background: #fffef7;
-            padding: 2rem 1.5rem;
+            padding: 2rem 1.2rem;
             color: #2d3e50;
         }
 
@@ -23,14 +23,14 @@
             border-radius: 1.75rem;
             box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(255,200,100,0.1);
             border: 1px solid #fff0d6;
-            padding: 1.8rem;
+            overflow: hidden;
         }
 
         .btn {
             background: #fffcf5;
             border: 1px solid #ffe2b5;
-            padding: 0.7rem 1.6rem;
-            border-radius: 2.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
             font-weight: 500;
             font-size: 0.85rem;
             cursor: pointer;
@@ -42,7 +42,7 @@
             background: #f9e0a0;
             border: none;
             color: #784a0e;
-            box-shadow: 0 2px 4px rgba(249, 200, 100, 0.2);
+            box-shadow: 0 2px 4px rgba(249,200,100,0.2);
         }
 
         .btn-primary:hover {
@@ -50,536 +50,763 @@
             transform: translateY(-1px);
         }
 
-        .btn-secondary {
-            background: #fffcf5;
-            border-color: #ffe2b5;
+        /* drop zone */
+        .drop-zone {
+            background: #fefcf7;
+            border: 2px dashed #ffe2bc;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1.5rem;
         }
-        .btn-secondary:hover {
-            background: #fff7ec;
+        .drop-zone.drag-over {
+            border-color: #e5a12e;
+            background: #fffaf0;
         }
 
-        h1 {
+        /* editor area */
+        .ic-editor { display: none; }
+        .ic-editor.active { display: block; }
+
+        .ic-stage {
+            background: #1e1e1e;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .ic-canvas-wrap {
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        .ic-canvas-wrap canvas {
+            display: block;
+            pointer-events: none;
+        }
+
+        .ic-crop {
+            position: absolute;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 9999px rgba(0,0,0,0.55);
+            cursor: move;
+            touch-action: none;
+        }
+        .ic-crop::before,
+        .ic-crop::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+        }
+        .ic-crop::before {
+            inset: 0 33.333%;
+            border-left: 1px solid rgba(255,255,255,0.28);
+            border-right: 1px solid rgba(255,255,255,0.28);
+        }
+        .ic-crop::after {
+            inset: 33.333% 0;
+            border-top: 1px solid rgba(255,255,255,0.28);
+            border-bottom: 1px solid rgba(255,255,255,0.28);
+        }
+
+        .ic-handle {
+            position: absolute;
+            width: 28px; height: 28px;
+            background: transparent;
+            z-index: 11;
+            touch-action: none;
+        }
+        .ic-handle::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        .ic-handle.nw { top: -14px; left: -14px; cursor: nw-resize; }
+        .ic-handle.ne { top: -14px; right: -14px; cursor: ne-resize; }
+        .ic-handle.sw { bottom: -14px; left: -14px; cursor: sw-resize; }
+        .ic-handle.se { bottom: -14px; right: -14px; cursor: se-resize; }
+        .ic-handle.n  { top: -14px; left: 50%; margin-left: -14px; cursor: n-resize; }
+        .ic-handle.s  { bottom: -14px; left: 50%; margin-left: -14px; cursor: s-resize; }
+        .ic-handle.e  { right: -14px; top: 50%; margin-top: -14px; cursor: e-resize; }
+        .ic-handle.w  { left: -14px; top: 50%; margin-top: -14px; cursor: w-resize; }
+
+        .ic-size-badge {
+            position: absolute;
+            top: 8px; left: 8px;
+            background: rgba(0,0,0,0.72);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            pointer-events: none;
             font-weight: 700;
-            color: #c8821f;
-            letter-spacing: -0.3px;
+            direction: ltr;
         }
 
+        .ic-chips {
+            display: flex;
+            justify-content: safe center;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.25rem 0 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .ic-chip {
+            flex-shrink: 0;
+            padding: 0.55rem 0.95rem;
+            border: 2px solid #ffe2bc;
+            background: #fefcf7;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: #b97f2e;
+            white-space: nowrap;
+        }
+        .ic-chip.active {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+
+        .ic-panel {
+            background: #fefcf7;
+            border: 2px solid #fff0df;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .ic-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+        .ic-row > label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #b97f2e;
+            flex-shrink: 0;
+            min-width: 70px;
+        }
+        .ic-num-pair {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .ic-num {
+            flex: 1;
+            padding: 0.6rem 0.5rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.4rem;
+            background: #ffffff;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            direction: ltr;
+        }
+        .ic-num:focus {
+            outline: none;
+            border-color: #e5a12e;
+        }
+        .ic-unit-toggle {
+            display: flex;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.4rem;
+            overflow: hidden;
+        }
+        .ic-unit-toggle button {
+            padding: 0.55rem 0.6rem;
+            background: #ffffff;
+            border: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+        .ic-unit-toggle button.active {
+            background: #f9e0a0;
+            color: #784a0e;
+        }
+        .ic-fmts {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .ic-fmts button {
+            flex: 1;
+            padding: 0.6rem 0.5rem;
+            border: 2px solid #ffe2bc;
+            background: #ffffff;
+            border-radius: 0.4rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b97f2e;
+        }
+        .ic-fmts button.active {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+        .ic-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .ic-btn {
+            flex: 1;
+            padding: 0.9rem 1rem;
+            border: 2px solid #ffe2bc;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: #ffffff;
+            color: #b97f2e;
+        }
+        .ic-btn-primary {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
+        }
+        .ic-info {
+            font-size: 0.75rem;
+            color: #bfae95;
+            text-align: center;
+            margin-top: 0.85rem;
+        }
         footer {
             text-align: center;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             font-size: 0.7rem;
             color: #bfae95;
             border-top: 1px solid #fff0e2;
             padding-top: 1rem;
         }
-
-        .drop-zone {
-            border: 3px dashed #ffe2bc;
-            border-radius: 1rem;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #fefcf7;
-            margin-bottom: 1.5rem;
+        h1 {
+            font-weight: 700;
+            color: #c8821f;
         }
-        .drop-zone.drag-over {
-            border-color: #f9e0a0;
-            background: rgba(249, 224, 160, 0.08);
-        }
-        .upload-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 0.8rem;
-            color: #e5a12e;
-        }
-        .upload-text {
-            font-weight: 600;
-            font-size: 1rem;
-            color: #b97f2e;
-        }
-        .upload-hint {
-            font-size: 0.75rem;
-            color: #9e7b55;
-        }
-
-        .file-info {
-            background: #fefcf7;
-            border: 1px solid #ffe2bc;
-            border-radius: 1rem;
-            padding: 0.8rem;
-            margin-bottom: 1.5rem;
-            font-size: 0.8rem;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: #a0763a;
-        }
-        select, input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 2px solid #ffe2bc;
-            border-radius: 1rem;
-            background: #ffffff;
-            font-size: 0.9rem;
-            color: #2d3e50;
-            font-family: inherit;
-        }
-        .row-2cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        .notification {
-            background: #fefcf7;
-            border: 1px solid #ffe2bc;
-            border-radius: 0.75rem;
-            padding: 0.6rem 1rem;
-            margin-top: 1rem;
-            font-size: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .notification.error {
-            border-right: 3px solid #ef4444;
-        }
-        .notification.success {
-            border-right: 3px solid #22c55e;
+        @media (max-width: 640px) {
+            .ic-row > label { min-width: 100%; margin-bottom: 0.2rem; }
+            .ic-num-pair { min-width: 0; }
+            .ic-fmts { width: 100%; }
         }
     </style>
-</head>
-<body>
 
-<div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.5rem;">
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style id="ramhub-github-link-style">.ramhub-tools{display:flex;align-items:center;gap:10px}.ramhub-github-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ramhub-border,rgba(120,120,120,.2));border-radius:12px;color:var(--ramhub-text,#222);text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease}.ramhub-github-link:hover{transform:translateY(-2px);background:var(--ramhub-accent,#f2b84b);color:#181717}</style>
+</head>
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><a class="ramhub-github-link" href="https://ramtinhossinbiki-afk.github.io/RAM-C.P/" target="_blank" rel="noopener noreferrer" aria-label="صفحه این ابزار در RAM HUB" title="صفحه این ابزار"><svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg></a><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
+<div class="card" style="padding: 1.8rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
         <div>
-            <h1>RAM C.F</h1>
-            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN CONVERT FILES · تبدیل فرمت فایل‌ها</span>
+            <h1>RAM C.P</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN CUT THE PICTURE · برش و تغییر اندازه تصویر</span>
         </div>
         <div>
-            <a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+            <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background:#f5f0e8;"><svg class="ram-github-icon" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)"/></svg> گیت‌هاب</button>
             </a>
         </div>
     </div>
 
     <!-- ناحیه آپلود -->
-    <div class="drop-zone" id="uploadArea">
-        <input type="file" id="fileInput" hidden>
-        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"></path>
+    <div id="dropZone" class="drop-zone">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e5a12e" stroke-width="1.5" style="margin:0 auto 1rem;">
+            <path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
         </svg>
-        <div class="upload-text">کلیک کنید یا فایل را اینجا رها کنید</div>
-        <div class="upload-hint">هر نوع فایلی (تصویر، متن، کد، ویدئو، ...)</div>
+        <p class="font-bold mb-1">برای انتخاب بزنید یا تصویر را اینجا بکشید</p>
+        <p class="text-sm mb-1" style="color:#b97f2e;">JPG، PNG، WebP، GIF — حداکثر ۳۰ مگابایت</p>
+        <input type="file" id="fileInput" accept="image/*" hidden>
     </div>
 
-    <!-- اطلاعات فایل انتخاب شده -->
-    <div id="fileInfoArea" class="file-info" style="display: none;">
-        <span>📄 <span id="fileName"></span></span>
-        <span>💾 <span id="fileSize"></span></span>
-        <span>🏷️ <span id="fileType"></span></span>
-    </div>
-
-    <!-- فرمت‌ها -->
-    <div class="row-2cols">
-        <div class="form-group">
-            <label>فرمت مبدأ (فایل اصلی)</label>
-            <select id="sourceFormat">
-                <option value="auto">🔍 تشخیص خودکار</option>
-                <optgroup label="تصاویر">
-                    <option value="png">PNG</option>
-                    <option value="jpg">JPEG/JPG</option>
-                    <option value="webp">WebP</option>
-                </optgroup>
-                <optgroup label="متون و کدها">
-                    <option value="txt">متن ساده (TXT)</option>
-                    <option value="html">HTML</option>
-                    <option value="css">CSS</option>
-                    <option value="js">JavaScript</option>
-                    <option value="json">JSON</option>
-                    <option value="csv">CSV</option>
-                    <option value="xml">XML</option>
-                    <option value="md">Markdown</option>
-                </optgroup>
-                <optgroup label="سایر">
-                    <option value="video">ویدئو (MP4, AVI, ...)</option>
-                    <option value="audio">صدا (MP3, WAV, ...)</option>
-                    <option value="binary">باینری (هر فایل)</option>
-                </optgroup>
-            </select>
+    <!-- ویرایشگر (پس از بارگذاری) -->
+    <div id="editor" class="ic-editor">
+        <div class="ic-stage" id="stage">
+            <div class="ic-canvas-wrap" id="canvasWrap">
+                <canvas id="canvas"></canvas>
+                <div id="cropBox" class="ic-crop">
+                    <div class="ic-size-badge" id="sizeBadge">0×0</div>
+                    <div class="ic-handle nw" data-h="nw"></div>
+                    <div class="ic-handle ne" data-h="ne"></div>
+                    <div class="ic-handle sw" data-h="sw"></div>
+                    <div class="ic-handle se" data-h="se"></div>
+                    <div class="ic-handle n" data-h="n"></div>
+                    <div class="ic-handle s" data-h="s"></div>
+                    <div class="ic-handle e" data-h="e"></div>
+                    <div class="ic-handle w" data-h="w"></div>
+                </div>
+            </div>
         </div>
-        <div class="form-group">
-            <label>فرمت مقصد (خروجی)</label>
-            <select id="targetFormat">
-                <optgroup label="تصاویر">
-                    <option value="png">PNG</option>
-                    <option value="jpg">JPEG/JPG</option>
-                    <option value="webp">WebP</option>
-                </optgroup>
-                <optgroup label="متون و کدها">
-                    <option value="txt">متن ساده (TXT)</option>
-                    <option value="html">HTML</option>
-                    <option value="css">CSS</option>
-                    <option value="js">JavaScript</option>
-                    <option value="json">JSON</option>
-                    <option value="csv">CSV</option>
-                    <option value="xml">XML</option>
-                    <option value="md">Markdown</option>
-                </optgroup>
-                <optgroup label="سایر">
-                    <option value="same">همان فرمت (بدون تغییر محتوا)</option>
-                </optgroup>
-            </select>
+        <div class="ic-chips" id="chips">
+            <button class="ic-chip active" data-aspect="free">آزاد</button>
+            <button class="ic-chip" data-aspect="1:1">۱:۱</button>
+            <button class="ic-chip" data-aspect="4:5">۴:۵</button>
+            <button class="ic-chip" data-aspect="16:9">۱۶:۹</button>
+            <button class="ic-chip" data-aspect="9:16">۹:۱۶</button>
+            <button class="ic-chip" data-preset-aspect="3:4" data-preset-w="300" data-preset-h="400">۳×۴ (پاسپورت)</button>
+            <button class="ic-chip" data-preset-aspect="2:3" data-preset-w="400" data-preset-h="600">۴×۶ (چاپ)</button>
         </div>
+        <div class="ic-panel">
+            <div class="ic-row">
+                <label>خروجی:</label>
+                <div class="ic-num-pair">
+                    <input type="number" id="outW" class="ic-num" min="1" inputmode="numeric">
+                    <span class="ic-x-sep" style="color:#b97f2e;">×</span>
+                    <input type="number" id="outH" class="ic-num" min="1" inputmode="numeric">
+                </div>
+                <div class="ic-unit-toggle" id="unitToggle">
+                    <button data-unit="px" class="active">px</button>
+                    <button data-unit="%">%</button>
+                </div>
+            </div>
+            <div class="ic-row">
+                <label>فرمت:</label>
+                <div class="ic-fmts" id="fmts">
+                    <button data-fmt="png" class="active">PNG</button>
+                    <button data-fmt="jpeg">JPEG</button>
+                    <button data-fmt="webp">WebP</button>
+                </div>
+            </div>
+        </div>
+        <div class="ic-actions">
+            <button id="newBtn" class="ic-btn">↺ تصویر جدید</button>
+            <button id="downloadBtn" class="ic-btn ic-btn-primary">↓ دانلود</button>
+        </div>
+        <p class="ic-info">🔒 پردازش در مرورگر شما — هیچ فایلی به سرور ارسال نمی‌شود</p>
     </div>
-
-    <div style="display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 0;">
-        <button id="convertBtn" class="btn btn-primary">🔄 تبدیل و دانلود</button>
-        <button id="resetBtn" class="btn btn-secondary">🗑️ پاک کردن فایل</button>
-    </div>
-
-    <div id="notificationArea"></div>
-
-    <footer>
-        🔒 کاملاً محلی · فایل‌ها هرگز به سرور ارسال نمی‌شوند · تبدیل تصاویر واقعی و تبدیل‌های متنی پیشرفته · برای ویدئو/صدا فقط تغییر پسوند (تبدیل واقعی نیاز به سرور دارد)
-    </footer>
+    <footer>برش و تغییر اندازه کاملاً محلی · پشتیبانی از استاندارد ۳×۴ پاسپورت و ۴×۶ چاپ · خروجی با کیفیت اصلی</footer>
 </div>
 
 <script>
-    (function() {
-        // ---------- عناصر DOM ----------
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const fileInfoArea = document.getElementById('fileInfoArea');
-        const fileNameSpan = document.getElementById('fileName');
-        const fileSizeSpan = document.getElementById('fileSize');
-        const fileTypeSpan = document.getElementById('fileType');
-        const sourceFormatSelect = document.getElementById('sourceFormat');
-        const targetFormatSelect = document.getElementById('targetFormat');
-        const convertBtn = document.getElementById('convertBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const notificationDiv = document.getElementById('notificationArea');
+(function(){
+    // ---- DOM elements ----
+    const dropZone   = document.getElementById('dropZone');
+    const fileInput  = document.getElementById('fileInput');
+    const editor     = document.getElementById('editor');
+    const stage      = document.getElementById('stage');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const canvas     = document.getElementById('canvas');
+    const ctx        = canvas.getContext('2d');
+    const cropBox    = document.getElementById('cropBox');
+    const sizeBadge  = document.getElementById('sizeBadge');
+    const outW       = document.getElementById('outW');
+    const outH       = document.getElementById('outH');
+    const chips      = document.getElementById('chips');
+    const fmts       = document.getElementById('fmts');
+    const newBtn     = document.getElementById('newBtn');
+    const downloadBtn= document.getElementById('downloadBtn');
+    const unitToggle = document.getElementById('unitToggle');
 
-        let selectedFile = null;       // فایل اصلی
-        let selectedFileData = null;   // dataURL یا متن فایل
+    let img = null;               // HTMLImageElement
+    let fileName = 'image';
+    let crop = { x: 0, y: 0, w: 0, h: 0 };   // در مختصات تصویر اصلی (پیکسل)
+    let scale = 1;                // نسبت نمایش (canvas px / تصویر اصلی px)
+    let aspect = null;            // نسبت ابعاد قفل شده
+    let format = 'png';
+    let outputManuallySet = false;
+    let unit = 'px';              // 'px' یا '%'
 
-        // نمایش پیام
-        function showMessage(msg, isError = false) {
-            const notif = document.createElement('div');
-            notif.className = `notification ${isError ? 'error' : 'success'}`;
-            notif.innerHTML = `<span>${isError ? '⚠️' : '✅'}</span> <span style="flex:1;">${msg}</span> <button style="background:none;border:none;cursor:pointer;">✖</button>`;
-            notif.querySelector('button').addEventListener('click', () => notif.remove());
-            notificationDiv.appendChild(notif);
-            setTimeout(() => notif.remove(), 4000);
+    const MAX_DIM = 12000;
+    const MIN_DIM = 10;
+
+    // ---- آپلود و راه‌اندازی ----
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        if (e.dataTransfer.files[0]) loadImage(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) loadImage(e.target.files[0]);
+    });
+
+    function loadImage(file) {
+        if (!file.type.startsWith('image/')) {
+            alert('لطفاً یک فایل تصویری انتخاب کنید');
+            return;
         }
-
-        // فرمت فایل از نام
-        function getExtension(filename) {
-            return filename.slice((filename.lastIndexOf(".") - 1 >>> 0) + 2).toLowerCase();
+        if (file.size > 30 * 1024 * 1024) {
+            alert('حجم فایل نباید بیش از ۳۰ مگابایت باشد');
+            return;
         }
-
-        // خواندن فایل به عنوان داده مناسب (تصویر: dataURL، متن: text، باینری: ArrayBuffer)
-        async function readFileAsAppropriate(file, formatHint) {
-            return new Promise((resolve, reject) => {
-                if (formatHint === 'auto') {
-                    // بر اساس نوع MIME تصمیم بگیریم
-                    if (file.type.startsWith('image/')) {
-                        const reader = new FileReader();
-                        reader.onload = e => resolve({ type: 'image', data: e.target.result });
-                        reader.onerror = reject;
-                        reader.readAsDataURL(file);
-                    } else if (file.type.startsWith('text/') || file.name.match(/\.(txt|html|css|js|json|csv|xml|md)$/i)) {
-                        const reader = new FileReader();
-                        reader.onload = e => resolve({ type: 'text', data: e.target.result });
-                        reader.onerror = reject;
-                        reader.readAsText(file);
-                    } else {
-                        const reader = new FileReader();
-                        reader.onload = e => resolve({ type: 'binary', data: e.target.result });
-                        reader.onerror = reject;
-                        reader.readAsArrayBuffer(file);
-                    }
-                } else if (formatHint === 'image') {
-                    const reader = new FileReader();
-                    reader.onload = e => resolve({ type: 'image', data: e.target.result });
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
-                } else if (formatHint === 'text') {
-                    const reader = new FileReader();
-                    reader.onload = e => resolve({ type: 'text', data: e.target.result });
-                    reader.onerror = reject;
-                    reader.readAsText(file);
-                } else {
-                    // باینری
-                    const reader = new FileReader();
-                    reader.onload = e => resolve({ type: 'binary', data: e.target.result });
-                    reader.onerror = reject;
-                    reader.readAsArrayBuffer(file);
+        fileName = file.name.replace(/\.[^/.]+$/, '');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const i = new Image();
+            i.onload = () => {
+                if (i.width < MIN_DIM || i.height < MIN_DIM) {
+                    alert('تصویر خیلی کوچک است');
+                    return;
                 }
-            });
+                if (i.width > MAX_DIM || i.height > MAX_DIM) {
+                    alert(`ابعاد تصویر از ${MAX_DIM} پیکسل بیشتر است`);
+                    return;
+                }
+                img = i;
+                initEditor();
+            };
+            i.onerror = () => alert('بارگذاری تصویر ممکن نشد');
+            i.src = e.target.result;
+        };
+        reader.onerror = () => alert('خطا در خواندن فایل');
+        reader.readAsDataURL(file);
+    }
+
+    function initEditor() {
+        dropZone.style.display = 'none';
+        editor.classList.add('active');
+        outputManuallySet = false;
+        aspect = null;
+        // فعال کردن تراشه آزاد
+        chips.querySelectorAll('.ic-chip').forEach(c => c.classList.toggle('active', c.dataset.aspect === 'free'));
+        fitCanvas();
+        // کراپ اولیه = کل تصویر
+        crop = { x: 0, y: 0, w: img.width, h: img.height };
+        layoutCropBox();
+    }
+
+    // تنظیم اندازه canvas متناسب با stage
+    function fitCanvas() {
+        const availW = stage.clientWidth - 16;
+        const availH = Math.min(window.innerHeight * 0.6, 700);
+        const maxW = Math.max(200, availW);
+        const maxH = Math.max(200, availH);
+        let dw = img.width, dh = img.height;
+        const ar = dw / dh;
+        if (dw > maxW) { dw = maxW; dh = dw / ar; }
+        if (dh > maxH) { dh = maxH; dw = dh * ar; }
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width  = Math.round(dw * dpr);
+        canvas.height = Math.round(dh * dpr);
+        canvas.style.width  = dw + 'px';
+        canvas.style.height = dh + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, dw, dh);
+        scale = dw / img.width;
+    }
+
+    // به‌روزرسانی موقعیت و ابعاد جعبه برش بر اساس scale
+    function layoutCropBox() {
+        cropBox.style.left   = (crop.x * scale) + 'px';
+        cropBox.style.top    = (crop.y * scale) + 'px';
+        cropBox.style.width  = (crop.w * scale) + 'px';
+        cropBox.style.height = (crop.h * scale) + 'px';
+        sizeBadge.textContent = `${Math.round(crop.w)} × ${Math.round(crop.h)}`;
+        if (!outputManuallySet) {
+            if (unit === '%') {
+                outW.value = 100;
+                outH.value = 100;
+            } else {
+                outW.value = Math.round(crop.w);
+                outH.value = Math.round(crop.h);
+            }
+        } else if (unit === 'px') {
+            const ar = crop.w / crop.h;
+            const w = parseInt(outW.value) || Math.round(crop.w);
+            outH.value = Math.round(w / ar);
+        }
+    }
+
+    // ریسایز ویندوز
+    let resizeTO = null;
+    window.addEventListener('resize', () => {
+        if (!img) return;
+        clearTimeout(resizeTO);
+        resizeTO = setTimeout(() => { fitCanvas(); layoutCropBox(); }, 80);
+    });
+
+    // ---- مدیریت حرکت و کشیدن (pointer events) ----
+    let drag = null;
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    cropBox.addEventListener('pointerdown', (e) => {
+        if (drag) return;
+        e.preventDefault();
+        const handle = e.target.dataset && e.target.dataset.h;
+        drag = {
+            type: handle || 'move',
+            startX: e.clientX,
+            startY: e.clientY,
+            startCrop: { ...crop },
+            pointerId: e.pointerId
+        };
+        try { cropBox.setPointerCapture(e.pointerId); } catch(_) {}
+    });
+
+    cropBox.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.pointerId) return;
+        e.preventDefault();
+        const dx = (e.clientX - drag.startX) / scale;
+        const dy = (e.clientY - drag.startY) / scale;
+        if (drag.type === 'move') doMove(dx, dy);
+        else doResize(dx, dy);
+        layoutCropBox();
+    });
+
+    function endDrag(e) {
+        if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+        drag = null;
+        try { cropBox.releasePointerCapture(e.pointerId); } catch(_) {}
+    }
+    cropBox.addEventListener('pointerup', endDrag);
+    cropBox.addEventListener('pointercancel', endDrag);
+
+    function doMove(dx, dy) {
+        const s = drag.startCrop;
+        crop.x = clamp(s.x + dx, 0, img.width  - s.w);
+        crop.y = clamp(s.y + dy, 0, img.height - s.h);
+    }
+
+    function doResize(dx, dy) {
+        const s = drag.startCrop;
+        const tt = drag.type;
+        let { x, y, w, h } = s;
+        const minS = MIN_DIM;
+
+        if (tt.includes('e')) w = clamp(s.w + dx, minS, img.width - s.x);
+        if (tt.includes('w')) {
+            let newX = s.x + dx;
+            let newW = s.w - dx;
+            if (newX < 0) { newW = s.x + s.w; newX = 0; }
+            if (newW < minS) { newX = s.x + s.w - minS; newW = minS; }
+            x = newX; w = newW;
+        }
+        if (tt.includes('s')) h = clamp(s.h + dy, minS, img.height - s.y);
+        if (tt.includes('n')) {
+            let newY = s.y + dy;
+            let newH = s.h - dy;
+            if (newY < 0) { newH = s.y + s.h; newY = 0; }
+            if (newH < minS) { newY = s.y + s.h - minS; newH = minS; }
+            y = newY; h = newH;
         }
 
-        // ذخیره فایل (دانلود)
-        function downloadFile(content, filename, mimeType) {
-            let blob;
-            if (content instanceof ArrayBuffer) {
-                blob = new Blob([content], { type: mimeType });
-            } else if (typeof content === 'string') {
-                blob = new Blob([content], { type: mimeType });
+        if (aspect) {
+            const isCorner = tt.length === 2;
+            const isEdgeNS = tt === 'n' || tt === 's';
+            const driveByW = isCorner ? Math.abs(dx) >= Math.abs(dy) : !isEdgeNS;
+            if (driveByW) {
+                h = w / aspect;
+                if (tt.includes('n')) y = s.y + s.h - h;
+                if (!isCorner) { const cy = s.y + s.h / 2; y = cy - h / 2; }
             } else {
-                // احتمالا dataURL باشد
-                const link = document.createElement('a');
-                link.href = content;
-                link.download = filename;
-                link.click();
-                return;
+                w = h * aspect;
+                if (tt.includes('w')) x = s.x + s.w - w;
+                if (!isCorner) { const cx = s.x + s.w / 2; x = cx - w / 2; }
             }
+            // محدودیت به تصویر
+            if (x < 0) { w += x; h = w / aspect; if (tt.includes('n')) y = s.y + s.h - h; x = 0; }
+            if (y < 0) { h += y; w = h * aspect; if (tt.includes('w')) x = s.x + s.w - w; y = 0; }
+            if (x + w > img.width)  { w = img.width  - x; h = w / aspect; if (tt.includes('n')) y = s.y + s.h - h; }
+            if (y + h > img.height) { h = img.height - y; w = h * aspect; if (tt.includes('w')) x = s.x + s.w - w; }
+            if (w < minS) { w = minS; h = w / aspect; }
+            if (h < minS) { h = minS; w = h * aspect; }
+        }
+        crop.x = x; crop.y = y; crop.w = w; crop.h = h;
+    }
+
+    // ---- نسبت‌های از پیش تعیین شده ----
+    function applyAspect(a) {
+        if (a === 'free') {
+            aspect = null;
+            return;
+        }
+        const [aw, ah] = a.split(':').map(Number);
+        aspect = aw / ah;
+        let nw = crop.w;
+        let nh = nw / aspect;
+        if (nh > img.height) { nh = img.height; nw = nh * aspect; }
+        if (nw > img.width)  { nw = img.width;  nh = nw / aspect; }
+        const cx = crop.x + crop.w / 2;
+        const cy = crop.y + crop.h / 2;
+        crop.x = clamp(cx - nw / 2, 0, img.width  - nw);
+        crop.y = clamp(cy - nh / 2, 0, img.height - nh);
+        crop.w = nw; crop.h = nh;
+    }
+
+    chips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.ic-chip');
+        if (!chip || !img) return;
+        chips.querySelectorAll('.ic-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        if (chip.dataset.presetAspect) {
+            const a = chip.dataset.presetAspect;
+            const w = parseInt(chip.dataset.presetW);
+            const h = parseInt(chip.dataset.presetH);
+            applyAspect(a);
+            if (unit !== 'px') {
+                unit = 'px';
+                unitToggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.unit === 'px'));
+            }
+            outputManuallySet = true;
+            outW.value = w;
+            outH.value = h;
+            layoutCropBox();
+            outW.value = w;
+            outH.value = h;
+            return;
+        }
+        applyAspect(chip.dataset.aspect);
+        layoutCropBox();
+    });
+
+    // ---- همگام‌سازی ابعاد خروجی ----
+    function syncOutput(driver) {
+        if (!img) return;
+        outputManuallySet = true;
+        if (unit === '%') {
+            const v = clamp(parseInt((driver === 'w' ? outW : outH).value) || 1, 1, 1000);
+            outW.value = v;
+            outH.value = v;
+            return;
+        }
+        const ar = crop.w / crop.h;
+        if (driver === 'w') {
+            const v = clamp(parseInt(outW.value) || 1, 1, MAX_DIM);
+            outW.value = v;
+            outH.value = Math.max(1, Math.round(v / ar));
+        } else {
+            const v = clamp(parseInt(outH.value) || 1, 1, MAX_DIM);
+            outH.value = v;
+            outW.value = Math.max(1, Math.round(v * ar));
+        }
+    }
+    outW.addEventListener('input', () => syncOutput('w'));
+    outH.addEventListener('input', () => syncOutput('h'));
+
+    // ---- فرمت خروجی ----
+    fmts.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-fmt]');
+        if (!btn) return;
+        fmts.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        format = btn.dataset.fmt;
+    });
+
+    // ---- واحد px / % ----
+    unitToggle.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-unit]');
+        if (!btn || !img) return;
+        const newUnit = btn.dataset.unit;
+        if (newUnit === unit) return;
+        unitToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (newUnit === '%') {
+            const curW = parseInt(outW.value) || Math.round(crop.w);
+            const pct = clamp(Math.round((curW / crop.w) * 100), 1, 1000);
+            outW.value = pct;
+            outH.value = pct;
+        } else {
+            const pct = (parseInt(outW.value) || 100) / 100;
+            outW.value = clamp(Math.round(crop.w * pct), 1, MAX_DIM);
+            outH.value = clamp(Math.round(crop.h * pct), 1, MAX_DIM);
+        }
+        unit = newUnit;
+    });
+
+    // ---- دانلود ----
+    downloadBtn.addEventListener('click', () => {
+        if (!img) return;
+        let tw, th;
+        if (unit === '%') {
+            const pct = clamp(parseInt(outW.value) || 100, 1, 1000) / 100;
+            tw = clamp(Math.round(crop.w * pct), 1, MAX_DIM);
+            th = clamp(Math.round(crop.h * pct), 1, MAX_DIM);
+        } else {
+            tw = clamp(parseInt(outW.value) || Math.round(crop.w), 1, MAX_DIM);
+            th = clamp(parseInt(outH.value) || Math.round(crop.h), 1, MAX_DIM);
+        }
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = tw; outCanvas.height = th;
+        const octx = outCanvas.getContext('2d');
+        octx.imageSmoothingQuality = 'high';
+        octx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, tw, th);
+        const mime = format === 'jpeg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
+        const ext  = format === 'jpeg' ? 'jpg' : format;
+        const q    = format === 'png' ? undefined : 0.92;
+        outCanvas.toBlob((blob) => {
+            if (!blob) { alert('خروجی تصویر ممکن نشد'); return; }
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = filename;
+            a.download = `${fileName}-edited.${ext}`;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(url);
-        }
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }, mime, q);
+    });
 
-        // تبدیل اصلی
-        async function performConversion() {
-            if (!selectedFile) {
-                showMessage('لطفاً ابتدا یک فایل انتخاب کنید.', true);
-                return;
-            }
-            const sourceFmt = sourceFormatSelect.value;
-            const targetFmt = targetFormatSelect.value;
-            if (sourceFmt !== 'auto' && targetFmt === 'same') {
-                showMessage('فرمت مقصد نمی‌تواند "همان فرمت" باشد. لطفاً یک فرمت واقعی انتخاب کنید.', true);
-                return;
-            }
+    // ---- تصویر جدید ----
+    newBtn.addEventListener('click', () => {
+        img = null;
+        dropZone.style.display = '';
+        editor.classList.remove('active');
+        fileInput.value = '';
+        aspect = null;
+        outputManuallySet = false;
+        format = 'png';
+        unit = 'px';
+        chips.querySelectorAll('.ic-chip').forEach(c => c.classList.toggle('active', c.dataset.aspect === 'free'));
+        fmts.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.fmt === 'png'));
+        unitToggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.unit === 'px'));
+    });
+})();
+</script>
 
-            convertBtn.disabled = true;
-            convertBtn.textContent = 'در حال تبدیل...';
-
-            try {
-                // تعیین نوع خواندن بر اساس فرمت مبدأ
-                let readType = 'auto';
-                if (sourceFmt === 'auto') readType = 'auto';
-                else if (['png','jpg','webp'].includes(sourceFmt)) readType = 'image';
-                else if (['txt','html','css','js','json','csv','xml','md'].includes(sourceFmt)) readType = 'text';
-                else readType = 'binary';
-
-                const fileDataObj = await readFileAsAppropriate(selectedFile, readType);
-                let outputData;
-                let outputMime = 'application/octet-stream';
-                let outputExt = targetFmt;
-
-                // تبدیل بر اساس ترکیب
-                if (fileDataObj.type === 'image' && ['png','jpg','webp'].includes(targetFmt)) {
-                    // تبدیل تصویر با canvas
-                    outputData = await convertImage(fileDataObj.data, targetFmt);
-                    outputMime = targetFmt === 'jpg' ? 'image/jpeg' : `image/${targetFmt}`;
-                } 
-                else if (fileDataObj.type === 'text') {
-                    // تبدیل‌های متنی
-                    const textContent = fileDataObj.data;
-                    if (sourceFmt === 'json' && targetFmt === 'csv') {
-                        outputData = jsonToCsv(textContent);
-                        outputMime = 'text/csv';
-                    } else if (sourceFmt === 'csv' && targetFmt === 'json') {
-                        outputData = csvToJson(textContent);
-                        outputMime = 'application/json';
-                    } else if (sourceFmt === 'md' && targetFmt === 'html') {
-                        outputData = markdownToHtml(textContent);
-                        outputMime = 'text/html';
-                    } else if (sourceFmt === 'html' && targetFmt === 'txt') {
-                        outputData = stripHtmlTags(textContent);
-                        outputMime = 'text/plain';
-                    } else if (sourceFmt === 'xml' && targetFmt === 'json') {
-                        outputData = xmlToJson(textContent); // ساده
-                        outputMime = 'application/json';
-                    } else {
-                        // تغییر پسوند ساده (بدون تغییر محتوا)
-                        outputData = textContent;
-                        outputMime = 'text/plain';
-                    }
-                } 
-                else {
-                    // حالت باینری یا ویدئو/صدا: فقط تغییر پسوند (هشدار می‌دهیم)
-                    if (targetFmt !== 'same') {
-                        showMessage('توجه: فایل‌های ویدئویی/صوتی یا باینری فقط تغییر پسوند می‌دهند (تبدیل واقعی نیاز به سرور دارد).', true);
-                    }
-                    outputData = fileDataObj.data;
-                    outputMime = selectedFile.type || 'application/octet-stream';
-                }
-
-                // تعیین نام فایل خروجی
-                let baseName = selectedFile.name.replace(/\.[^/.]+$/, '');
-                let finalName = `${baseName}.${outputExt}`;
-                downloadFile(outputData, finalName, outputMime);
-                showMessage(`تبدیل با موفقیت انجام شد! فایل ${finalName} دانلود شد.`, false);
-            } catch (err) {
-                console.error(err);
-                showMessage('خطا در تبدیل: ' + err.message, true);
-            } finally {
-                convertBtn.disabled = false;
-                convertBtn.textContent = '🔄 تبدیل و دانلود';
-            }
-        }
-
-        // تبدیل تصویر با canvas
-        function convertImage(dataUrl, targetFormat) {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    if (targetFormat === 'jpg') {
-                        ctx.fillStyle = '#ffffff';
-                        ctx.fillRect(0, 0, img.width, img.height);
-                    }
-                    ctx.drawImage(img, 0, 0);
-                    let mime = targetFormat === 'jpg' ? 'image/jpeg' : `image/${targetFormat}`;
-                    let quality = targetFormat === 'jpg' ? 0.92 : 1;
-                    canvas.toBlob(blob => {
-                        const reader = new FileReader();
-                        reader.onloadend = () => resolve(reader.result);
-                        reader.onerror = reject;
-                        reader.readAsDataURL(blob);
-                    }, mime, quality);
-                };
-                img.onerror = reject;
-                img.src = dataUrl;
-            });
-        }
-
-        // JSON به CSV
-        function jsonToCsv(jsonStr) {
-            try {
-                const data = JSON.parse(jsonStr);
-                if (!Array.isArray(data)) throw new Error('JSON باید آرایه از اشیاء باشد');
-                const headers = Object.keys(data[0]);
-                const rows = data.map(obj => headers.map(h => JSON.stringify(obj[h] || '')).join(','));
-                return [headers.join(','), ...rows].join('\n');
-            } catch(e) { throw new Error('JSON نامعتبر یا ساختار پشتیبانی نمی‌شود'); }
-        }
-
-        // CSV به JSON
-        function csvToJson(csvStr) {
-            const lines = csvStr.trim().split(/\r?\n/);
-            if (lines.length < 2) throw new Error('CSV باید حداقل دو خط داشته باشد');
-            const headers = lines[0].split(',').map(s => s.trim());
-            const result = [];
-            for (let i=1; i<lines.length; i++) {
-                const values = lines[i].split(',').map(s => s.trim());
-                const obj = {};
-                headers.forEach((h, idx) => obj[h] = values[idx] || '');
-                result.push(obj);
-            }
-            return JSON.stringify(result, null, 2);
-        }
-
-        // Markdown ساده به HTML
-        function markdownToHtml(md) {
-            let html = md.replace(/^# (.*$)/gm, '<h1>$1</h1>')
-                         .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-                         .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-                         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                         .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                         .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')
-                         .replace(/\n/g, '<br>');
-            return `<html><body>${html}</body></html>`;
-        }
-
-        function stripHtmlTags(html) {
-            const div = document.createElement('div');
-            div.innerHTML = html;
-            return div.textContent || div.innerText || '';
-        }
-
-        function xmlToJson(xmlStr) {
-            // بسیار ساده: فقط تبدیل تقریبی
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xmlStr, 'application/xml');
-            const root = xmlDoc.documentElement;
-            function nodeToObj(node) {
-                if (node.nodeType === 3) return node.nodeValue.trim();
-                const obj = {};
-                obj[node.nodeName] = {};
-                if (node.attributes.length) {
-                    for (let attr of node.attributes) obj[node.nodeName][`@${attr.name}`] = attr.value;
-                }
-                if (node.childNodes.length === 1 && node.childNodes[0].nodeType === 3) {
-                    obj[node.nodeName].value = node.childNodes[0].nodeValue.trim();
-                } else {
-                    for (let child of node.childNodes) {
-                        if (child.nodeType === 1) {
-                            const childObj = nodeToObj(child);
-                            const key = Object.keys(childObj)[0];
-                            if (!obj[node.nodeName][key]) obj[node.nodeName][key] = [];
-                            obj[node.nodeName][key].push(childObj[key]);
-                        }
-                    }
-                }
-                return obj;
-            }
-            return JSON.stringify(nodeToObj(root), null, 2);
-        }
-
-        // رویداد آپلود
-        function handleFile(file) {
-            if (!file) return;
-            selectedFile = file;
-            fileNameSpan.textContent = file.name;
-            fileSizeSpan.textContent = (file.size / 1024).toFixed(1) + ' KB';
-            fileTypeSpan.textContent = file.type || 'نامشخص';
-            fileInfoArea.style.display = 'flex';
-            // پیشنهاد فرمت مبدأ بر اساس پسوند
-            const ext = getExtension(file.name);
-            let suggested = 'auto';
-            if (['png','jpg','jpeg','webp'].includes(ext)) suggested = ext === 'jpg' ? 'jpg' : ext;
-            else if (['txt','html','css','js','json','csv','xml','md'].includes(ext)) suggested = ext;
-            if (suggested !== 'auto') {
-                for (let i=0; i<sourceFormatSelect.options.length; i++) {
-                    if (sourceFormatSelect.options[i].value === suggested) {
-                        sourceFormatSelect.selectedIndex = i;
-                        break;
-                    }
-                }
-            } else sourceFormatSelect.value = 'auto';
-            showMessage(`فایل "${file.name}" با موفقیت بارگذاری شد.`, false);
-        }
-
-        uploadArea.addEventListener('click', () => fileInput.click());
-        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
-        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('drag-over');
-            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
-        });
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length) handleFile(e.target.files[0]);
-            fileInput.value = '';
-        });
-        resetBtn.addEventListener('click', () => {
-            selectedFile = null;
-            fileInfoArea.style.display = 'none';
-            showMessage('فایل پاک شد.', false);
-        });
-        convertBtn.addEventListener('click', performConversion);
-    })();
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
 </script>
 </body>
 </html>

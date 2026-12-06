@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RAM C | ادغام PDF آنلاین</title>
-    <!-- لینک‌های کتابخانه‌های مورد نیاز -->
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <title>RAM C | نقاشی آنلاین (پینت حرفه‌ای)</title>
     <style>
         * {
             margin: 0;
@@ -67,780 +64,919 @@
             color: #c8821f;
         }
 
-        /* استایل‌های اختصاصی ادغام PDF با تم RAM C */
-        .upload-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 1rem;
-            color: #e5a12e;
-        }
-
-        .upload-text {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #2d3e50;
-        }
-
-        .upload-hint {
-            font-size: 0.85rem;
-            color: #b97f2e;
-        }
-
-        .drop-zone {
-            background: #fefcf7;
-            border: 2px dashed #ffe2bc;
-            border-radius: 1.5rem;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .drop-zone.drag-over {
-            border-color: #e5a12e;
-            background: #fffaf0;
-        }
-
-        .files-list {
-            margin-top: 1.5rem;
-            display: none;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .files-list.show {
+        /* استایل‌های اختصاصی نقاشی با تم RAM C */
+        .paint-toolbar {
             display: flex;
-        }
-
-        #filesContainer {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .files-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-
-        .files-title {
-            font-weight: 700;
-            font-size: 1rem;
-            color: #2d3e50;
-        }
-
-        .files-count {
-            font-size: 0.85rem;
-            color: #b97f2e;
-        }
-
-        .file-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            background: #ffffff;
-            border: 2px solid #ffe2bc;
-            border-radius: 0.75rem;
-            transition: all 0.2s;
-            cursor: grab;
-        }
-
-        .file-item:active {
-            cursor: grabbing;
-        }
-
-        .sortable-ghost {
-            opacity: 0.4;
-            border-style: dashed;
-        }
-
-        .sortable-chosen {
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-            border-color: #e5a12e;
-        }
-
-        .file-drag-handle {
-            color: #bfae95;
-            flex-shrink: 0;
-        }
-
-        .file-drag-handle svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .file-icon {
-            width: 40px;
-            height: 40px;
-            background: #ef4444;
-            border-radius: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-            font-size: 0.65rem;
-            flex-shrink: 0;
-        }
-
-        .file-details {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .file-name {
-            font-weight: 600;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: #2d3e50;
-        }
-
-        .file-meta {
-            font-size: 0.75rem;
-            color: #b97f2e;
-        }
-
-        .file-number {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: #e5a12e;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .file-remove, .file-rotate {
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: #bfae95;
-            padding: 0.25rem;
-            border-radius: 0.25rem;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-
-        .file-remove:hover {
-            color: #ef4444;
-            background: rgba(239,68,68,0.1);
-        }
-
-        .file-rotate:hover {
-            color: #e5a12e;
-            background: rgba(229,161,46,0.1);
-        }
-
-        .add-more-area {
-            margin-top: 0.5rem;
-            border: 2px dashed #ffe2bc;
-            border-radius: 0.75rem;
-            padding: 0.75rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.85rem;
-            color: #b97f2e;
-            display: none;
-        }
-
-        .add-more-area.show {
-            display: block;
-        }
-
-        .add-more-area:hover {
-            border-color: #e5a12e;
-            color: #e5a12e;
-        }
-
-        .settings-section {
-            background: #fefcf7;
-            border: 2px solid #ffe2bc;
-            border-radius: 1rem;
-            padding: 1rem;
-            margin-top: 1.5rem;
-            display: none;
             flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .settings-section.show {
-            display: flex;
-        }
-
-        .setting-item {
-            flex: 1;
-            min-width: 200px;
-            display: flex;
+            gap: 12px;
             align-items: center;
-            gap: 0.75rem;
-            background: #ffffff;
-            border-radius: 0.75rem;
-            padding: 0.5rem 0.75rem;
-        }
-
-        .setting-item--ltr {
+            justify-content: center;
+            padding: 12px 16px;
+            background: #fefcf7;
+            border-bottom: 2px solid #fff0df;
             direction: ltr;
         }
 
-        .filename-input {
-            flex: 1;
-            padding: 0.5rem 0.75rem;
-            border: 2px solid #ffe2bc;
-            border-radius: 2rem;
-            background: #ffffff;
-            color: #2d3e50;
-            font-size: 0.9rem;
+        .paint-toolbar .tool-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
         }
 
-        .filename-input:focus {
-            outline: none;
+        .paint-toolbar button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffe2bc;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #b97f2e;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .paint-toolbar button:hover {
+            background: #fffcf5;
             border-color: #e5a12e;
         }
 
-        .actions-section {
-            display: none;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            flex-wrap: wrap;
+        .paint-toolbar button.active {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
         }
 
-        .actions-section.show {
+        .paint-toolbar button.danger:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .paint-sidebar {
+            background: #fefcf7;
+            border-left: 2px solid #fff0df;
+            padding: 16px 12px;
             display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
         }
 
-        .progress-section {
-            margin-top: 1.5rem;
-            display: none;
+        .color-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
         }
 
-        .progress-section.show {
-            display: block;
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
         }
 
-        .progress-bar {
-            height: 8px;
-            background: #ffe2bc;
-            border-radius: 4px;
+        .color-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #ffe2bc;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .color-swatch.active {
+            border-color: #e5a12e;
+            box-shadow: 0 0 0 2px #fffcf7, 0 0 0 4px #e5a12e;
+        }
+
+        .color-custom-btn {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border: 2px solid #ffe2bc;
+            border-radius: 50%;
+            cursor: pointer;
             overflow: hidden;
         }
 
-        .progress-fill {
+        .color-custom-icon {
+            position: absolute;
+            inset: 0;
+            background: conic-gradient(from 90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444);
+        }
+
+        .color-custom-btn input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
             height: 100%;
-            background: #e5a12e;
-            width: 0%;
-            transition: width 0.3s;
+            cursor: pointer;
         }
 
-        .progress-text {
-            text-align: center;
-            margin-top: 0.5rem;
-            font-size: 0.85rem;
-            color: #b97f2e;
+        .size-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            border-top: 2px solid #fff0df;
+            padding-top: 16px;
         }
 
-        .result-section {
+        .size-control input {
+            writing-mode: vertical-lr;
+            direction: rtl;
+            height: 100px;
+            width: 24px;
+            accent-color: #e5a12e;
+        }
+
+        .size-preview {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffe2bc;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .size-preview-dot {
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .canvas-workspace {
+            flex: 1;
+            background: #e9e9e9;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 12px 0;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .canvas-scaler {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+
+        .canvas-scaler canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        #tempCanvas {
+            z-index: 2;
+        }
+
+        #mainCanvas {
+            z-index: 1;
+        }
+
+        .zoom-indicator {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .paint-body {
+            display: flex;
+            direction: ltr;
+        }
+
+        .toolbar-mobile-controls {
             display: none;
-            margin-top: 1.5rem;
-            padding: 1rem;
-            background: rgba(16,185,129,0.1);
-            border: 2px solid #10b981;
-            border-radius: 1rem;
-            text-align: center;
         }
 
-        .result-section.show {
-            display: block;
+        @media (max-width: 768px) {
+            .paint-toolbar {
+                gap: 8px;
+                padding: 8px;
+            }
+            .paint-toolbar button {
+                width: 36px;
+                height: 36px;
+            }
+            .toolbar-mobile-controls {
+                display: flex;
+                flex-basis: 100%;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                padding-top: 8px;
+                margin-top: 4px;
+                border-top: 1px solid #fff0df;
+                flex-wrap: wrap;
+            }
+            .paint-sidebar {
+                display: none;
+            }
         }
 
-        .result-icon {
+        /* مودال انتخاب رنگ (مخصوص موبایل) */
+        .cm-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        .cm-backdrop.open { display: flex; }
+        .cm-modal {
+            background: #ffffff;
+            border: 2px solid #fff0d6;
+            border-radius: 24px;
+            padding: 20px;
+            width: 90%;
+            max-width: 360px;
+            direction: ltr;
+        }
+        .cm-title { font-weight: 700; margin-bottom: 12px; }
+        .cm-sv {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.2;
+            border-radius: 12px;
+            border: 2px solid #ffe2bc;
+            cursor: crosshair;
+            background: hsl(0, 100%, 50%);
+            background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+            margin-bottom: 12px;
+        }
+        .cm-sv-handle {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #000;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .cm-hue {
+            position: relative;
+            height: 30px;
+            border-radius: 12px;
+            border: 2px solid #ffe2bc;
+            cursor: pointer;
+            background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+            margin-bottom: 12px;
+        }
+        .cm-hue-handle {
+            position: absolute;
+            top: 50%;
+            width: 8px;
+            height: 36px;
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 4px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .cm-preview {
             width: 48px;
             height: 48px;
-            margin: 0 auto 0.5rem;
-            color: #10b981;
+            border-radius: 12px;
+            border: 2px solid #ffe2bc;
         }
-
-        .result-title {
-            font-size: 1.2rem;
+        .cm-hex {
+            flex: 1;
+            height: 44px;
+            border: 2px solid #ffe2bc;
+            border-radius: 12px;
+            padding: 0 12px;
+            font-family: monospace;
+            font-size: 15px;
+            text-transform: uppercase;
+            background: #fffcf5;
+        }
+        .cm-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }
+        .cm-recents {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .cm-recent {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            border: 2px solid #ffe2bc;
+            cursor: pointer;
+        }
+        .cm-recent.empty { opacity: 0.3; pointer-events: none; }
+        .cm-buttons { display: flex; gap: 12px; margin-top: 12px; }
+        .cm-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 40px;
+            border: 2px solid #ffe2bc;
+            background: #fffcf5;
             font-weight: 700;
-            color: #10b981;
+            cursor: pointer;
+        }
+        .cm-btn.primary {
+            background: #f9e0a0;
+            border-color: #f9e0a0;
+            color: #784a0e;
         }
 
-        .result-meta {
-            font-size: 0.85rem;
-            color: #b97f2e;
-            margin: 0.5rem 0;
+        /* تمام صفحه */
+        .paint-fs .paint-fs-btn .icon-fs-enter { display: none; }
+        .paint-fs .paint-fs-btn .icon-fs-exit { display: block; }
+        .paint-fs {
+            position: fixed !important;
+            inset: 0;
+            z-index: 9999;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            background: #fffef7;
         }
-
-        @media (max-width: 480px) {
-            .drop-zone {
-                padding: 1.5rem;
-            }
-            .file-item {
-                gap: 0.5rem;
-                padding: 0.5rem;
-            }
-            .file-icon {
-                width: 32px;
-                height: 32px;
-                font-size: 0.55rem;
-            }
-            .actions-section {
-                flex-direction: column;
-            }
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
+        .paint-fs .canvas-workspace {
+            border-radius: 0;
+        }
+        body.paint-fs-body {
+            overflow: hidden !important;
+        }
+        body.paint-fs-body header {
+            display: none !important;
         }
     </style>
+
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style id="ramhub-github-link-style">.ramhub-tools{display:flex;align-items:center;gap:10px}.ramhub-github-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ramhub-border,rgba(120,120,120,.2));border-radius:12px;color:var(--ramhub-text,#222);text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease}.ramhub-github-link:hover{transform:translateY(-2px);background:var(--ramhub-accent,#f2b84b);color:#181717}</style>
 </head>
-<body>
-<div class="card" style="padding: 1.8rem 1.5rem;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><a class="ramhub-github-link" href="https://ramtinhossinbiki-afk.github.io/RAM-PT/" target="_blank" rel="noopener noreferrer" aria-label="صفحه این ابزار در RAM HUB" title="صفحه این ابزار"><svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg></a><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
+<div class="card" style="padding: 1.2rem 0.5rem 0.5rem 0.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; padding: 0 1rem 1rem 1rem;">
         <div>
-            <h1>RAM P.I.O</h1>
-            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN PDF IN ONE · ادغام PDF حرفه‌ای</span>
+            <h1>RAM P</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN PAINT · نقاشی آنلاین حرفه‌ای</span>
         </div>
         <div>
             <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
-                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+                <button class="btn" style="background:#f5f0e8;"><svg class="ram-github-icon" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)"/></svg> گیت‌هاب</button>
             </a>
         </div>
     </div>
 
-    <div class="drop-zone" id="uploadArea">
-        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-        </svg>
-        <div class="upload-text">کلیک کنید یا فایل‌های PDF را اینجا رها کنید</div>
-        <div class="upload-hint">چند فایل انتخاب کنید • حداکثر 30 مگابایت هر کدام</div>
-        <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple hidden>
-    </div>
-
-    <div class="files-list" id="filesList">
-        <div class="files-header">
-            <span class="files-title">فایل‌ها</span>
-            <span class="files-count" id="filesCount"></span>
+    <div id="paintApp">
+        <div class="paint-toolbar" id="toolbar">
+            <div class="tool-group">
+                <button id="tool-brush" data-tool="brush" title="قلم‌مو (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.37 2.63a2.12 2.12 0 013 3L14 13l-4 1 1-4 7.37-7.37z"></path><path d="M9 17c-2.5 1-4 2.5-4 4h8c0-1.5-1.5-3-4-4z"></path></svg></button>
+                <button id="tool-eraser" data-tool="eraser" title="پاک‌کن (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9-9"></path></svg></button>
+            </div>
+            <div class="tool-group">
+                <button id="tool-line" data-tool="line" title="خط (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"></line></svg></button>
+                <button id="tool-arrow" data-tool="arrow" title="فلش (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="12 5 19 5 19 12"></polyline></svg></button>
+                <button id="tool-rect" data-tool="rect" title="مستطیل (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg></button>
+                <button id="tool-circle" data-tool="circle" title="دایره (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg></button>
+            </div>
+            <div class="tool-group">
+                <button id="tool-fill" data-tool="fill" title="سطل رنگ (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13l9-10 8 8-9 10z"></path><path d="M6 9l5-5"></path><path d="M21 16c0 2-2 4-3 4s-2-2-2-3 1.5-3 3-3 2 .5 2 2z"></path></svg></button>
+                <button id="tool-text" data-tool="text" title="متن (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="4" x2="18" y2="4"></line><line x1="12" y1="4" x2="12" y2="20"></line><line x1="8" y1="20" x2="16" y2="20"></line></svg></button>
+                <button id="tool-select" data-tool="select" title="انتخاب و جابجایی (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v16l4.5-4.5L13 21l2.5-1.5-3.5-6.5H18z"></path></svg></button>
+            </div>
+            <div class="tool-group">
+                <button id="btn-undo" title="بازگشت (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13a4 4 0 010 8H7"></path><path d="M3 10l4-4"></path><path d="M3 10l4 4"></path></svg></button>
+                <button id="btn-redo" title="از نو (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H8a4 4 0 000 8h9"></path><path d="M21 10l-4-4"></path><path d="M21 10l-4 4"></path></svg></button>
+            </div>
+            <div class="tool-group">
+                <button id="btn-open" title="بارگذاری تصویر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg></button>
+                <button id="btn-save" title="ذخیره PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg></button>
+                <button id="btn-copy" title="کپی در کلیپ‌بورد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg></button>
+                <button id="btn-clear" class="danger" title="پاک کردن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"></path><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"></path></svg></button>
+            </div>
+            <div class="tool-group">
+                <button id="btn-fullscreen" class="paint-fs-btn" title="تمام‌صفحه"><svg class="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><svg class="icon-fs-exit" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"></path></svg></button>
+            </div>
+            <div class="toolbar-mobile-controls">
+                <div class="toolbar-swatches" style="display:flex; gap:8px;">
+                    <div class="color-swatch" data-color="#000000" style="background:#000"></div>
+                    <div class="color-swatch" data-color="#ffffff" style="background:#fff; border:1px solid #ffe2bc;"></div>
+                    <div class="color-swatch" data-color="#ef4444" style="background:#ef4444"></div>
+                    <div class="color-swatch" data-color="#22c55e" style="background:#22c55e"></div>
+                    <div class="color-swatch" data-color="#3b82f6" style="background:#3b82f6"></div>
+                    <div class="color-swatch" data-color="#eab308" style="background:#eab308"></div>
+                </div>
+                <div class="color-custom-btn" id="mobileColorTrigger"><div class="color-custom-icon"></div><input type="color" value="#000000" style="opacity:0; position:absolute; width:100%; height:100%;"></div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <input type="range" id="mobileBrushSize" min="1" max="50" value="4" style="width: 100px;">
+                    <div class="size-preview" style="width: 32px; height: 32px;"><div class="size-preview-dot" style="width: 4px; height: 4px;"></div></div>
+                </div>
+            </div>
         </div>
-        <div id="filesContainer"></div>
-    </div>
-
-    <div class="add-more-area" id="addMoreArea">
-        <input type="file" id="addMoreInput" accept=".pdf,application/pdf" multiple hidden>
-        + افزودن فایل بیشتر
-    </div>
-
-    <div class="settings-section" id="settingsSection">
-        <div class="setting-item">
-            <label for="normalizeSizes" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
-                <input type="checkbox" id="normalizeSizes" style="width:18px; height:18px; accent-color:#e5a12e;">
-                <span>یکسان‌سازی اندازه صفحات</span>
-            </label>
+        <div class="paint-body">
+            <div class="paint-sidebar">
+                <div class="color-section">
+                    <div class="swatch-grid">
+                        <div class="color-swatch" data-color="#000000" style="background:#000"></div>
+                        <div class="color-swatch" data-color="#ffffff" style="background:#fff; border:1px solid #ffe2bc;"></div>
+                        <div class="color-swatch" data-color="#ef4444" style="background:#ef4444"></div>
+                        <div class="color-swatch" data-color="#f97316" style="background:#f97316"></div>
+                        <div class="color-swatch" data-color="#eab308" style="background:#eab308"></div>
+                        <div class="color-swatch" data-color="#22c55e" style="background:#22c55e"></div>
+                        <div class="color-swatch" data-color="#3b82f6" style="background:#3b82f6"></div>
+                        <div class="color-swatch" data-color="#a855f7" style="background:#a855f7"></div>
+                    </div>
+                    <label class="color-custom-btn" title="رنگ دلخواه"><div class="color-custom-icon"></div><input type="color" id="colorPicker" value="#000000"></label>
+                </div>
+                <div class="size-control">
+                    <input type="range" id="brushSize" min="1" max="50" value="4">
+                    <div class="size-preview"><div class="size-preview-dot" id="sizePreviewDot" style="width: 4px; height: 4px;"></div></div>
+                </div>
+            </div>
+            <div class="canvas-workspace" id="canvasWorkspace">
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <div class="canvas-scaler" id="canvasScaler">
+                        <canvas id="mainCanvas" width="800" height="600"></canvas>
+                        <canvas id="tempCanvas" width="800" height="600"></canvas>
+                    </div>
+                    <div class="zoom-indicator" id="zoomIndicator">100%</div>
+                </div>
+            </div>
         </div>
-        <div class="setting-item setting-item--ltr">
-            <input type="text" id="outputFileName" class="filename-input" value="merged">
-            <span>.pdf</span>
+    </div>
+
+    <div class="cm-backdrop" id="colorModal">
+        <div class="cm-modal">
+            <div class="cm-title">انتخاب رنگ</div>
+            <div class="cm-sv" id="cmSv"><div class="cm-sv-handle" id="cmSvHandle"></div></div>
+            <div class="cm-hue" id="cmHue"><div class="cm-hue-handle" id="cmHueHandle"></div></div>
+            <div class="cm-row"><div class="cm-preview" id="cmPreview"></div><input type="text" class="cm-hex" id="cmHex" maxlength="7" value="#000000"></div>
+            <div class="cm-section-label">اخیر</div>
+            <div class="cm-recents" id="cmRecents"></div>
+            <div class="cm-buttons"><button class="cm-btn" id="cmCancel">انصراف</button><button class="cm-btn primary" id="cmApply">تایید</button></div>
         </div>
     </div>
-
-    <div class="actions-section" id="actionsSection">
-        <button class="btn btn-primary" id="mergeBtn" disabled>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
-            </svg>
-            ادغام PDF‌ها
-        </button>
-        <button class="btn" id="resetBtn">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
-            </svg>
-            شروع مجدد
-        </button>
-    </div>
-
-    <div class="progress-section" id="progressSection">
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-text" id="progressText"></div>
-    </div>
-
-    <div class="result-section" id="resultSection">
-        <svg class="result-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-        <div class="result-title">ادغام کامل شد!</div>
-        <div class="result-meta" id="resultMeta"></div>
-        <button class="btn btn-primary" id="downloadBtn" style="margin-top: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-            </svg>
-            دانلود PDF ادغام‌شده
-        </button>
-    </div>
-
-    <footer>🔒 تمام پردازش در مرورگر شما انجام می‌شود · هیچ فایلی به سرور ارسال نمی‌گردد · قابلیت تغییر ترتیب و چرخش صفحات</footer>
+    <footer>🔒 تمام عملیات نقاشی در مرورگر شما انجام می‌شود · Undo/Redo · ذخیره به PNG · کپی در کلیپ‌بورد · بارگذاری تصویر</footer>
 </div>
 
 <script>
-    const { PDFDocument, degrees } = PDFLib;
-    const uploadArea = document.getElementById('uploadArea');
-    const fileInput = document.getElementById('fileInput');
-    const addMoreInput = document.getElementById('addMoreInput');
-    const addMoreArea = document.getElementById('addMoreArea');
-    const filesList = document.getElementById('filesList');
-    const filesContainer = document.getElementById('filesContainer');
-    const filesCount = document.getElementById('filesCount');
-    const settingsSection = document.getElementById('settingsSection');
-    const actionsSection = document.getElementById('actionsSection');
-    const mergeBtn = document.getElementById('mergeBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const progressSection = document.getElementById('progressSection');
-    const progressFill = document.getElementById('progressFill');
-    const progressText = document.getElementById('progressText');
-    const resultSection = document.getElementById('resultSection');
-    const resultMeta = document.getElementById('resultMeta');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const outputFileName = document.getElementById('outputFileName');
-    const normalizeSizes = document.getElementById('normalizeSizes');
+(function(){
+    // ---------- تمام کد اصلی نقاشی (بدون تغییر منطق) ----------
+    // فقط برای تطابق با تم، اطمینان از اعمال کلاس‌های اولیه
+    const MIN_W = 800, MAX_W = 1600, MAX_HISTORY = 30;
+    let CANVAS_W, CANVAS_H;
+    const mainCanvas = document.getElementById('mainCanvas');
+    const tempCanvas = document.getElementById('tempCanvas');
+    const mainCtx = mainCanvas.getContext('2d');
+    const tempCtx = tempCanvas.getContext('2d');
+    const canvasWrapper = document.getElementById('canvasWrapper');
 
-    let pdfFiles = []; // { name, size, pages, bytes, rotation }
-    let mergedPdfBytes = null;
-    let sortable = null;
+    let currentTool = 'brush';
+    let currentColor = '#000000';
+    let brushSize = 4;
+    let isDrawing = false;
+    let startX = 0, startY = 0;
+    let lastX = 0, lastY = 0;
+    let history = [];
+    let historyIndex = -1;
+    let selState = 'none'; // none, selecting, selected, moving
+    let selRect = null, selPos = null, selCanvas = null, selBgData = null, selPreState = null;
+    let zoom = 1, panX = 0, panY = 0;
+    let spaceDown = false, isPanning = false;
+    let panStartX = 0, panStartY = 0;
+    let zoomIndicatorTimer = null;
+    const MIN_ZOOM = 1, MAX_ZOOM = 16;
+    const canvasScaler = document.getElementById('canvasScaler');
+    const zoomIndicator = document.getElementById('zoomIndicator');
 
-    function formatSize(bytes) {
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    function initCanvasSize() {
+        const cw = Math.max(MIN_W, Math.min(MAX_W, canvasWrapper.clientWidth));
+        CANVAS_W = Math.round(cw);
+        CANVAS_H = Math.round(cw * 3 / 4);
+        mainCanvas.width = CANVAS_W;
+        mainCanvas.height = CANVAS_H;
+        tempCanvas.width = CANVAS_W;
+        tempCanvas.height = CANVAS_H;
+        canvasWrapper.style.aspectRatio = CANVAS_W + '/' + CANVAS_H;
     }
 
-    function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
+    function initCanvas() {
+        initCanvasSize();
+        mainCtx.fillStyle = '#ffffff';
+        mainCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        saveState();
     }
 
-    // بارگذاری فایل‌ها
-    function handleFiles(fileList) {
-        const pdfs = Array.from(fileList).filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
-        if (pdfs.length === 0) return;
-
-        uploadArea.style.pointerEvents = 'none';
-        uploadArea.style.opacity = '0.6';
-        addMoreArea.style.pointerEvents = 'none';
-
-        (async () => {
-            for (const file of pdfs) {
-                if (file.size > 30 * 1024 * 1024) {
-                    alert('فایل بزرگ است: ' + file.name);
-                    continue;
-                }
-                if (pdfFiles.some(f => f.name === file.name && f.size === file.size)) continue;
-
-                try {
-                    const bytes = await file.arrayBuffer();
-                    let pdfDoc;
-                    try {
-                        pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-                    } catch (err) {
-                        const msg = err.message || '';
-                        if (msg.toLowerCase().includes('encrypt') || err.name === 'EncryptedPDFError')
-                            alert('فایل PDF رمزگذاری شده است: ' + file.name);
-                        else
-                            alert('خطا در خواندن PDF: ' + file.name + '\n' + msg.slice(0, 160));
-                        continue;
-                    }
-                    const pages = pdfDoc.getPageCount();
-                    pdfFiles.push({
-                        name: file.name,
-                        size: file.size,
-                        pages: pages,
-                        bytes: bytes,
-                        rotation: 0
-                    });
-                } catch (err) {
-                    alert('خطا در خواندن: ' + file.name);
-                }
-            }
-            uploadArea.style.pointerEvents = '';
-            uploadArea.style.opacity = '';
-            addMoreArea.style.pointerEvents = '';
-            if (pdfFiles.length === 0) return;
-            renderFilesList();
-            updateUI();
-        })();
+    function updateTransform() {
+        canvasScaler.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
     }
 
-    function renderFilesList() {
-        filesContainer.innerHTML = '';
-        const totalPages = pdfFiles.reduce((s, f) => s + f.pages, 0);
-        const totalSize = pdfFiles.reduce((s, f) => s + f.size, 0);
-        filesCount.textContent = `${pdfFiles.length} فایل • ${totalPages} صفحه • ${formatSize(totalSize)}`;
-
-        pdfFiles.forEach((f, i) => {
-            const safeName = escapeHtml(f.name);
-            const rot = f.rotation || 0;
-            const rotLabel = rot ? ` • ${rot}°` : '';
-            const div = document.createElement('div');
-            div.className = 'file-item';
-            div.dataset.index = i;
-            div.innerHTML = `
-                <span class="file-drag-handle">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5"/></svg>
-                </span>
-                <span class="file-number">${i+1}</span>
-                <div class="file-icon">PDF</div>
-                <div class="file-details">
-                    <div class="file-name" title="${safeName}">${safeName}</div>
-                    <div class="file-meta">${f.pages} صفحه • ${formatSize(f.size)}${rotLabel}</div>
-                </div>
-                <button class="file-rotate" data-idx="${i}" title="چرخش ۹۰° (الان ${rot}°)"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg></button>
-                <button class="file-remove" data-idx="${i}" title="حذف"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-            `;
-            filesContainer.appendChild(div);
-        });
-
-        // حذف
-        document.querySelectorAll('.file-remove').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const idx = parseInt(btn.dataset.idx);
-                pdfFiles.splice(idx, 1);
-                renderFilesList();
-                updateUI();
-            });
-        });
-        // چرخش
-        document.querySelectorAll('.file-rotate').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const idx = parseInt(btn.dataset.idx);
-                pdfFiles[idx].rotation = ((pdfFiles[idx].rotation || 0) + 90) % 360;
-                renderFilesList();
-            });
-        });
-
-        if (sortable) sortable.destroy();
-        sortable = new Sortable(filesContainer, {
-            animation: 200,
-            handle: '.file-drag-handle',
-            ghostClass: 'sortable-ghost',
-            chosenClass: 'sortable-chosen',
-            onEnd: (evt) => {
-                const item = pdfFiles.splice(evt.oldIndex, 1)[0];
-                pdfFiles.splice(evt.newIndex, 0, item);
-                renderFilesList();
-            }
-        });
+    function clampPan() {
+        if (zoom <= 1) { panX = 0; panY = 0; return; }
+        const wr = canvasWrapper.getBoundingClientRect();
+        const scaledW = wr.width * zoom;
+        const scaledH = wr.height * zoom;
+        panX = Math.min(0, Math.max(wr.width - scaledW, panX));
+        panY = Math.min(0, Math.max(wr.height - scaledH, panY));
     }
 
-    function updateUI() {
-        const hasFiles = pdfFiles.length > 0;
-        uploadArea.style.display = hasFiles ? 'none' : '';
-        filesList.classList.toggle('show', hasFiles);
-        addMoreArea.classList.toggle('show', hasFiles);
-        settingsSection.classList.toggle('show', hasFiles);
-        actionsSection.classList.toggle('show', hasFiles);
-        mergeBtn.disabled = pdfFiles.length < 2;
-        resultSection.classList.remove('show');
-        progressSection.classList.remove('show');
+    function zoomAtPoint(clientX, clientY, newZoom) {
+        const wr = canvasWrapper.getBoundingClientRect();
+        const mx = clientX - wr.left;
+        const my = clientY - wr.top;
+        const oldZoom = zoom;
+        zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
+        panX = mx - (mx - panX) * (zoom / oldZoom);
+        panY = my - (my - panY) * (zoom / oldZoom);
+        clampPan();
+        updateTransform();
+        showZoomIndicator();
+        updateCursor();
     }
 
-    // ادغام
-    mergeBtn.addEventListener('click', async () => {
-        if (pdfFiles.length < 2) return;
+    function resetZoom() { zoom = 1; panX = 0; panY = 0; updateTransform(); showZoomIndicator(); updateCursor(); }
+    function showZoomIndicator() { zoomIndicator.textContent = Math.round(zoom * 100) + '%'; zoomIndicator.style.opacity = '1'; clearTimeout(zoomIndicatorTimer); zoomIndicatorTimer = setTimeout(() => { zoomIndicator.style.opacity = '0'; }, 1500); }
 
-        mergeBtn.disabled = true;
-        progressSection.classList.add('show');
-        resultSection.classList.remove('show');
-        progressFill.style.width = '0%';
-        progressText.textContent = 'شروع ادغام...';
+    function getPos(e) {
+        const wr = canvasWrapper.getBoundingClientRect();
+        const clientX = e.clientX, clientY = e.clientY;
+        return {
+            x: ((clientX - wr.left - panX) / zoom) * (CANVAS_W / wr.width),
+            y: ((clientY - wr.top - panY) / zoom) * (CANVAS_H / wr.height)
+        };
+    }
 
-        try {
-            const mergedDoc = await PDFDocument.create();
-            const total = pdfFiles.length;
-            const normalize = normalizeSizes.checked;
-            const srcDocs = [];
+    function updateCursor() {
+        if (currentTool === 'text') { tempCanvas.style.cursor = 'text'; return; }
+        if (currentTool !== 'brush' && currentTool !== 'eraser') { tempCanvas.style.cursor = 'crosshair'; return; }
+        const wr = canvasWrapper.getBoundingClientRect();
+        const cssSize = brushSize * (wr.width / CANVAS_W) * zoom;
+        if (cssSize < 6) { tempCanvas.style.cursor = 'crosshair'; return; }
+        const drawSize = Math.min(cssSize, 126);
+        const pad = 2;
+        const full = Math.ceil(drawSize + pad * 2);
+        const c = document.createElement('canvas');
+        c.width = full; c.height = full;
+        const cx = c.getContext('2d');
+        cx.beginPath(); cx.arc(full/2, full/2, drawSize/2, 0, Math.PI*2);
+        cx.strokeStyle = 'rgba(0,0,0,0.5)'; cx.lineWidth = 1.5; cx.stroke();
+        cx.beginPath(); cx.arc(full/2, full/2, drawSize/2, 0, Math.PI*2);
+        cx.strokeStyle = 'rgba(255,255,255,0.5)'; cx.lineWidth = 0.75; cx.stroke();
+        const hot = Math.round(full/2);
+        tempCanvas.style.cursor = 'url(' + c.toDataURL() + ') ' + hot + ' ' + hot + ', crosshair';
+    }
 
-            // بارگذاری همه فایل‌ها
-            progressText.textContent = 'خواندن فایل‌ها...';
-            for (let i = 0; i < total; i++) {
-                srcDocs.push(await PDFDocument.load(pdfFiles[i].bytes, { ignoreEncryption: true }));
-                progressFill.style.width = Math.round(((i+1)/total)*15) + '%';
+    let _restoreId = 0;
+    function saveState() {
+        history = history.slice(0, historyIndex + 1);
+        history.push({ url: mainCanvas.toDataURL(), w: CANVAS_W, h: CANVAS_H });
+        if (history.length > MAX_HISTORY) history.shift();
+        historyIndex = history.length - 1;
+        updateUndoRedo();
+    }
+    function _restoreState(idx) {
+        const id = ++_restoreId;
+        const entry = history[idx];
+        const img = new Image();
+        img.onload = () => {
+            if (id !== _restoreId) return;
+            if (entry.w !== CANVAS_W || entry.h !== CANVAS_H) {
+                CANVAS_W = entry.w; CANVAS_H = entry.h;
+                mainCanvas.width = CANVAS_W; mainCanvas.height = CANVAS_H;
+                tempCanvas.width = CANVAS_W; tempCanvas.height = CANVAS_H;
+                canvasWrapper.style.aspectRatio = CANVAS_W + '/' + CANVAS_H;
             }
+            mainCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+            mainCtx.drawImage(img, 0, 0);
+        };
+        img.src = entry.url;
+    }
+    function undo() { if (selState !== 'none') cancelSelection(); commitText(); if (historyIndex > 0) { historyIndex--; _restoreState(historyIndex); updateUndoRedo(); } }
+    function redo() { if (selState !== 'none') cancelSelection(); commitText(); if (historyIndex < history.length-1) { historyIndex++; _restoreState(historyIndex); updateUndoRedo(); } }
+    function updateUndoRedo() { document.getElementById('btn-undo').disabled = historyIndex <= 0; document.getElementById('btn-redo').disabled = historyIndex >= history.length-1; }
 
-            // یکسان‌سازی اندازه: بزرگترین صفحه
-            let targetW = 0, targetH = 0;
-            if (normalize) {
-                let maxArea = 0;
-                srcDocs.forEach((doc, i) => {
-                    const addRot = pdfFiles[i].rotation || 0;
-                    doc.getPages().forEach(p => {
-                        const rot = (p.getRotation().angle + addRot) % 360;
-                        const { width: w, height: h } = p.getSize();
-                        const effW = (rot === 90 || rot === 270) ? h : w;
-                        const effH = (rot === 90 || rot === 270) ? w : h;
-                        const area = effW * effH;
-                        if (area > maxArea) {
-                            maxArea = area;
-                            targetW = effW;
-                            targetH = effH;
-                        }
-                    });
-                });
-            }
-
-            for (let i = 0; i < total; i++) {
-                const pct = 15 + Math.round(((i+0.5)/total)*80);
-                progressFill.style.width = pct + '%';
-                progressText.textContent = `پردازش فایل ${i+1} از ${total}...`;
-
-                const srcDoc = srcDocs[i];
-                const addRot = pdfFiles[i].rotation || 0;
-
-                if (!normalize) {
-                    const pages = await mergedDoc.copyPages(srcDoc, srcDoc.getPageIndices());
-                    pages.forEach(page => {
-                        if (addRot) {
-                            const cur = page.getRotation().angle || 0;
-                            page.setRotation(degrees((cur + addRot) % 360));
-                        }
-                        mergedDoc.addPage(page);
-                    });
-                } else {
-                    const srcPages = srcDoc.getPages();
-                    const indices = srcDoc.getPageIndices();
-                    const embedded = await mergedDoc.embedPdf(srcDoc, indices);
-                    embedded.forEach((emb, idx) => {
-                        const srcPage = srcPages[idx];
-                        const rot = (srcPage.getRotation().angle + addRot) % 360;
-                        const { width: w, height: h } = srcPage.getSize();
-                        const effW = (rot === 90 || rot === 270) ? h : w;
-                        const effH = (rot === 90 || rot === 270) ? w : h;
-                        const scale = Math.min(targetW / effW, targetH / effH);
-                        const finalW = effW * scale;
-                        const finalH = effH * scale;
-                        const px = (targetW - finalW) / 2;
-                        const py = (targetH - finalH) / 2;
-                        const sw_s = w * scale;
-                        const sh_s = h * scale;
-                        let dx, dy;
-                        if (rot === 0)        { dx = px; dy = py; }
-                        else if (rot === 90)  { dx = px + sh_s; dy = py; }
-                        else if (rot === 180) { dx = px + sw_s; dy = py + sh_s; }
-                        else                  { dx = px; dy = py + sw_s; }
-                        const newPage = mergedDoc.addPage([targetW, targetH]);
-                        newPage.drawPage(emb, { x: dx, y: dy, xScale: scale, yScale: scale, rotate: degrees(rot) });
-                    });
-                }
-            }
-
-            progressFill.style.width = '95%';
-            progressText.textContent = 'ذخیره‌سازی...';
-            mergedPdfBytes = await mergedDoc.save();
-            progressFill.style.width = '100%';
-            progressText.textContent = 'انجام شد!';
-
-            const totalPages = mergedDoc.getPageCount();
-            resultMeta.textContent = `${pdfFiles.length} فایل ادغام شد • ${totalPages} صفحه • ${formatSize(mergedPdfBytes.byteLength)}`;
-            setTimeout(() => {
-                progressSection.classList.remove('show');
-                resultSection.classList.add('show');
-            }, 400);
-        } catch (err) {
-            progressText.textContent = 'خطا در ادغام';
-            progressFill.style.background = '#ef4444';
-            setTimeout(() => {
-                progressSection.classList.remove('show');
-                progressFill.style.background = '#e5a12e';
-            }, 2000);
+    function setupCtx(ctx) { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = brushSize; ctx.globalAlpha = 1; if (currentTool === 'eraser') { ctx.strokeStyle = '#ffffff'; ctx.fillStyle = '#ffffff'; } else { ctx.strokeStyle = currentColor; ctx.fillStyle = currentColor; } }
+    function drawLine(ctx, x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+    function drawRect(ctx, x1, y1, x2, y2) { ctx.beginPath(); ctx.rect(Math.min(x1,x2), Math.min(y1,y2), Math.abs(x2-x1), Math.abs(y2-y1)); ctx.stroke(); }
+    function drawCircle(ctx, cx, cy, x2, y2) { const r = Math.hypot(x2-cx, y2-cy); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke(); }
+    function drawArrow(ctx, x1, y1, x2, y2) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const arrowLen = Math.min(Math.hypot(x2-x1, y2-y1), brushSize*8);
+        const headLen = Math.min(arrowLen, brushSize*3);
+        const headHalfW = Math.max(brushSize+2, headLen*0.6);
+        const px = -Math.sin(angle), py = Math.cos(angle);
+        const bx = x2 - headLen * Math.cos(angle), by = y2 - headLen * Math.sin(angle);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(bx + headHalfW*px, by + headHalfW*py); ctx.lineTo(bx - headHalfW*px, by - headHalfW*py); ctx.closePath(); ctx.fill();
+    }
+    function constrainPos(sx, sy, ex, ey, tool) {
+        if (tool === 'line' || tool === 'arrow') {
+            const dx = ex-sx, dy = ey-sy;
+            const angle = Math.atan2(dy, dx);
+            const snap = Math.round(angle / (Math.PI/4)) * (Math.PI/4);
+            const dist = Math.hypot(dx, dy);
+            return { x: sx + Math.cos(snap)*dist, y: sy + Math.sin(snap)*dist };
         }
-        mergeBtn.disabled = pdfFiles.length < 2;
-    });
+        if (tool === 'rect') {
+            const dx = ex-sx, dy = ey-sy;
+            const side = Math.max(Math.abs(dx), Math.abs(dy));
+            return { x: sx + Math.sign(dx)*side, y: sy + Math.sign(dy)*side };
+        }
+        return { x: ex, y: ey };
+    }
+    function hexToRgb(hex) { const n = parseInt(hex.slice(1),16); return [(n>>16)&255, (n>>8)&255, n&255]; }
+    function floodFill(sx, sy, hex) {
+        const [fr,fg,fb] = hexToRgb(hex);
+        const imgData = mainCtx.getImageData(0,0,CANVAS_W,CANVAS_H);
+        const d = imgData.data, w = CANVAS_W, h = CANVAS_H;
+        sx = Math.max(0, Math.min(w-1, Math.round(sx))); sy = Math.max(0, Math.min(h-1, Math.round(sy)));
+        const idx = (sy*w + sx)*4;
+        const sr = d[idx], sg = d[idx+1], sb = d[idx+2], sa = d[idx+3];
+        if (sr===fr && sg===fg && sb===fb && sa===255) return;
+        const tol = 32;
+        function match(i) { return Math.abs(d[i]-sr)<=tol && Math.abs(d[i+1]-sg)<=tol && Math.abs(d[i+2]-sb)<=tol && Math.abs(d[i+3]-sa)<=tol; }
+        function paint(i) { d[i]=fr; d[i+1]=fg; d[i+2]=fb; d[i+3]=255; }
+        let stack = [];
+        let lx = sx, rx = sx;
+        while (lx>0 && match((sy*w + lx-1)*4)) lx--;
+        while (rx<w-1 && match((sy*w + rx+1)*4)) rx++;
+        for (let x=lx; x<=rx; x++) paint((sy*w + x)*4);
+        stack.push([lx, rx, sy, -1]);
+        while (stack.length) {
+            const [sl, sr2, sy2, py] = stack.pop();
+            for (const ny of [sy2-1, sy2+1]) {
+                if (ny<0 || ny>=h || ny===py) continue;
+                let x = sl;
+                while (x <= sr2) {
+                    while (x<=sr2 && !match((ny*w + x)*4)) x++;
+                    if (x>sr2) break;
+                    let spanL = x;
+                    while (spanL>0 && match((ny*w + spanL-1)*4)) spanL--;
+                    let spanR = x;
+                    while (spanR<w-1 && match((ny*w + spanR+1)*4)) spanR++;
+                    for (let px=spanL; px<=spanR; px++) paint((ny*w + px)*4);
+                    stack.push([spanL, spanR, ny, sy2]);
+                    x = spanR + 1;
+                }
+            }
+        }
+        mainCtx.putImageData(imgData,0,0);
+    }
+    function createSelection(x1, y1, dx, dy) {
+        const x = Math.round(Math.min(x1, x1+dx)), y = Math.round(Math.min(y1, y1+dy));
+        const w = Math.round(Math.abs(dx)), h = Math.round(Math.abs(dy));
+        if (w<2 || h<2) { selState='none'; tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); return; }
+        selPreState = mainCtx.getImageData(0,0,CANVAS_W,CANVAS_H);
+        selRect = { w, h }; selPos = { x, y };
+        selCanvas = document.createElement('canvas'); selCanvas.width=w; selCanvas.height=h;
+        selCanvas.getContext('2d').drawImage(mainCanvas, x, y, w, h, 0, 0, w, h);
+        mainCtx.fillStyle = '#ffffff'; mainCtx.fillRect(x, y, w, h);
+        selBgData = mainCtx.getImageData(0,0,CANVAS_W,CANVAS_H);
+        redrawSelection();
+        selState = 'selected';
+    }
+    function redrawSelection() { tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); tempCtx.drawImage(selCanvas, selPos.x, selPos.y); tempCtx.setLineDash([6,4]); tempCtx.strokeStyle = '#3b82f6'; tempCtx.strokeRect(selPos.x+0.5, selPos.y+0.5, selRect.w-1, selRect.h-1); tempCtx.setLineDash([]); }
+    function commitSelection() { if (!selCanvas) return; mainCtx.putImageData(selBgData,0,0); mainCtx.drawImage(selCanvas, selPos.x, selPos.y); tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); selCanvas=null; selBgData=null; selRect=null; selPos=null; selPreState=null; selState='none'; saveState(); }
+    function cancelSelection() { if (selPreState) mainCtx.putImageData(selPreState,0,0); tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); selCanvas=null; selBgData=null; selRect=null; selPos=null; selPreState=null; selState='none'; }
+    function isInsideSelection(px, py) { return selPos && px>=selPos.x && px<=selPos.x+selRect.w && py>=selPos.y && py<=selPos.y+selRect.h; }
+    function startTextInput(cx, cy) {
+        commitText();
+        const wr = canvasWrapper.getBoundingClientRect();
+        const sx = wr.width / CANVAS_W, sy = wr.height / CANVAS_H;
+        const fontSize = Math.max(14, brushSize);
+        const ta = document.createElement('textarea');
+        ta.id = 'textOverlay';
+        ta.style.position = 'absolute';
+        ta.style.left = (cx * sx) + 'px';
+        ta.style.top = (cy * sy) + 'px';
+        ta.style.fontSize = (fontSize * sy) + 'px';
+        ta.style.lineHeight = (fontSize * sy * 1.2) + 'px';
+        ta.style.color = currentColor;
+        ta.style.fontFamily = 'sans-serif';
+        ta.style.background = 'transparent';
+        ta.style.border = '1px dashed #e5a12e';
+        ta.style.resize = 'none';
+        ta.style.padding = '2px';
+        ta.style.outline = 'none';
+        ta.dataset.cx = cx; ta.dataset.cy = cy; ta.dataset.fs = fontSize;
+        canvasScaler.appendChild(ta);
+        ta.focus();
+        ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+        ta.addEventListener('keydown', (te) => { if (te.key === 'Escape') { ta.remove(); } if (te.key === 'Enter' && (te.ctrlKey || te.metaKey)) { commitText(); } });
+    }
+    function commitText() {
+        const ta = document.getElementById('textOverlay');
+        if (!ta) return;
+        const text = ta.value.trim();
+        if (text) {
+            const cx = parseFloat(ta.dataset.cx), cy = parseFloat(ta.dataset.cy), fontSize = parseFloat(ta.dataset.fs);
+            mainCtx.save(); mainCtx.font = fontSize + 'px sans-serif'; mainCtx.fillStyle = currentColor; mainCtx.textBaseline = 'top';
+            text.split('\n').forEach((line,i) => { mainCtx.fillText(line, cx, cy + i*fontSize*1.2); });
+            mainCtx.restore(); saveState();
+        }
+        ta.remove();
+    }
 
-    // دانلود
-    downloadBtn.addEventListener('click', () => {
-        if (!mergedPdfBytes) return;
-        const name = (outputFileName.value.trim() || 'merged') + '.pdf';
-        const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    });
-
-    // ریست
-    resetBtn.addEventListener('click', () => {
-        pdfFiles = [];
-        mergedPdfBytes = null;
-        if (sortable) { sortable.destroy(); sortable = null; }
-        filesContainer.innerHTML = '';
-        outputFileName.value = 'merged';
-        normalizeSizes.checked = false;
-        uploadArea.style.display = '';
-        filesList.classList.remove('show');
-        addMoreArea.classList.remove('show');
-        settingsSection.classList.remove('show');
-        actionsSection.classList.remove('show');
-        resultSection.classList.remove('show');
-        progressSection.classList.remove('show');
-    });
-
-    // رویدادهای آپلود
-    uploadArea.addEventListener('click', () => fileInput.click());
-    uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
-    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
-    uploadArea.addEventListener('drop', (e) => {
+    function onPointerDown(e) {
         e.preventDefault();
-        uploadArea.classList.remove('drag-over');
-        handleFiles(e.dataTransfer.files);
-    });
-    fileInput.addEventListener('change', (e) => {
-        handleFiles(e.target.files);
-        fileInput.value = '';
-    });
-    addMoreArea.addEventListener('click', (e) => {
-        if (e.target === addMoreInput) return;
-        addMoreInput.click();
-    });
-    addMoreInput.addEventListener('change', (e) => {
-        handleFiles(e.target.files);
-        addMoreInput.value = '';
-    });
-    addMoreArea.addEventListener('dragover', (e) => {
+        if (spaceDown && zoom > 1) {
+            isPanning = true;
+            panStartX = e.clientX - panX; panStartY = e.clientY - panY;
+            tempCanvas.style.cursor = 'grabbing';
+            tempCanvas.setPointerCapture(e.pointerId);
+            return;
+        }
+        const pos = getPos(e);
+        if (currentTool === 'text') { startTextInput(pos.x, pos.y); return; }
+        if (currentTool === 'fill') { floodFill(pos.x, pos.y, currentColor); saveState(); return; }
+        tempCanvas.setPointerCapture(e.pointerId);
+        if (currentTool === 'select') {
+            if (selState === 'selected' && isInsideSelection(pos.x, pos.y)) { selState = 'moving'; isDrawing = true; lastX = pos.x; lastY = pos.y; }
+            else { if (selState === 'selected') commitSelection(); selState = 'selecting'; isDrawing = true; startX = pos.x; startY = pos.y; }
+            return;
+        }
+        isDrawing = true; startX = pos.x; startY = pos.y; lastX = pos.x; lastY = pos.y;
+        if (currentTool === 'brush' || currentTool === 'eraser') { setupCtx(mainCtx); mainCtx.beginPath(); mainCtx.moveTo(pos.x, pos.y); mainCtx.lineTo(pos.x, pos.y); mainCtx.stroke(); }
+    }
+    function onPointerMove(e) {
+        if (isPanning) { panX = e.clientX - panStartX; panY = e.clientY - panStartY; clampPan(); updateTransform(); return; }
+        let pos = getPos(e);
+        if (currentTool === 'select' && selState === 'selected' && !isDrawing) { tempCanvas.style.cursor = isInsideSelection(pos.x, pos.y) ? 'move' : 'crosshair'; }
+        if (!isDrawing) return;
         e.preventDefault();
-        addMoreArea.style.borderColor = '#e5a12e';
-        addMoreArea.style.color = '#e5a12e';
-    });
-    addMoreArea.addEventListener('dragleave', () => {
-        addMoreArea.style.borderColor = '';
-        addMoreArea.style.color = '';
-    });
-    addMoreArea.addEventListener('drop', (e) => {
-        e.preventDefault();
-        addMoreArea.style.borderColor = '';
-        addMoreArea.style.color = '';
-        handleFiles(e.dataTransfer.files);
-    });
+        if (currentTool === 'select') {
+            if (selState === 'selecting') { tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); tempCtx.setLineDash([6,4]); tempCtx.strokeStyle = '#3b82f6'; tempCtx.strokeRect(Math.min(startX,pos.x), Math.min(startY,pos.y), Math.abs(pos.x-startX), Math.abs(pos.y-startY)); tempCtx.setLineDash([]); }
+            else if (selState === 'moving') { selPos.x += pos.x - lastX; selPos.y += pos.y - lastY; lastX = pos.x; lastY = pos.y; redrawSelection(); }
+            return;
+        }
+        if (currentTool === 'brush' || currentTool === 'eraser') { setupCtx(mainCtx); drawLine(mainCtx, lastX, lastY, pos.x, pos.y); lastX = pos.x; lastY = pos.y; return; }
+        if (e.shiftKey) pos = constrainPos(startX, startY, pos.x, pos.y, currentTool);
+        tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); setupCtx(tempCtx);
+        if (currentTool === 'line') drawLine(tempCtx, startX, startY, pos.x, pos.y);
+        else if (currentTool === 'arrow') drawArrow(tempCtx, startX, startY, pos.x, pos.y);
+        else if (currentTool === 'rect') drawRect(tempCtx, startX, startY, pos.x, pos.y);
+        else if (currentTool === 'circle') drawCircle(tempCtx, startX, startY, pos.x, pos.y);
+    }
+    function onPointerUp(e) {
+        if (isPanning) { isPanning = false; if (spaceDown && zoom>1) tempCanvas.style.cursor = 'grab'; else updateCursor(); return; }
+        if (!isDrawing) return;
+        isDrawing = false;
+        let pos = getPos(e);
+        if (currentTool === 'select') {
+            if (selState === 'selecting') createSelection(startX, startY, pos.x-startX, pos.y-startY);
+            else if (selState === 'moving') selState = 'selected';
+            return;
+        }
+        if (currentTool === 'line' || currentTool === 'arrow' || currentTool === 'rect' || currentTool === 'circle') {
+            if (e.shiftKey) pos = constrainPos(startX, startY, pos.x, pos.y, currentTool);
+            setupCtx(mainCtx);
+            if (currentTool === 'line') drawLine(mainCtx, startX, startY, pos.x, pos.y);
+            else if (currentTool === 'arrow') drawArrow(mainCtx, startX, startY, pos.x, pos.y);
+            else if (currentTool === 'rect') drawRect(mainCtx, startX, startY, pos.x, pos.y);
+            else if (currentTool === 'circle') drawCircle(mainCtx, startX, startY, pos.x, pos.y);
+            tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H);
+        }
+        saveState();
+    }
+    tempCanvas.addEventListener('pointerdown', onPointerDown);
+    tempCanvas.addEventListener('pointermove', onPointerMove);
+    tempCanvas.addEventListener('pointerup', onPointerUp);
+    tempCanvas.addEventListener('pointerleave', onPointerUp);
+    canvasWrapper.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const factor = e.deltaY < 0 ? 1.1 : 1/1.1; zoomAtPoint(e.clientX, e.clientY, zoom * factor); }, { passive: false });
 
-    // مقداردهی اولیه
-    updateUI();
+    const toolBtns = document.querySelectorAll('[data-tool]');
+    toolBtns.forEach(btn => { btn.addEventListener('click', () => { if (btn.dataset.tool !== 'select' && selState !== 'none') commitSelection(); if (btn.dataset.tool !== 'text') commitText(); toolBtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentTool = btn.dataset.tool; updateCursor(); }); });
+    document.querySelectorAll('.color-swatch').forEach(s => { s.addEventListener('click', () => { currentColor = s.dataset.color; document.querySelectorAll('.color-swatch').forEach(sw=>sw.classList.remove('active')); s.classList.add('active'); document.getElementById('colorPicker').value = currentColor; }); });
+    const colorPicker = document.getElementById('colorPicker'); colorPicker.addEventListener('input', e => { currentColor = e.target.value; document.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('active')); }); colorPicker.addEventListener('change', e => { pushRecentColor(e.target.value); });
+    const brushSizeInput = document.getElementById('brushSize'); const mobileBrushSize = document.getElementById('mobileBrushSize'); const sizePreviewDot = document.getElementById('sizePreviewDot'); const mobilePreviewDot = document.querySelector('.toolbar-mobile-controls .size-preview-dot');
+    function syncBrushSize() { brushSize = parseInt(brushSizeInput.value); brushSizeInput.value = brushSize; if(mobileBrushSize) mobileBrushSize.value = brushSize; const sz = Math.min(brushSize, 26); sizePreviewDot.style.width = sz+'px'; sizePreviewDot.style.height = sz+'px'; if(mobilePreviewDot) { mobilePreviewDot.style.width = sz+'px'; mobilePreviewDot.style.height = sz+'px'; } updateCursor(); }
+    brushSizeInput.addEventListener('input', syncBrushSize); if(mobileBrushSize) mobileBrushSize.addEventListener('input', syncBrushSize);
+    document.getElementById('btn-undo').addEventListener('click', undo); document.getElementById('btn-redo').addEventListener('click', redo);
+    document.getElementById('btn-save').addEventListener('click', () => { if(selState !== 'none') commitSelection(); commitText(); const a=document.createElement('a'); a.download='painting.png'; a.href=mainCanvas.toDataURL(); a.click(); });
+    document.getElementById('btn-copy').addEventListener('click', async () => { if(selState !== 'none') commitSelection(); commitText(); const blob = await new Promise(r=>mainCanvas.toBlob(r)); await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); });
+    document.getElementById('btn-clear').addEventListener('click', () => { if(confirm('پاک کردن بوم؟')) { if(selState !== 'none') cancelSelection(); commitText(); mainCtx.fillStyle='#ffffff'; mainCtx.fillRect(0,0,CANVAS_W,CANVAS_H); tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); saveState(); } });
+    const fileInput = document.createElement('input'); fileInput.type='file'; fileInput.accept='image/*'; fileInput.style.display='none'; document.body.appendChild(fileInput);
+    document.getElementById('btn-open').addEventListener('click', ()=>fileInput.click());
+    fileInput.addEventListener('change', e => { if(e.target.files[0]) loadImageFile(e.target.files[0]); fileInput.value=''; });
+    function loadImageFile(file) { if(!file||!file.type.startsWith('image/')) return; const img=new Image(); img.onload=()=>{ if(selState!=='none') cancelSelection(); commitText(); const scale=Math.min(CANVAS_W/img.width, CANVAS_H/img.height,1); const w=img.width*scale, h=img.height*scale; const x=(CANVAS_W-w)/2, y=(CANVAS_H-h)/2; mainCtx.fillStyle='#ffffff'; mainCtx.fillRect(0,0,CANVAS_W,CANVAS_H); mainCtx.drawImage(img,x,y,w,h); saveState(); URL.revokeObjectURL(img.src); }; img.src=URL.createObjectURL(file); }
+    canvasWrapper.addEventListener('dragover', e=>e.preventDefault()); canvasWrapper.addEventListener('drop', e=>{e.preventDefault(); if(e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]); });
+    document.addEventListener('paste', e=>{ if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return; const items=e.clipboardData?.items; for(const item of items) if(item.type.startsWith('image/')) { e.preventDefault(); loadImageFile(item.getAsFile()); break; } });
+    document.addEventListener('keydown', e => {
+        if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+        if(e.code==='Space') { e.preventDefault(); if(!spaceDown){spaceDown=true; if(zoom>1) tempCanvas.style.cursor='grab';} return; }
+        if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
+        if((e.ctrlKey||e.metaKey) && (e.key.toLowerCase()==='y' || (e.key.toLowerCase()==='z' && e.shiftKey))) { e.preventDefault(); redo(); return; }
+        if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s') { e.preventDefault(); document.getElementById('btn-save').click(); return; }
+        if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='a') { e.preventDefault(); if(currentTool!=='select') document.querySelector('[data-tool="select"]').click(); createSelection(0,0,CANVAS_W,CANVAS_H); return; }
+        if((e.ctrlKey||e.metaKey) && (e.key==='='||e.key==='+')) { e.preventDefault(); const wr=canvasWrapper.getBoundingClientRect(); zoomAtPoint(wr.left+wr.width/2, wr.top+wr.height/2, zoom*1.25); return; }
+        if((e.ctrlKey||e.metaKey) && e.key==='-') { e.preventDefault(); const wr=canvasWrapper.getBoundingClientRect(); zoomAtPoint(wr.left+wr.width/2, wr.top+wr.height/2, zoom/1.25); return; }
+        if((e.ctrlKey||e.metaKey) && e.key==='0') { e.preventDefault(); resetZoom(); return; }
+        if(e.key==='Escape') { if(selState!=='none') { cancelSelection(); return; } if(isFs) exitFs(); return; }
+        if(e.key==='Delete' && selState==='selected') { mainCtx.putImageData(selBgData,0,0); tempCtx.clearRect(0,0,CANVAS_W,CANVAS_H); selCanvas=null; selBgData=null; selRect=null; selPos=null; selPreState=null; selState='none'; saveState(); return; }
+        if(e.ctrlKey||e.metaKey||e.altKey) return;
+        const k=e.key.toLowerCase();
+        if(k==='b') document.querySelector('[data-tool="brush"]').click();
+        else if(k==='e') document.querySelector('[data-tool="eraser"]').click();
+        else if(k==='l') document.querySelector('[data-tool="line"]').click();
+        else if(k==='a') document.querySelector('[data-tool="arrow"]').click();
+        else if(k==='r') document.querySelector('[data-tool="rect"]').click();
+        else if(k==='c') document.querySelector('[data-tool="circle"]').click();
+        else if(k==='g') document.querySelector('[data-tool="fill"]').click();
+        else if(k==='t') document.querySelector('[data-tool="text"]').click();
+        else if(k==='v') document.querySelector('[data-tool="select"]').click();
+        else if(k==='[') { brushSize = Math.max(1, brushSize-1); syncBrushSize(); }
+        else if(k===']') { brushSize = Math.min(50, brushSize+1); syncBrushSize(); }
+    });
+    document.addEventListener('keyup', e => { if(e.key===' ' || e.code==='Space') { spaceDown=false; if(!isPanning) updateCursor(); } });
+    const paintApp = document.getElementById('paintApp'); const fsBtn = document.getElementById('btn-fullscreen'); let isFs = false;
+    function enterFs() { if(isFs) return; commitText(); if(selState!=='none') cancelSelection(); isFs=true; paintApp.classList.add('paint-fs'); document.body.classList.add('paint-fs-body'); resetZoom(); }
+    function exitFs() { if(!isFs) return; isFs=false; paintApp.classList.remove('paint-fs'); document.body.classList.remove('paint-fs-body'); resetZoom(); }
+    fsBtn.addEventListener('click', () => isFs ? exitFs() : enterFs());
+
+    const RECENTS_KEY = 'paintRecentColors'; const MAX_RECENTS = 16;
+    function pushRecentColor(hex) { let arr = (()=>{ try{return JSON.parse(localStorage.getItem(RECENTS_KEY)||'[]');}catch(e){return [];} })(); arr = arr.filter(c=>c.toUpperCase()!==hex.toUpperCase()); arr.unshift(hex.toUpperCase()); arr = arr.slice(0,MAX_RECENTS); try{localStorage.setItem(RECENTS_KEY,JSON.stringify(arr));}catch(e){} }
+    const cmBackdrop = document.getElementById('colorModal'); const cmSv = document.getElementById('cmSv'); const cmSvHandle = document.getElementById('cmSvHandle'); const cmHue = document.getElementById('cmHue'); const cmHueHandle = document.getElementById('cmHueHandle'); const cmPreview = document.getElementById('cmPreview'); const cmHex = document.getElementById('cmHex'); const cmRecentsBox = document.getElementById('cmRecents'); const mobileTrigger = document.getElementById('mobileColorTrigger'); let cmHsv = { h:0, s:0, v:0 };
+    function hsvToRgb(h,s,v) { const c=v*s, x=c*(1-Math.abs(((h/60)%2)-1)), m=v-c; let r,g,b; if(h<60) [r,g,b]=[c,x,0]; else if(h<120) [r,g,b]=[x,c,0]; else if(h<180) [r,g,b]=[0,c,x]; else if(h<240) [r,g,b]=[0,x,c]; else if(h<300) [r,g,b]=[x,0,c]; else [r,g,b]=[c,0,x]; return [Math.round((r+m)*255), Math.round((g+m)*255), Math.round((b+m)*255)]; }
+    function rgbToHsv(r,g,b) { r/=255; g/=255; b/=255; const max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min; let h=0; if(d!==0) { if(max===r) h=((g-b)/d)%6; else if(max===g) h=(b-r)/d+2; else h=(r-g)/d+4; h*=60; if(h<0) h+=360; } return { h, s:max===0?0:d/max, v:max }; }
+    function hexToRgb2(hex) { hex=hex.replace(/^#/,''); if(hex.length===3) hex=hex.split('').map(c=>c+c).join(''); if(!/^[0-9a-f]{6}$/i.test(hex)) return null; const n=parseInt(hex,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+    function rgbToHex(r,g,b) { return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(); }
+    function renderModal() { const [pureR,pureG,pureB]=hsvToRgb(cmHsv.h,1,1); cmSv.style.backgroundColor=`rgb(${pureR},${pureG},${pureB})`; cmSvHandle.style.left=(cmHsv.s*100)+'%'; cmSvHandle.style.top=((1-cmHsv.v)*100)+'%'; cmHueHandle.style.left=(cmHsv.h/360*100)+'%'; const hex=rgbToHex(...hsvToRgb(cmHsv.h,cmHsv.s,cmHsv.v)); cmPreview.style.background=hex; if(document.activeElement!==cmHex) cmHex.value=hex; }
+    function loadRecents() { try{return JSON.parse(localStorage.getItem(RECENTS_KEY)||'[]');}catch(e){return [];} }
+    function renderRecents() { const arr=loadRecents(); cmRecentsBox.innerHTML=''; for(let i=0;i<8;i++) { const c=arr[i]; const btn=document.createElement('button'); btn.type='button'; btn.className='cm-recent'+(c?'':' empty'); if(c) { btn.style.background=c; btn.title=c; btn.addEventListener('click',()=>{ const rgb=hexToRgb2(c); if(rgb) { cmHsv=rgbToHsv(rgb[0],rgb[1],rgb[2]); renderModal(); } }); } cmRecentsBox.appendChild(btn); } }
+    function openColorModal() { const rgb=hexToRgb2(currentColor)||[0,0,0]; cmHsv=rgbToHsv(rgb[0],rgb[1],rgb[2]); renderRecents(); renderModal(); cmBackdrop.classList.add('open'); }
+    function closeColorModal() { cmBackdrop.classList.remove('open'); }
+    if(mobileTrigger) mobileTrigger.addEventListener('click', openColorModal);
+    cmBackdrop.addEventListener('click', e=>{if(e.target===cmBackdrop) closeColorModal();});
+    document.getElementById('cmCancel').addEventListener('click', closeColorModal);
+    document.getElementById('cmApply').addEventListener('click',()=>{ const hex=rgbToHex(...hsvToRgb(cmHsv.h,cmHsv.s,cmHsv.v)); currentColor=hex; pushRecentColor(hex); document.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('active')); document.getElementById('colorPicker').value=hex; closeColorModal(); });
+    function attachDrag(el,onMove){ let active=false; const update=(e)=>{ const rect=el.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; const x=Math.max(0,Math.min(rect.width, t.clientX-rect.left)); const y=Math.max(0,Math.min(rect.height, t.clientY-rect.top)); onMove(x/rect.width, y/rect.height); }; const start=(e)=>{ active=true; update(e); e.preventDefault(); }; const move=(e)=>{ if(active) { update(e); e.preventDefault(); } }; const end=()=>{ active=false; }; el.addEventListener('mousedown',start); el.addEventListener('touchstart',start,{passive:false}); document.addEventListener('mousemove',move); document.addEventListener('touchmove',move,{passive:false}); document.addEventListener('mouseup',end); document.addEventListener('touchend',end); document.addEventListener('touchcancel',end); }
+    attachDrag(cmSv, (fx,fy)=>{ cmHsv.s=fx; cmHsv.v=1-fy; renderModal(); });
+    attachDrag(cmHue, (fx)=>{ cmHsv.h=Math.max(0,Math.min(360, fx*360)); renderModal(); });
+    cmHex.addEventListener('input',()=>{ const rgb=hexToRgb2(cmHex.value); if(rgb) { const nh=rgbToHsv(rgb[0],rgb[1],rgb[2]); if(nh.s===0) nh.h=cmHsv.h; cmHsv=nh; renderModal(); } });
+    cmHex.addEventListener('blur',()=>{ cmHex.value=rgbToHex(...hsvToRgb(cmHsv.h,cmHsv.s,cmHsv.v)); });
+
+    initCanvas(); syncBrushSize(); updateCursor(); document.querySelector('.color-swatch[data-color="#000000"]').classList.add('active');
+})();
+</script>
+
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
 </script>
 </body>
 </html>
-```

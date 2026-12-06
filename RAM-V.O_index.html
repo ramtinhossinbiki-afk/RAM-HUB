@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RAM C | بهینه‌ساز تصویر</title>
+    <title>RAM C | کیو آر کد ساز حرفه‌ای</title>
     <style>
         * {
             margin: 0;
@@ -50,194 +50,63 @@
             transform: translateY(-1px);
         }
 
-        /* Drop zone */
-        .drop-zone {
-            background: #fefcf7;
-            border: 2px dashed #ffe2bc;
-            border-radius: 1.5rem;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-bottom: 1.5rem;
-        }
-
-        .drop-zone.drag-over {
-            border-color: #e5a12e;
-            background: #fffaf0;
-        }
-
-        /* Toolbar */
-        .toolbar {
-            background: #fefcf7;
-            border: 1px solid #fff0df;
-            border-radius: 1rem;
-            padding: 1rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .quality-control {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .quality-slider {
-            width: 130px;
-            height: 6px;
-            -webkit-appearance: none;
-            background: #ffe2bc;
-            border-radius: 3px;
-            outline: none;
-        }
-
-        .quality-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 16px;
-            height: 16px;
-            background: #e5a12e;
-            border-radius: 50%;
-            cursor: pointer;
-            border: none;
-        }
-
-        .max-width-input {
-            width: 80px;
-            padding: 0.3rem 0.5rem;
-            border: 1px solid #ffe2bc;
-            border-radius: 0.8rem;
-            background: white;
-            text-align: center;
-        }
-
-        .format-radios {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        .format-radios label {
+        .form-control, .form-select {
             background: #fffcf5;
             border: 1px solid #ffe2bc;
-            padding: 0.3rem 0.8rem;
-            border-radius: 2rem;
-            font-size: 0.75rem;
-            cursor: pointer;
-        }
-
-        .format-radios label.active {
-            background: #f9e0a0;
-            color: #784a0e;
-        }
-
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .image-card {
-            background: #ffffff;
-            border: 1px solid #fff0df;
             border-radius: 1rem;
-            overflow: hidden;
+            padding: 0.6rem 1rem;
+            width: 100%;
+            font-size: 0.85rem;
+            color: #2d3e50;
         }
 
-        .image-preview {
-            aspect-ratio: 4/3;
-            background: #fefcf7;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.5rem;
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: #e5a12e;
         }
 
-        .image-preview img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .image-info {
-            padding: 0.8rem;
-            border-top: 1px solid #fff0df;
-        }
-
-        .file-name {
-            font-weight: 700;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 0.5rem;
-        }
-
-        .size-compare {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.7rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .reduction-badge {
-            background: #10b981;
-            color: white;
-            padding: 0.1rem 0.4rem;
-            border-radius: 1rem;
-            font-size: 0.65rem;
-        }
-
-        .reduction-badge.negative {
-            background: #ef4444;
-        }
-
-        .card-actions {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .btn-download {
-            flex: 1;
-            background: #f9e0a0;
-            border: none;
-            padding: 0.4rem;
-            border-radius: 1.5rem;
-            font-weight: 700;
-            font-size: 0.7rem;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            color: #784a0e;
-        }
-
-        .btn-remove {
-            background: none;
+        .nav-pills .nav-link {
+            background: #fefaf2;
             border: 1px solid #ffe2bc;
-            border-radius: 1.5rem;
-            padding: 0.3rem 0.6rem;
-            cursor: pointer;
+            border-radius: 2rem;
+            margin: 0.2rem;
+            padding: 0.5rem 1rem;
             color: #b97f2e;
+            font-weight: 500;
         }
 
-        .progress-bar {
-            height: 4px;
-            background: #ffe2bc;
-            border-radius: 2px;
-            margin: 0.5rem 0;
-            overflow: hidden;
+        .nav-pills .nav-link.active {
+            background: #fce6b4;
+            color: #7a480c;
+            border-color: #f5cd8a;
         }
 
-        .progress-bar-fill {
-            width: 0%;
-            height: 100%;
-            background: #e5a12e;
-            transition: width 0.3s;
+        .tab-content {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .result-area {
+            background: #fefcf7;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #fff0e0;
+        }
+
+        .result-area canvas, .result-area img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+        }
+
+        .color-preview {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #fff0d6;
+            cursor: pointer;
         }
 
         footer {
@@ -254,359 +123,345 @@
             color: #c8821f;
         }
 
-        @media (max-width: 640px) {
-            .toolbar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .format-radios {
-                justify-content: center;
-            }
+        .slider {
+            width: 100%;
+            margin: 0.5rem 0;
         }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs2@0.0.2/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style id="ramhub-global-theme">
+:root{color-scheme:light}
+html{transition:background-color .35s ease,color .35s ease}
+body{transition:background-color .35s ease,color .35s ease}
+*,*::before,*::after{transition-property:background-color,border-color,color,box-shadow;transition-duration:.28s;transition-timing-function:ease}
+.ramhub-topbar{direction:rtl;position:relative;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:0 auto 22px;padding:13px 18px;border:1px solid rgba(210,160,65,.24);border-radius:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(30,40,55,.07);font-family:Vazirmatn,'Segoe UI',sans-serif}
+.ramhub-topbrand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;color:#263244}
+.ramhub-brandmark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#18202b;font-weight:900}
+.ramhub-creator{font-size:11px;color:#8a6a32;text-decoration:none;direction:ltr;font-weight:750}
+.ramhub-tools{display:flex;align-items:center;gap:9px}
+.ramhub-theme-toggle{border:1px solid #e8dfce;background:#fffaf0;color:#7e591b;border-radius:11px;padding:9px 13px;font:700 11px Vazirmatn, sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ramhub-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b7832828}
+.ramhub-github-icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#10141b!important;color:#edf1f7!important}
+html[data-theme="dark"] .ramhub-topbar{background:rgba(25,31,41,.9);border-color:#344050;box-shadow:0 10px 32px #0005}
+html[data-theme="dark"] .ramhub-topbrand{color:#f1f4f8}
+html[data-theme="dark"] .ramhub-creator{color:#efc36c}
+html[data-theme="dark"] .ramhub-theme-toggle{background:#252d39;color:#f2c56b;border-color:#465163}
+html[data-theme="dark"] .card,html[data-theme="dark"] .glass-card,html[data-theme="dark"] .container-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .box,html[data-theme="dark"] .modal,html[data-theme="dark"] .settings-card,html[data-theme="dark"] .tool-card{background-color:#1b222d!important;color:#edf1f7!important;border-color:#303b4a!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#141a23!important;color:#edf1f7!important;border-color:#3a4657!important}
+html[data-theme="dark"] button:not(.ramhub-theme-toggle){filter:brightness(.92)}
+html[data-theme="dark"] footer{border-color:#303b4a!important;color:#9aa6b5!important}
+html[data-theme="dark"] a{color:inherit}
+@media(max-width:600px){.ramhub-topbar{padding:10px 12px;margin-bottom:15px}.ramhub-topbrand{font-size:11px}.ramhub-creator{font-size:10px}.ramhub-theme-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<style id="ramhub-github-link-style">.ramhub-tools{display:flex;align-items:center;gap:10px}.ramhub-github-link{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ramhub-border,rgba(120,120,120,.2));border-radius:12px;color:var(--ramhub-text,#222);text-decoration:none;transition:transform .25s ease,background .25s ease,color .25s ease}.ramhub-github-link:hover{transform:translateY(-2px);background:var(--ramhub-accent,#f2b84b);color:#181717}</style>
 </head>
-<body>
+<body><header class="ramhub-topbar"><div class="ramhub-topbrand"><span class="ramhub-brandmark">R</span><span>RAM HUB</span><a class="ramhub-creator" href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer">@RAMtinHB</a></div><div class="ramhub-tools"><a class="ramhub-github-link" href="https://ramtinhossinbiki-afk.github.io/RAN-Q/" target="_blank" rel="noopener noreferrer" aria-label="صفحه این ابزار در RAM HUB" title="صفحه این ابزار"><svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:22px;height:22px;display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/></svg></a><button class="ramhub-theme-toggle" id="ramhubThemeToggle" type="button" aria-label="تغییر پوسته"><span id="ramhubThemeIcon">☾</span><span id="ramhubThemeLabel">حالت تاریک</span></button></div></header>
 <div class="card" style="padding: 1.8rem 1.5rem;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem;">
         <div>
-            <h1>RAM V.O</h1>
-            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN VOLUME OPTIMIZER · بهینه‌ساز تصویر</span>
+            <h1>RAM Q.C</h1>
+            <span style="font-size:0.7rem; color:#cc9a5c;">RAMTIN QR CODE · کیو آر کد ساز حرفه‌ای</span>
         </div>
-        <div>
+        <div style="display: flex; gap: 0.5rem;">
             <a href="https://github.com/ramtinhossinbiki" target="_blank" style="text-decoration: none;">
-                <button class="btn" style="background:#f5f0e8;">🐙 گیت‌هاب</button>
+                <button class="btn" style="background:#f5f0e8;"><svg class="ram-github-icon" viewBox="0 0 1024 1024" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)"/></svg> گیت‌هاب</button>
             </a>
         </div>
     </div>
 
-    <!-- Drop Zone -->
-    <div id="dropZone" class="drop-zone">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e5a12e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 1rem;">
-            <path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
-        </svg>
-        <p class="font-bold mb-1">تصاویر را اینجا بکشید و رها کنید</p>
-        <p class="text-sm mb-2" style="color:#b97f2e;">یا برای انتخاب کلیک کنید</p>
-        <p class="text-xs" style="color:#b97f2e;">فرمت‌های مجاز: JPG, PNG, WebP • حداکثر ۲۰ فایل • هر فایل تا ۳۰ مگابایت</p>
-        <input type="file" id="fileInput" class="hidden" accept="image/jpeg,image/png,image/webp" multiple style="display:none;">
-    </div>
+    <div class="row" style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+        <!-- سمت راست: فرم ورودی -->
+        <div style="flex: 2; min-width: 250px;">
+            <ul class="nav nav-pills" style="display: flex; flex-wrap: wrap; gap: 0.2rem; margin-bottom: 1rem;" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-type="link">لینک</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-type="text">متن</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-type="tel">تلفن</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-type="wifi">وای‌فای</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-type="vcard">کارت ویزیت</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="tabContent">
+                <!-- لینک -->
+                <div class="tab-pane active" id="link-pane">
+                    <label>آدرس وب</label>
+                    <input type="url" id="linkData" class="form-control" placeholder="https://example.com" value="">
+                </div>
+                <!-- متن -->
+                <div class="tab-pane" id="text-pane" style="display: none;">
+                    <label>متن</label>
+                    <textarea id="textData" class="form-control" rows="3" placeholder="متن دلخواه ..."></textarea>
+                </div>
+                <!-- تلفن -->
+                <div class="tab-pane" id="tel-pane" style="display: none;">
+                    <label>شماره تلفن</label>
+                    <input type="tel" id="telData" class="form-control" placeholder="+98 912 123 4567">
+                </div>
+                <!-- وای‌فای -->
+                <div class="tab-pane" id="wifi-pane" style="display: none;">
+                    <label>نام شبکه (SSID)</label>
+                    <input type="text" id="wifiSsid" class="form-control" placeholder="MyWiFi">
+                    <label class="mt-2">رمز</label>
+                    <input type="text" id="wifiPass" class="form-control" placeholder="password">
+                    <label class="mt-2">نوع امنیت</label>
+                    <select id="wifiEnc" class="form-select">
+                        <option value="WPA">WPA/WPA2</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">بدون رمز</option>
+                    </select>
+                </div>
+                <!-- کارت ویزیت ساده -->
+                <div class="tab-pane" id="vcard-pane" style="display: none;">
+                    <label>نام و نام خانوادگی</label>
+                    <input type="text" id="vcardName" class="form-control" placeholder="علی رضایی">
+                    <label class="mt-2">شماره موبایل</label>
+                    <input type="tel" id="vcardPhone" class="form-control" placeholder="0912 123 4567">
+                    <label class="mt-2">ایمیل</label>
+                    <input type="email" id="vcardEmail" class="form-control" placeholder="info@example.com">
+                    <label class="mt-2">شرکت / عنوان شغلی</label>
+                    <input type="text" id="vcardOrg" class="form-control" placeholder="شرکت نگار نو">
+                </div>
+            </div>
 
-    <!-- Toolbar (hidden initially) -->
-    <div id="toolbar" class="toolbar" style="display: none;">
-        <div class="toolbar-info">
-            تعداد: <span id="fileCount">0</span> تصویر ·
-            صرفه‌جویی کل: <strong id="totalSaved">0 کیلوبایت</strong>
+            <div class="mt-3">
+                <label>رنگ QR</label>
+                <input type="color" id="qrColor" value="#12232f" style="width: 50px; height: 40px; border-radius: 8px; border: 1px solid #ffe2bc;">
+                <label class="me-2">رنگ پس‌زمینه</label>
+                <input type="color" id="qrBgColor" value="#ffffff" style="width: 50px; height: 40px; border-radius: 8px; border: 1px solid #ffe2bc;">
+                <label class="me-2">اندازه (px)</label>
+                <select id="qrSize" class="form-select" style="width: auto; display: inline-block; width: 100px;">
+                    <option value="200">200</option>
+                    <option value="300" selected>300</option>
+                    <option value="400">400</option>
+                    <option value="500">500</option>
+                </select>
+            </div>
+
+            <div class="mt-3">
+                <label>لوگو (اختیاری)</label>
+                <input type="file" id="logoUpload" accept="image/png, image/jpeg" class="form-control">
+                <div class="mt-2">
+                    <label>اندازه لوگو (%)</label>
+                    <input type="range" id="logoSize" min="10" max="40" value="20" class="slider">
+                    <span id="logoSizeVal">20%</span>
+                </div>
+            </div>
+
+            <div class="mt-3" style="display: flex; gap: 1rem;">
+                <button id="generateBtn" class="btn btn-primary">ایجاد کیوآرکد</button>
+                <button id="downloadBtn" class="btn">دانلود PNG</button>
+            </div>
         </div>
-        <div class="toolbar-actions" style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
-            <div class="quality-control">
-                <label>کیفیت:</label>
-                <input type="range" id="quality" class="quality-slider" min="10" max="100" value="80" step="5">
-                <span id="qualityValue" class="quality-value">0.8</span>
+
+        <!-- سمت چپ: نمایش QR -->
+        <div style="flex: 1; min-width: 250px;">
+            <div class="result-area">
+                <div id="qrcodeCanvas"></div>
+                <div id="qrPreview" style="margin-top: 0.5rem; font-size:0.8rem; color:#b97f2e;"></div>
             </div>
-            <div class="quality-control">
-                <label>عرض:</label>
-                <input type="number" id="maxWidth" class="max-width-input" placeholder="خودکار" min="1">
-            </div>
-            <div class="format-radios">
-                <span>فرمت:</span>
-                <label class="active"><input type="radio" name="outputFormat" value="auto" checked style="display:none;"> خودکار</label>
-                <label><input type="radio" name="outputFormat" value="image/jpeg" style="display:none;"> JPG</label>
-                <label><input type="radio" name="outputFormat" value="image/png" style="display:none;"> PNG</label>
-                <label><input type="radio" name="outputFormat" value="image/webp" style="display:none;"> WebP</label>
-            </div>
-            <button id="btnDownloadAll" class="btn btn-primary" style="display: none;">دانلود همه (ZIP)</button>
-            <button id="btnClearAll" class="btn">پاک کردن</button>
         </div>
     </div>
-
-    <!-- Grid for images -->
-    <div id="imageGrid" class="image-grid"></div>
-
-    <footer>🔒 فشرده‌سازی در مرورگر شما انجام می‌شود · هیچ تصویری به سرور ارسال نمی‌گردد · دانلود تکی یا گروهی به صورت ZIP</footer>
+    <footer>🔒 کیوآرکدها به صورت محلی و بدون ارسال به سرور ساخته می‌شوند · قابلیت درج لوگو و رنگ دلخواه · تضمین بدون انقضا</footer>
 </div>
 
 <script>
-    (function(){
-        const lang = 'fa';
-        const MAX_FILES = 20;
-        const MAX_SIZE = 30 * 1024 * 1024;
+    // متغیرها
+    let currentQR = null;
+    let currentData = "";
+    let currentLogo = null; // فایل آپلود شده
 
-        let images = [];          // { id, file, originalSize, compressedBlob, compressedSize, previewUrl, status }
-        let currentQuality = 0.8;
-
-        // DOM elements
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('fileInput');
-        const toolbar = document.getElementById('toolbar');
-        const imageGrid = document.getElementById('imageGrid');
-        const qualitySlider = document.getElementById('quality');
-        const qualityValueEl = document.getElementById('qualityValue');
-        const maxWidthInput = document.getElementById('maxWidth');
-        const fileCountEl = document.getElementById('fileCount');
-        const totalSavedEl = document.getElementById('totalSaved');
-        const btnDownloadAll = document.getElementById('btnDownloadAll');
-        const btnClearAll = document.getElementById('btnClearAll');
-        const formatRadios = document.querySelectorAll('input[name="outputFormat"]');
-        const formatLabels = document.querySelectorAll('.format-radios label');
-
-        // Helper: format bytes (Persian digits)
-        function toPersianDigits(str) {
-            return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    // تابع تولید متن نهایی بر اساس نوع
+    function getQRContent() {
+        const activeTab = document.querySelector('.nav-link.active').getAttribute('data-bs-type');
+        if (activeTab === 'link') {
+            return document.getElementById('linkData').value.trim();
+        } else if (activeTab === 'text') {
+            return document.getElementById('textData').value.trim();
+        } else if (activeTab === 'tel') {
+            let tel = document.getElementById('telData').value.trim();
+            if (tel) return "tel:" + tel;
+            return "";
+        } else if (activeTab === 'wifi') {
+            let ssid = document.getElementById('wifiSsid').value.trim();
+            let pass = document.getElementById('wifiPass').value;
+            let enc = document.getElementById('wifiEnc').value;
+            if (!ssid) return "";
+            if (enc === "nopass") return `WIFI:S:${ssid};T:nopass;;`;
+            return `WIFI:S:${ssid};T:${enc};P:${pass};;`;
+        } else if (activeTab === 'vcard') {
+            let name = document.getElementById('vcardName').value.trim();
+            let phone = document.getElementById('vcardPhone').value.trim();
+            let email = document.getElementById('vcardEmail').value.trim();
+            let org = document.getElementById('vcardOrg').value.trim();
+            let vcard = "BEGIN:VCARD\nVERSION:3.0\n";
+            if (name) vcard += `FN:${name}\nN:${name};;;\n`;
+            if (phone) vcard += `TEL:${phone}\n`;
+            if (email) vcard += `EMAIL:${email}\n`;
+            if (org) vcard += `ORG:${org}\n`;
+            vcard += "END:VCARD";
+            return vcard;
         }
-        function formatBytes(bytes) {
-            if (!bytes) return '0 B';
-            const sizes = ['B', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(1024));
-            const val = bytes / Math.pow(1024, i);
-            return toPersianDigits(val.toFixed(1)) + ' ' + sizes[i];
-        }
+        return "";
+    }
 
-        // Update toolbar visibility and stats
-        function updateStats() {
-            const completed = images.filter(img => img.status === 'done');
-            const totalOriginal = completed.reduce((s, img) => s + img.originalSize, 0);
-            const totalCompressed = completed.reduce((s, img) => s + img.compressedSize, 0);
-            const saved = totalOriginal - totalCompressed;
-            fileCountEl.textContent = toPersianDigits(images.length);
-            totalSavedEl.textContent = saved > 0 ? formatBytes(saved) : '۰ B';
-            btnDownloadAll.style.display = completed.length > 0 ? 'inline-block' : 'none';
-            toolbar.style.display = images.length ? 'flex' : 'none';
-        }
-
-        // Get output format
-        function getOutputFormat() {
-            return document.querySelector('input[name="outputFormat"]:checked').value;
-        }
-
-        function getMaxWidth() {
-            const val = parseInt(maxWidthInput.value);
-            return val > 0 ? val : null;
-        }
-
-        function getFileExtension(format, originalName) {
-            if (format === 'auto') {
-                const ext = originalName.split('.').pop().toLowerCase();
-                return ext === 'jpg' || ext === 'jpeg' ? 'jpg' : ext;
-            }
-            const map = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-            return map[format] || 'jpg';
-        }
-
-        // Compress single image
-        async function compressImage(imageData) {
+    // تولید QR ساده با استفاده از کتابخانه QRCode.js (بدون لوگو)
+    function generatePlainQR(text, size, fgColor, bgColor) {
+        return new Promise((resolve, reject) => {
+            const container = document.getElementById('qrcodeCanvas');
+            container.innerHTML = ""; // پاک کردن قبلی
             try {
-                const format = getOutputFormat();
-                const maxW = getMaxWidth();
-                const options = {
-                    maxSizeMB: 10,
-                    initialQuality: currentQuality,
-                    useWebWorker: true,
-                };
-                if (format !== 'auto') options.fileType = format;
-                if (maxW) options.maxWidthOrHeight = maxW;
-
-                const compressedBlob = await imageCompression(imageData.originalFile, options);
-                imageData.compressedBlob = compressedBlob;
-                imageData.compressedSize = compressedBlob.size;
-                imageData.status = 'done';
-
-                // Update UI card
-                const card = document.getElementById(`card-${imageData.id}`);
-                if (!card) return;
-                const newSizeSpan = card.querySelector('.size-new');
-                const reductionPercent = ((imageData.originalSize - imageData.compressedSize) / imageData.originalSize * 100).toFixed(0);
-                const isSmaller = imageData.compressedSize < imageData.originalSize;
-                newSizeSpan.innerHTML = `${formatBytes(imageData.compressedSize)} <span class="reduction-badge ${isSmaller ? '' : 'negative'}">${isSmaller ? '-' : '+'}${toPersianDigits(Math.abs(reductionPercent))}%</span>`;
-                const progressDiv = card.querySelector('.progress-bar');
-                if (progressDiv) progressDiv.style.display = 'none';
-                const actionsDiv = card.querySelector('.card-actions');
-                if (actionsDiv) actionsDiv.style.display = 'flex';
-
-                const ext = getFileExtension(format, imageData.originalFile.name);
-                const baseName = imageData.originalFile.name.replace(/\.[^/.]+$/, '');
-                const downloadBtn = card.querySelector('.btn-download');
-                const blobUrl = URL.createObjectURL(compressedBlob);
-                downloadBtn.href = blobUrl;
-                downloadBtn.download = `${baseName}-optimized.${ext}`;
-                updateStats();
-            } catch (err) {
-                console.error(err);
-                const card = document.getElementById(`card-${imageData.id}`);
-                if (card) {
-                    const newSizeSpan = card.querySelector('.size-new');
-                    newSizeSpan.innerHTML = '<span style="color:#ef4444;">خطا</span>';
-                    const progressDiv = card.querySelector('.progress-bar');
-                    if (progressDiv) progressDiv.style.display = 'none';
-                }
-                imageData.status = 'error';
-            }
-        }
-
-        // Render a new image card
-        function addImageCard(imageData) {
-            const card = document.createElement('div');
-            card.className = 'image-card';
-            card.id = `card-${imageData.id}`;
-            card.innerHTML = `
-                <div class="image-preview">
-                    <img src="${imageData.previewUrl}" alt="${imageData.originalFile.name}">
-                </div>
-                <div class="image-info">
-                    <div class="file-name" title="${imageData.originalFile.name}">${imageData.originalFile.name}</div>
-                    <div class="size-compare">
-                        <span class="size-original">${formatBytes(imageData.originalSize)}</span>
-                        <span class="size-new">در حال فشرده‌سازی...</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-bar-fill" style="width: 60%"></div></div>
-                    <div class="card-actions" style="display: none;">
-                        <a class="btn-download" download="">دانلود</a>
-                        <button class="btn-remove" data-id="${imageData.id}">✕ حذف</button>
-                    </div>
-                </div>
-            `;
-            imageGrid.appendChild(card);
-            card.querySelector('.btn-remove').addEventListener('click', () => removeImage(imageData.id));
-            return card;
-        }
-
-        async function handleFiles(files) {
-            const validFiles = Array.from(files).filter(f => f.type.startsWith('image/') && f.size <= MAX_SIZE);
-            if (validFiles.length === 0) return;
-            const slotsLeft = MAX_FILES - images.length;
-            const toAdd = validFiles.slice(0, slotsLeft);
-            if (toAdd.length === 0) return;
-
-            for (const file of toAdd) {
-                const id = Date.now() + Math.random();
-                const previewUrl = URL.createObjectURL(file);
-                const imageData = {
-                    id,
-                    originalFile: file,
-                    originalSize: file.size,
-                    compressedBlob: null,
-                    compressedSize: 0,
-                    previewUrl,
-                    status: 'compressing',
-                };
-                images.push(imageData);
-                addImageCard(imageData);
-                // start compression
-                await compressImage(imageData);
-            }
-            updateStats();
-        }
-
-        function removeImage(id) {
-            const img = images.find(i => i.id === id);
-            if (img && img.previewUrl) URL.revokeObjectURL(img.previewUrl);
-            images = images.filter(i => i.id !== id);
-            const card = document.getElementById(`card-${id}`);
-            if (card) card.remove();
-            updateStats();
-            if (images.length === 0) toolbar.style.display = 'none';
-        }
-
-        function clearAll() {
-            images.forEach(img => {
-                if (img.previewUrl) URL.revokeObjectURL(img.previewUrl);
-            });
-            images = [];
-            imageGrid.innerHTML = '';
-            toolbar.style.display = 'none';
-            maxWidthInput.value = '';
-        }
-
-        async function reconvertAll() {
-            for (const img of images) {
-                if (img.status === 'done' || img.status === 'compressing') {
-                    img.status = 'compressing';
-                    const card = document.getElementById(`card-${img.id}`);
-                    if (card) {
-                        const newSizeSpan = card.querySelector('.size-new');
-                        newSizeSpan.textContent = 'در حال فشرده‌سازی...';
-                        const progressDiv = card.querySelector('.progress-bar');
-                        if (progressDiv) progressDiv.style.display = 'block';
-                        const actionsDiv = card.querySelector('.card-actions');
-                        if (actionsDiv) actionsDiv.style.display = 'none';
-                    }
-                    await compressImage(img);
-                }
-            }
-            updateStats();
-        }
-
-        async function downloadAllAsZip() {
-            const completed = images.filter(img => img.status === 'done' && img.compressedBlob);
-            if (completed.length === 0) return;
-            if (completed.length === 1) {
-                const img = completed[0];
-                const ext = getFileExtension(getOutputFormat(), img.originalFile.name);
-                const baseName = img.originalFile.name.replace(/\.[^/.]+$/, '');
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(img.compressedBlob);
-                link.download = `${baseName}-optimized.${ext}`;
-                link.click();
-                return;
-            }
-            btnDownloadAll.textContent = 'در حال ساخت ZIP...';
-            btnDownloadAll.disabled = true;
-            try {
-                const zip = new JSZip();
-                for (const img of completed) {
-                    const ext = getFileExtension(getOutputFormat(), img.originalFile.name);
-                    const baseName = img.originalFile.name.replace(/\.[^/.]+$/, '');
-                    zip.file(`${baseName}-optimized.${ext}`, img.compressedBlob);
-                }
-                const zipBlob = await zip.generateAsync({ type: 'blob' });
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(zipBlob);
-                link.download = 'optimized-images.zip';
-                link.click();
-            } catch (err) {
-                alert('خطا در ساخت فایل ZIP');
-            }
-            btnDownloadAll.textContent = 'دانلود همه (ZIP)';
-            btnDownloadAll.disabled = false;
-        }
-
-        // Event listeners
-        dropZone.addEventListener('click', () => fileInput.click());
-        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
-        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('drag-over');
-            handleFiles(e.dataTransfer.files);
-        });
-        fileInput.addEventListener('change', (e) => {
-            handleFiles(e.target.files);
-            fileInput.value = '';
-        });
-
-        qualitySlider.addEventListener('input', () => {
-            currentQuality = qualitySlider.value / 100;
-            qualityValueEl.textContent = currentQuality.toFixed(2);
-        });
-        qualitySlider.addEventListener('change', () => reconvertAll());
-        maxWidthInput.addEventListener('change', () => reconvertAll());
-
-        formatRadios.forEach(radio => {
-            radio.addEventListener('change', () => {
-                formatLabels.forEach(lbl => {
-                    const inp = lbl.querySelector('input');
-                    lbl.classList.toggle('active', inp && inp.checked);
+                const qr = new QRCode(container, {
+                    text: text,
+                    width: parseInt(size),
+                    height: parseInt(size),
+                    colorDark: fgColor,
+                    colorLight: bgColor,
+                    correctLevel: QRCode.CorrectLevel.H
                 });
-                reconvertAll();
+                // صبر برای رندر شدن
+                setTimeout(() => {
+                    const canvas = container.querySelector('canvas');
+                    if (canvas) resolve(canvas);
+                    else reject("canvas not found");
+                }, 100);
+            } catch(e) { reject(e); }
+        });
+    }
+
+    // اضافه کردن لوگو روی canvas
+    function addLogoToCanvas(canvas, logoFile, logoPercent) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                const ctx = canvas.getContext('2d');
+                const size = canvas.width;
+                const logoW = size * (logoPercent / 100);
+                const logoH = logoW; // مربع
+                const x = (size - logoW) / 2;
+                const y = (size - logoH) / 2;
+                ctx.drawImage(img, x, y, logoW, logoH);
+                resolve(canvas);
+            };
+            img.onerror = reject;
+            img.src = URL.createObjectURL(logoFile);
+        });
+    }
+
+    // تابع اصلی ساخت QR (با لوگو در صورت وجود)
+    async function buildQR() {
+        const text = getQRContent();
+        if (!text) {
+            document.getElementById('qrPreview').innerHTML = "⚠️ لطفاً اطلاعات را وارد کنید";
+            return;
+        }
+        const size = document.getElementById('qrSize').value;
+        const fgColor = document.getElementById('qrColor').value;
+        const bgColor = document.getElementById('qrBgColor').value;
+        const logoFile = currentLogo;
+        const logoPercent = parseInt(document.getElementById('logoSize').value);
+
+        try {
+            let canvas = await generatePlainQR(text, size, fgColor, bgColor);
+            if (logoFile) {
+                canvas = await addLogoToCanvas(canvas, logoFile, logoPercent);
+            }
+            // نمایش در یک img برای ذخیره بعدی
+            const imgData = canvas.toDataURL('image/png');
+            const preview = document.getElementById('qrPreview');
+            preview.innerHTML = `<img src="${imgData}" style="max-width:100%; border-radius:0.5rem;">`;
+            // ذخیره canvas برای دانلود
+            window.finalCanvas = canvas;
+        } catch(err) {
+            console.error(err);
+            document.getElementById('qrPreview').innerHTML = "❌ خطا در تولید کیوآرکد";
+        }
+    }
+
+    // دانلود فایل PNG
+    function downloadQR() {
+        if (!window.finalCanvas) {
+            alert('ابتدا کیوآرکد را ایجاد کنید');
+            return;
+        }
+        const link = document.createElement('a');
+        link.download = 'qrcode.png';
+        link.href = window.finalCanvas.toDataURL();
+        link.click();
+    }
+
+    // مدیریت تب‌ها
+    function initTabs() {
+        const tabs = document.querySelectorAll('.nav-link');
+        const panes = {
+            link: document.getElementById('link-pane'),
+            text: document.getElementById('text-pane'),
+            tel: document.getElementById('tel-pane'),
+            wifi: document.getElementById('wifi-pane'),
+            vcard: document.getElementById('vcard-pane')
+        };
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const type = tab.getAttribute('data-bs-type');
+                Object.values(panes).forEach(pane => pane.style.display = 'none');
+                panes[type].style.display = 'block';
+                // به‌روزرسانی خودکار QR
+                buildQR();
             });
         });
+    }
 
-        btnClearAll.addEventListener('click', clearAll);
-        btnDownloadAll.addEventListener('click', downloadAllAsZip);
+    // بارگذاری لوگو
+    document.getElementById('logoUpload').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            currentLogo = e.target.files[0];
+            buildQR();
+        } else {
+            currentLogo = null;
+            buildQR();
+        }
+    });
 
-        // Initial quality display
-        qualityValueEl.textContent = '0.8';
-    })();
+    document.getElementById('logoSize').addEventListener('input', (e) => {
+        document.getElementById('logoSizeVal').innerText = e.target.value + '%';
+        buildQR();
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', buildQR);
+    document.getElementById('downloadBtn').addEventListener('click', downloadQR);
+    document.getElementById('qrColor').addEventListener('input', buildQR);
+    document.getElementById('qrBgColor').addEventListener('input', buildQR);
+    document.getElementById('qrSize').addEventListener('change', buildQR);
+    document.querySelectorAll('#tabContent input, #tabContent textarea, #tabContent select').forEach(el => {
+        el.addEventListener('input', buildQR);
+        el.addEventListener('change', buildQR);
+    });
+
+    // مقدار اولیه
+    initTabs();
+    buildQR();
+</script>
+
+<script id="ramhub-global-theme-script">
+(()=>{const root=document.documentElement,key='ramhub-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}root.dataset.theme=saved==='dark'?'dark':'light';
+const btn=document.getElementById('ramhubThemeToggle'),icon=document.getElementById('ramhubThemeIcon'),label=document.getElementById('ramhubThemeLabel');
+function paint(){const dark=root.dataset.theme==='dark';if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'حالت روشن':'حالت تاریک';if(btn)btn.setAttribute('aria-pressed',String(dark))}
+paint();if(btn)btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,root.dataset.theme)}catch(e){}paint()});
+})();
 </script>
 </body>
 </html>
