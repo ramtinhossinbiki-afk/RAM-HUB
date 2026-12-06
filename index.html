@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>RAM HUB | ابزار های آنلاین و کاربردی</title>
-    <!-- Font Awesome Icons (v6 free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
@@ -15,7 +16,8 @@ html[data-theme=dark]{--bg:#10141b;--surface:#191f29;--surface2:#202733;--text:#
 .app-shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);direction:ltr}
 .sidebar{background:var(--nav);color:white;padding:25px 17px;position:sticky;top:0;height:100vh;overflow:auto;direction:rtl;display:flex;flex-direction:column;z-index:20}
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 25px;border-bottom:1px solid #ffffff18}
-.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#171c26;font-weight:900;font-size:20px}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffd477,#c9851e);display:grid;place-items:center;color:#171c26;font-weight:900;font-size:20px;overflow:hidden;padding:0}
+.brand-mark .brand-logo{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 .brand-name{font-size:19px;font-weight:900}.brand-caption{font-size:9px;color:#a9b0bd}
 .side-label{font-size:10px;color:#7e8999;font-weight:700;margin:24px 12px 9px}
 .side-nav{display:grid;gap:5px}.side-nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#a9b0bd;font-size:11px;transition:.2s}
@@ -69,15 +71,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-
 .config-panel{grid-template-columns:1fr;padding:20px}.config-art{display:none}.config-panel h2{font-size:19px}}
 @media(max-width:430px){.tools-grid{grid-template-columns:1fr}.tool-card{display:grid;grid-template-columns:78px minmax(0,1fr)}.card-image{height:100%;min-height:130px;border:0;border-left:1px solid var(--line);padding:16px}.card-content{padding:11px}.card-description{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
-.brand-mark{overflow:hidden;padding:0}
-.brand-mark .brand-logo{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
-
-</style>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-
-</head>
+</style></head>
 <body><div class="app-shell">
 <aside class="sidebar">
  <div class="brand"><div class="brand-mark"><img src="logo.png" alt="RAM HUB" class="brand-logo"></div><div><div class="brand-name">RAM HUB</div><div class="brand-caption">TOOLS · DIGITAL WORKSPACE</div></div></div>
@@ -87,7 +81,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-
  </nav>
  <div class="side-label">دسته‌بندی ابزارها</div><nav class="side-nav">
   <a href="#category-1"><i class="fas fa-folder-open"></i> مدیریت فایل‌ها و PDF</a>
-  <a href="#category-2"><i class="fas fa-wand-magic-sparkles"></i> ابزارهای تولید محتوا</a>
+  <a href="#category-2"><i class="fas fa-palette"></i> ویرایش و بهینه‌سازی تصویر</a>
   <a href="#category-3"><i class="fas fa-gamepad"></i> بازی‌ها و سرگرمی</a>
   <a href="#category-4"><i class="fas fa-toolbox"></i> ابزارهای کاربردی و شبکه</a>
  </nav><div class="sidebar-bottom">RAM HUB<br>یک فضای یکپارچه برای ابزارهای آنلاین رم‌تین</div>
@@ -97,13 +91,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-
  <div class="top-actions"><a href="https://github.com/ramtinhossinbiki" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="گیت‌هاب" style="display:grid;place-items:center;text-decoration:none"><i class="fab fa-github"></i></a><button class="icon-btn" id="themeToggle" aria-label="تغییر پوسته"><i class="fas fa-moon"></i></button><div class="profile-chip"><span class="profile-avatar"><i class="fas fa-user"></i></span><span>RAMTIN</span></div></div></header>
  <section class="hero"><div class="hero-copy"><div class="eyebrow">WELCOME TO YOUR DIGITAL WORKSPACE</div><h1>همه ابزارها، یک‌جا.</h1><p>به فضای ابزارهای آنلاین رم‌تین خوش آمدی؛ سریع‌تر پیدا کن، ساده‌تر استفاده کن و روی کارت تمرکز کن.</p><div class="hero-stats"><div class="hero-stat"><strong>RAM</strong><span>اکوسیستم رم‌تین</span></div><div class="hero-stat"><strong>ONLINE</strong><span>دسترسی سریع</span></div><div class="hero-stat"><strong>ALL IN ONE</strong><span>همه‌چیز در یک‌جا</span></div></div></div>
  <div class="hero-side"><span>فضای اختصاصی</span><strong>ابزارهای کاربردی برای کارهای روزمره و خلاقانه</strong><a href="#category-1">مرور ابزارها ←</a></div></section>
- <div class="banner-wrap"><!-- =============== بنر تبلیغاتی فقط عکس (قابل ویرایش) =============== -->
+ <div class="banner-wrap">
         <div class="top-banner">
             <a href="https://splus.ir/tablighatRAMHUB" target="_blank" rel="noopener noreferrer" id="bannerLink">
                 <img src="https://raw.githubusercontent.com/ramtinhossinbiki-afk/my-mobile-app/refs/heads/main/1-ezgif.com-video-to-gif-converter.gif" alt="تبلیغ" id="bannerImage">
             </a>
         </div>
-        <!-- =============== پایان بنر =============== --></div>
+        </div>
  <div class="search-row"><div class="search-box"><i class="fas fa-search"></i><input id="toolSearch" type="search" placeholder="نام ابزار یا کاربردش را جست‌وجو کن..." autocomplete="off"></div><span class="search-hint">جست‌وجوی سریع در ابزارها</span></div>
  
 <section class="config-zone" id="config-zone">
@@ -122,9 +116,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-
 <!-- بخش ۱: مدیریت فایل‌ها و PDF -->
         <div class="section" id="category-1"><div class="section-heading"><div class="section-title"><i class="fas fa-folder-open"></i><span>مدیریت فایل‌ها و PDF</span></div><span class="section-count">مجموعه ابزارها</span></div>
             <div class="tools-grid">
-                
-                
-
                 <!-- RAM C Cleaner -->
                 <div class="tool-card">
                     <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Cpath d='M3 6h18M9 12h6M5 18h14'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3C/svg%3E" alt="RAMTIN CLEAN">
@@ -179,10 +170,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-
         </div>
 
         <!-- بخش ۲: ویرایش و بهینه‌سازی تصویر -->
-        <div class="section">
-            <div class="section-title">
-                <i class="fas fa-palette"></i>
-                <span>ویرایش و بهینه‌سازی تصویر</span>
+        <div class="section" id="category-2">
+            <div class="section-heading">
+                <div class="section-title"><i class="fas fa-palette"></i><span>ویرایش و بهینه‌سازی تصویر</span></div>
+                <span class="section-count">مجموعه ابزارها</span>
             </div>
             <div class="tools-grid">
                 <!-- RAM V.O (Volume Optimizer) -->
@@ -213,16 +204,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 0;text-align:center;font-
                         <div class="card-subtitle">RAMTIN PAINT · نقاشی آنلاین</div>
                         <div class="card-description">دفتر نقاشی کامل با قلم‌مو، اشکال، متن، انتخاب و جابجایی، ذخیره به PNG و کپی در کلیپ‌بورد.</div>
                         <div class="card-buttons"><a href="RAM-PT_index.html" class="btn btn-primary btn-small"><i class="fas fa-paintbrush"></i> نقاشی آنلاین</a></div>
-                    </div>
-                </div>
-                <!-- RAM Q.C (QR Code) -->
-                <div class="tool-card">
-                    <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a12e' stroke-width='1.5'%3E%3Crect x='1' y='1' width='9.5' height='9.5' rx='2.5'/%3E%3Crect x='13.5' y='1' width='9.5' height='9.5' rx='2.5'/%3E%3Crect x='1' y='13.5' width='9.5' height='9.5' rx='2.5'/%3E%3Crect x='13.5' y='13.5' width='9.5' height='9.5' rx='2.5'/%3E%3C/svg%3E" alt="RAMTIN QR CODE">
-                    <div class="card-content">
-                        <div class="card-title">RAM Q.C <span style="font-size:0.8rem;">📱</span></div>
-                        <div class="card-subtitle">RAMTIN QR CODE · کیوآرکد ساز حرفه‌ای</div>
-                        <div class="card-description">ساخت کیوآرکد لینک، متن، شماره تماس، وای‌فای، کارت ویزیت با قابلیت درج لوگو و تغییر رنگ.</div>
-                        <div class="card-buttons"><a href="RAN-Q_index.html" class="btn btn-primary btn-small"><i class="fas fa-qrcode"></i> ساخت QR</a></div>
                     </div>
                 </div>
             </div>
@@ -341,5 +322,4 @@ document.addEventListener('click',e=>{if(document.body.classList.contains('menu-
 })();
 </script>
 </body>
-
 </html>
